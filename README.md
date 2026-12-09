@@ -1,6 +1,6 @@
 # 🎮 Study Arcade
 
-> Customizable Claude plugin that turns lecture slides, teacher practice questions and study guides into an interactive, accessibility-first "Study Arcade": notes, practice and mock exams, flashcards, games, a growing glossary, 28 learning tools, 20 themes and synced progress. Profile-based for any course; nursing preset included.
+> Customizable Claude plugin that turns lecture slides, teacher practice questions and study guides into an interactive, accessibility-first "Study Arcade": notes, practice and mock exams, flashcards, games, a growing glossary, 72 learning tools, 20 themes and synced progress. Profile-based for any course; nursing preset included.
 
 Give Claude your lecture slides, your teacher's practice questions and anything else you have. It builds one study page for your exam, made for short, focused study sessions:
 
@@ -18,6 +18,18 @@ Everything is controlled by a **profile**: your course's units, what counts as t
 **A few words used here:** a **plugin** is an add-on that teaches Claude a new skill. An **artifact** is a web page Claude makes and saves to your account (your arcade is one). **Claude Code** is Claude's coding workspace; you only need it if you want to change the plugin itself.
 
 ---
+
+## 💜 Where this came from
+
+Study Arcade began as my own study tool. Before every exam I turned my lecture slides, my teacher's practice questions and my notes into something I could actually stick with: short focused sessions, a quick quiz right after each reading, games for when my focus ran out, and a countdown that kept the exam date real. Exam by exam, that page grew into what you see here.
+
+The nursing preset is the version I built for my own classes. The profiles, presets and 72 learning tools came next, so that anyone, in any course and with any way of learning, can get an arcade that fits them instead of the other way around.
+
+### 🤖 Made with Claude, finished by me
+
+I built this together with Claude, Anthropic's AI assistant. Claude wrote much of the code and the instructions under my direction; I decided what it should do, how it should feel and what made the cut. Every release is finalized by me and tested personally, through my own real study sessions, before I share it. Automated tests also check every tab, preset, tool and game on desktop and phone sizes.
+
+If it helps you study, that's exactly why it's here. You're welcome to build on it and share your additions (see the 📜 License: free to use and improve, not to sell).
 
 ## 📥 How to install
 
