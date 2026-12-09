@@ -21,15 +21,7 @@ Everything is controlled by a **profile**: your course's units, what counts as t
 
 ## 💜 Where this came from
 
-Study Arcade began as my own study tool. Before every exam I turned my lecture slides, my teacher's practice questions and my notes into something I could actually stick with: short focused sessions, a quick quiz right after each reading, games for when my focus ran out, and a countdown that kept the exam date real. Exam by exam, that page grew into what you see here.
-
-The nursing preset is the version I built for my own classes. The profiles, presets and 72 learning tools came next, so that anyone, in any course and with any way of learning, can get an arcade that fits them instead of the other way around.
-
-### 🤖 Made with Claude, finished by me
-
-I built this together with Claude, Anthropic's AI assistant. Claude wrote much of the code and the instructions under my direction; I decided what it should do, how it should feel and what made the cut. Every release is finalized by me and tested personally, through my own real study sessions, before I share it. Automated tests also check every tab, preset, tool and game on desktop and phone sizes.
-
-If it helps you study, that's exactly why it's here. You're welcome to build on it and share your additions (see the 📜 License: free to use and improve, not to sell).
+Study Arcade grew out of my own studying: the page I built, exam by exam, to actually stick with my notes. I made it with Claude, then finalized and tested every release myself. If it helps you study too, that's why it's here.
 
 ## 📥 How to install
 
