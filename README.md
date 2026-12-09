@@ -21,7 +21,7 @@ Everything is controlled by a **profile**: your course's units, what counts as t
 
 ## 💜 Where this came from
 
-Study Arcade started as one student's study tool. Before every exam, DemonicSiren turned lecture slides, a teacher's practice questions and their own notes into something they could actually stick with: short, focused sessions, a quick quiz right after each reading, games for when focus ran out, and a countdown that kept the exam date real. Exam by exam, that page grew into what you see here.
+Study Arcade started as one student's study tool. Before every exam, that student turned lecture slides, a teacher's practice questions and their own notes into something they could actually stick with: short, focused sessions, a quick quiz right after each reading, games for when focus ran out, and a countdown that kept the exam date real. Exam by exam, that page grew into what you see here.
 
 The nursing preset is the version built for those first classes. The profiles, presets and 72 learning tools came next, so that any student, in any course and with any way of learning, can have an arcade shaped around them.
 
