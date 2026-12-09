@@ -96,9 +96,12 @@ Keep build5.py as the base and add each feature as its own python module (tools_
   - **📊 Progress & scores per account, per arcade:**
     - Sync every progress key (XP/best, game records, mock history, done-checkboxes / flashcards mastered / timeline ticks, weak spots, exam date) to `data/users/<id>/arcadeProgress`, stored as `{key:{v:string,t:timestamp}}`. Give each arcade its own key suffix; the db is per artifact anyway.
     - Catch writes by wrapping `Storage.prototype.setItem`, never by assigning to `localStorage.setItem` (that creates a stored item instead). Keep per-key timestamps in localStorage, and debounce pushes (~1.5 s).
-    - On load, newer wins per key. If anything came down from the account, reload once (guarded by a sessionStorage flag).
+    - Merged item by item, not key by key: each ticked note, weak spot, card, game record and saved item carries its own change time, and the newest change wins, deletions included. XP is a per-device counter that adds up, so playing on two devices at once never loses points.
+    - Each device checks the account when the page opens, before every upload, a few seconds after every upload, every minute while visible, and when you come back to the tab. A device that is ahead of the account uploads again.
+    - On load, if anything came down from the account, reload once (guarded by a sessionStorage flag); later merges update the live page in place.
+    - 🗑️ Clear my data leaves a wipe marker in the account so other devices drop their older copy instead of sending it back.
     - Show a 📊 My progress card at the top of Game Plan: XP, best quiz, best/last mock, notes done x/y, cards mastered, weak spots, timeline blocks, game records, sync status.
-    - Test with a stubbed `window.claude` db shared by two browser contexts (build-kit/test_sync_two_devices.py).
+    - Test: `tests/test_sync.py` (a stubbed `window.claude` db shared by a laptop and a phone: one after the other, both at once, XP at once, un-ticking, reset, Clear my data, upgrading from the old format).
 
 
   - **💊 Drugs (Settings):** three buttons, Classes only / Names-generics / Both. Body classes `rx-cls` / `rx-name` / `rx-both` hide `.rxn` or `.rxc` + `.rxp` from the rx markup (`customize.md`). Default comes from `profile.drugs.default_toggle`, is saved with the settings, and is included in the settings code. A note shows how many drug mentions can switch, or explains that the arcade was built with classes only.

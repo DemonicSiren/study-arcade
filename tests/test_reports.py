@@ -213,7 +213,7 @@ def main():
         print('8. clear my data')
         ctx2 = b.new_context(viewport={'width': 390, 'height': 844})
         ctx2.add_init_script('''(()=>{ const W=k=>{ try{ const a=JSON.parse(localStorage.getItem("zzSets")||"[]"); a.push(k); localStorage.setItem("zzSets",JSON.stringify(a)); }catch(_){} };
-          const doc=n=>({get:async()=>({exists:false,data:()=>({}),metadata:{fromCache:false}}),set:async v=>{ if(Object.keys(v).length===0) W(n); }});
+          const doc=n=>({get:async()=>({exists:false,data:()=>({}),metadata:{fromCache:false}}),set:async v=>{ const ks=Object.keys(v); if(ks.length===0||(v.__wiped&&ks.every(k=>k==="__v"||k==="__wiped"))) W(n); }});
           window.claude={use:async t=>t==="db"?{collection:()=>({doc})}:{id:async()=>"u1"}}; })();''')
         p2 = ctx2.new_page(); p2.on('pageerror', lambda e: errs.append('ctx2: ' + str(e)))
         p2.goto(url); p2.wait_for_timeout(300)
@@ -225,7 +225,7 @@ def main():
         left = p2.evaluate('Object.keys(localStorage).filter(k=>/^pp/.test(k)&&!/^ppSync|^ppFinalSettings$/.test(k))')
         check(p2.evaluate('Object.keys(WEAK).length') == 0, 'weak spots gone after clear + reload')
         sets = p2.evaluate('JSON.parse(localStorage.getItem("zzSets")||"[]")')
-        check('arcadeProgress' in sets and 'arcadeSettings' in sets, f'account docs emptied {sets}')
+        check('arcadeProgress' in sets and 'arcadeSettings' in sets, f'account docs emptied (progress keeps only a wipe marker) {sets}')
         print('   keys after reload:', left)
         ctx2.close()
 

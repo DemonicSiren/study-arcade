@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.2.1 (2026-12-09)
+- 🐞 **Fix: scores and progress across devices.** With the arcade open on two devices at once, the later upload replaced the other device's progress (a ticked note or points earned could disappear). Progress now merges item by item with deletions kept, XP adds up across devices, and a device picks up the other's work when you come back to its tab. Accounts saved in the old format upgrade on first sync without double-counting XP. 🗑️ Clear my data now also clears your other devices.
+- 🧪 `tests/test_sync.py` replaces `build-kit/test_sync_two_devices.py`.
+
 ## v1.2.0 (2026-12-09)
 - 🧩 **Five new presets:** `nursing-pharm`, `nursing-med-surg`, `nursing-mental-health`, `anatomy` and `sciences`, each with its own question styles, glossary extra lists and writing notes. Presets table in `customize.md`; first-time setup now maps the course to a preset.
 - 💬 **Preset-named challenge modes:** new profile key `challenge` renames the 🩺 Nurse Challenge tab, its two modes, their Sprint buttons and tips (e.g. mental health: 🧠 Why Detective / 💬 Therapeutic Response; pharm: 🔍 Mechanism Detective / 🩺 Safe Med Challenge).

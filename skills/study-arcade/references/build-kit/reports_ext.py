@@ -257,12 +257,12 @@ JS = r'''
      catch(_){ msg("rbMsg","⚠️ That file isn't a Study Arcade backup."); } fi.value=""; };
    rd.readAsText(f); }; }
  // clear my data
- twoTap($("cdGo"),"🗑️ Clear my data","⚠️ Tap again to delete everything",async()=>{ msg("cdMsg","Deleting…");
+ twoTap($("cdGo"),"🗑️ Clear my data","⚠️ Tap again to delete everything",async()=>{ msg("cdMsg","Deleting…"); window.__ppClearing=true;
    const local=keys(k=>/^pp/.test(k)); local.forEach(k=>{ try{ LS.removeItem(k); }catch(_){} });
    try{ for(let i=sessionStorage.length-1;i>=0;i--){ const k=sessionStorage.key(i); if(/^pp/.test(k)) sessionStorage.removeItem(k); } }catch(_){}
    let acct="";
    try{ if(window.claude&&claude.use){ const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
-       if(db&&user){ const id=await user.id(); const col=db.collection("data/users/"+id); await Promise.all(["arcadeProgress","arcadeSettings"].map(d=>col.doc(d).set({}))); acct=" and from your Claude account"; } } }
+       if(db&&user){ const id=await user.id(); const col=db.collection("data/users/"+id); await Promise.all([col.doc("arcadeProgress").set({__v:2,__wiped:Date.now()}),col.doc("arcadeSettings").set({})]); acct=" and from your Claude account"; } } }
    catch(_){ acct=" (your account copy could not be reached, so it may come back when you go online; try again then)"; }
    local.forEach(k=>{ try{ LS.removeItem(k); }catch(_){} });
    msg("cdMsg","✅ Deleted from this device"+acct+". Reloading…"); setTimeout(()=>location.reload(),1200); });

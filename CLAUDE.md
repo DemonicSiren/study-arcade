@@ -23,7 +23,7 @@ This repo **is** a Claude plugin: `study-arcade`. It builds a customizable, acce
     - `timeline.js`: date-driven study plan
     - `RULES_*.md`: prompts for the parallel content and glossary helpers (adapt the topic table per exam)
     - `extract_slide_images.py <slides-folder>` / `parse_teacher_questions.py <txt> --unit ID:FIRST-LAST`: input helpers
-    - `test_all_tabs.py`, `test_sync_two_devices.py`: older deeper tests (all tabs and games; account sync with a stubbed db); `tests/run_tests.py` is the main suite
+    - `test_all_tabs.py`: older deeper test (all tabs and games); `tests/run_tests.py` is the main suite, `tests/test_sync.py` checks scores and progress across two devices
 - `examples/sample-work/`: made-up data for building and testing. Never put real course material here.
 - `tests/run_tests.py`: builds the sample and smoke-tests every tab, quiz, game, tool and theme at 1200 px and 390 px.
 
