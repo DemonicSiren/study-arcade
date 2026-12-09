@@ -201,12 +201,18 @@ JS = r'''
    return {version:2,kind:"studyfix",subject:typeof ARCADE_SUBJECT!=="undefined"?ARCADE_SUBJECT:"",built:typeof BUILD_DATE!=="undefined"?BUILD_DATE:"",made:today(),
      reports:Object.values(FX.r).filter(r=>status(r)!=="resolved").map(r=>({id:r.id,status:status(r),reasons:r.reasons||[],note:r.note||"",snap:r.snap,edit:ed(r.edit),created:r.created,updated:r.updated,resolved:r.resolved||null}))}; }
  const code=()=>"STUDYFIX-"+btoa(unescape(encodeURIComponent(JSON.stringify(payload()))));
- function dl(name,text){ try{ const u=URL.createObjectURL(new Blob([text],{type:"application/json"})); const a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); return true; }catch(_){ return false; } }
+ // file saves: artifact "downloads" capability first, plain link as fallback (standalone file)
+ if(!window.__arcadeSave){ let DLP=null; const getDL=()=>DLP||(DLP=(window.claude&&typeof claude.use==="function")?claude.use("downloads").catch(()=>null):Promise.resolve(null));
+   setTimeout(getDL,0);
+   window.__arcadeSave=async(name,text,mime)=>{ const dl=await Promise.race([getDL(),new Promise(r=>setTimeout(()=>r(undefined),1500))]);
+     if(dl){ try{ await dl.save({filename:name,data:text}); return "saved"; }catch(e){ return (e&&e.code==="declined")?"declined":"failed"; } }
+     try{ const u=URL.createObjectURL(new Blob([text],{type:mime||"application/json"})); const a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); return "saved"; }catch(_){ return "failed"; } }; }
+ async function dl(name,text){ return (await window.__arcadeSave(name,text,"application/json"))==="saved"; }
  (()=>{ const c=$("qfCopy"); if(!c) return;
    c.onclick=async()=>{ const p=payload(), box=$("qfCode"); if(!p.reports.length){ box.classList.remove("hidden"); box.textContent="Nothing to send yet: no open, hidden or edited reports."; return; }
      const t=code(); box.textContent=t; box.classList.remove("hidden");
      try{ await navigator.clipboard.writeText(t); c.textContent="✅ Copied"; setTimeout(()=>c.textContent="📋 Copy fix code",2500); }catch(_){ box.insertAdjacentText("afterbegin","Select and copy this: "); } };
-   $("qfDl").onclick=()=>{ const p=payload(); if(!dl("study-fix-"+today()+".json",JSON.stringify(p,null,1))){ const box=$("qfCode"); box.textContent=JSON.stringify(p); box.classList.remove("hidden"); } }; })();
+   $("qfDl").onclick=async()=>{ const p=payload(); if(!await dl("study-fix-"+today()+".json",JSON.stringify(p,null,1))){ const box=$("qfCode"); box.textContent=JSON.stringify(p); box.classList.remove("hidden"); } }; })();
  // ----- RESOLVED (Claude's decisions embedded by the build) -----
  function resolvedPass(){ const RS=(typeof RESOLVED!=="undefined"&&RESOLVED&&typeof RESOLVED==="object")?RESOLVED:{}; const n={fix:0,remove:0,keep:0,ask:0}; let N=0;
    Object.values(FX.r).forEach(r=>{ const d=RS[r.id]||RS[r.key]; if(!d||!d.action) return; const o=r.resolved;
@@ -248,7 +254,7 @@ JS = r'''
  const subj=typeof ARCADE_SUBJECT!=="undefined"?ARCADE_SUBJECT:"";
  const d0=()=>new Date().toISOString().slice(0,10);
  const sv=$("rbSave"); if(sv) sv.onclick=()=>{ const o={kind:"study-arcade-backup",version:2,subject:subj,made:d0(),keys:{}}; keys(isPK).forEach(k=>{ o.keys[k]=LS.getItem(k); });
-   const txt=JSON.stringify(o); try{ const u=URL.createObjectURL(new Blob([txt],{type:"application/json"})); const a=document.createElement("a"); a.href=u; a.download="study-arcade-backup-"+d0()+".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); msg("rbMsg","⬇️ Backup saved ("+Object.keys(o.keys).length+" parts)."); }catch(_){ msg("rbMsg","Downloads are blocked here. Open the arcade in its own tab and try again."); } };
+   const txt=JSON.stringify(o); window.__arcadeSave("study-arcade-backup-"+d0()+".json",txt,"application/json").then(r=>msg("rbMsg", r==="saved"?"⬇️ Backup saved ("+Object.keys(o.keys).length+" parts).":r==="declined"?"Backup not saved (you said no).":"Downloads are blocked here. Use account sync, or open the arcade in its own tab and try again.")); };
  const ld=$("rbLoad"), fi=$("rbFile");
  if(ld&&fi){ ld.onclick=()=>fi.click(); fi.onchange=()=>{ const f=fi.files&&fi.files[0]; if(!f) return; const rd=new FileReader();
    rd.onload=()=>{ try{ const o=JSON.parse(rd.result); if(!o||o.kind!=="study-arcade-backup"||!o.keys) throw 0; let n=0;

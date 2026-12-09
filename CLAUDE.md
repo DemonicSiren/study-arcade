@@ -45,7 +45,7 @@ Builds write `site/`, `build/` and `shot_*.png` inside the work folder (gitignor
   - Wrap functions instead of editing the engine (Learning Tools wraps `startQuiz` and `beep`).
   - MutationObservers only on containers that re-render, guarded against loops.
   - Wrap localStorage access in try/catch. Never assign to `localStorage.setItem`; wrap `Storage.prototype.setItem`.
-- **Account sync:** pages using it must declare the artifact capabilities `{db:{}, user:{}}` before publishing. Data lives in `data/users/<id>/arcadeSettings` and `/arcadeProgress`.
+- **Account sync:** pages using it must declare the artifact capabilities `{db:{}, user:{}, downloads:true}` before publishing (add `room:{}` for Study buddy / Quiz battle). File saves go through `window.__arcadeSave(name, text, mime)`, which uses the `downloads` capability and falls back to a plain link in a standalone file; never add a raw `a.download` link. Data lives in `data/users/<id>/arcadeSettings` and `/arcadeProgress`.
 - **Themes:** every new component needs a light-mode override (`body.light …`) and must work with `body.cb` (colorblind) and the `t-*` Learning Tools classes.
 - **Mobile first:** test at 390 px. Tap targets ≥ 44 px.
 - **Content rules:** profile-driven. Drug names use the rx markup in `customize.md`. Paraphrase outside sources. The correct answer is the longest option in ≤ 30% of questions.

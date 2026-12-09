@@ -87,15 +87,21 @@ JS = r'''
    if(on("mute")) toast("🔇 Sounds are muted. Turn off Mute sounds to hear the cards.",3500);
    else toast("🎧 Listen mode: hear the front, say your answer out loud, then tap or press Space to hear the back.",3500);
    if(fcur) speak(plain(fflip?fcur[2]:fcur[1])); };
+ // file saves: artifact "downloads" capability first, plain link as fallback (standalone file)
+ if(!window.__arcadeSave){ let DLP=null; const getDL=()=>DLP||(DLP=(window.claude&&typeof claude.use==="function")?claude.use("downloads").catch(()=>null):Promise.resolve(null));
+   setTimeout(getDL,0);
+   window.__arcadeSave=async(name,text,mime)=>{ const dl=await Promise.race([getDL(),new Promise(r=>setTimeout(()=>r(undefined),1500))]);
+     if(dl){ try{ await dl.save({filename:name,data:text}); return "saved"; }catch(e){ return (e&&e.code==="declined")?"declined":"failed"; } }
+     try{ const u=URL.createObjectURL(new Blob([text],{type:mime||"application/json"})); const a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); return "saved"; }catch(_){ return "failed"; } }; }
  // ----- ⬇️ export CSV -----
  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
  const tag=c=>("Ch"+c+"_"+plain(CHN[c]||"")).replace(/[^\p{L}\p{N}]+/gu,"_").replace(/^_+|_+$/g,"");
  function csv(list){ return "﻿"+list.map(f=>[plain(f[1]),plain(f[2]),tag(f[0])].map(q).join(",")).join("\r\n")+"\r\n"; }
  window.__srsCsv=csv;
- $("fExport").onclick=()=>{ let L=F.filter(f=>fCh==="all"||f[0]==+fCh); if(savedOnly){ const S1=new Set(savedList()); L=L.filter(f=>S1.has(key(f))); }
+ $("fExport").onclick=async()=>{ let L=F.filter(f=>fCh==="all"||f[0]==+fCh); if(savedOnly){ const S1=new Set(savedList()); L=L.filter(f=>S1.has(key(f))); }
    if(!L.length){ toast("No cards to export here.",2500); return; }
-   const url=URL.createObjectURL(new Blob([csv(L)],{type:"text/csv;charset=utf-8"}));
-   const a=document.createElement("a"); a.href=url; a.download="flashcards"+(fCh==="all"?"":"-ch"+fCh)+".csv"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000);
+   const fn="flashcards"+(fCh==="all"?"":"-ch"+fCh)+".csv";
+   const r=await (window.__arcadeSave?window.__arcadeSave(fn,csv(L),"text/csv;charset=utf-8"):Promise.resolve("failed")); if(r!=="saved"){ toast(r==="declined"?"Export cancelled.":"Downloads are blocked here.",3000); return; }
    toast(`⬇️ ${L.length} card${L.length>1?"s":""} exported (front, back, chapter tag). In Anki: File → Import, comma-separated, map field 3 to Tags.`,5000); };
  // ----- swipe (touch): right = got it, left = again, tap = flip -----
  let sx=null, sy=0, dx=0;

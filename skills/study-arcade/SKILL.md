@@ -52,7 +52,7 @@ Build ONE single-file HTML "Study Arcade" per exam and publish it as an artifact
    - 💊 For every drug in the in-scope slides that isn't a built-in class, write a med card to `<work>/meds/meds.json` (shape and rules in `features.md`, `"slides": true`, paraphrased).
    - Run `ARCADE_WORK=<work> python3 build_final.py`. It hides tabs that are off, sets the drug toggle default, and embeds the profile card.
 4. **Test** at 390 px mobile with `test_all_tabs.py`: every enabled tab, quiz start, keyboard, games, light and dark themes, and no page errors. Test sync with `test_sync_two_devices.py`. The build prints the page size and fails over 15.5 MB, and fails on a missing or duplicate question id.
-5. **Publish:** declare `{db:{}, user:{}, sample:{}, tts:{}}` first (`sample` lets 💊 Med Cards and 🎬 Study Studio ask Claude; `tts` narrates Studio lessons) (add `room:{}` if the student wants 👥 Study buddy and ⚔️ Quiz battle with classmates), then publish. Also save the profile library with the arcade.
+5. **Publish:** declare `{db:{}, user:{}, sample:{}, tts:{}, downloads:true}` first (`sample` lets 💊 Med Cards and 🎬 Study Studio ask Claude; `tts` narrates Studio lessons; `downloads` lets 💾 save buttons work) (add `room:{}` if the student wants 👥 Study buddy and ⚔️ Quiz battle with classmates), then publish. Also save the profile library with the arcade.
 6. **Finish:** give a short summary per tab with counts, and point out the ⚠️ conflicts most likely to show up on the exam.
 
 ## Tabs
