@@ -10,16 +10,19 @@ CSS = '''
 JS = r'''
 // ---------- PROGRESS + SCORES: SYNC TO ACCOUNT ----------
 (()=>{
- const PK=["ppArcadeFinal","ppGamesFinal","ppMockFinal","ppDoneFinal","ppWeakFinal","ppFinalDate"];
+ const PK0=["ppArcadeFinal","ppGamesFinal","ppMockFinal","ppDoneFinal","ppWeakFinal","ppFinalDate"];
+ // add-on progress keys: any localStorage key starting "ppx" + a capital letter (e.g. ppxSrs, ppxQfix) syncs too
+ const isPK=k=>PK0.includes(k)||/^ppx[A-Z]/.test(k);
+ const allPK=R=>{ const s=new Set(PK0); try{ for(let i=0;i<LS.length;i++){ const k=LS.key(i); if(isPK(k)) s.add(k); } }catch(_){} if(R) Object.keys(R).forEach(k=>{ if(isPK(k)) s.add(k); }); return [...s]; };
  const TK="ppSyncTimes"; const LS=window.localStorage; let T={};
  try{ T=JSON.parse(LS.getItem(TK)||"{}"); }catch(_){}
  const proto=Storage.prototype, orig=proto.setItem; let applying=false, REF=null, pushT=0;
  const msg=t=>{ ["myProgSync","syncPr"].forEach(id=>{ const e=$(id); if(e) e.textContent=t; }); };
  function push(){ if(!REF) return; clearTimeout(pushT); pushT=setTimeout(async()=>{
-   const doc={}; PK.forEach(k=>{ const v=LS.getItem(k); if(v!=null) doc[k]={v,t:T[k]||Date.now()}; });
+   const doc={}; allPK().forEach(k=>{ const v=LS.getItem(k); if(v!=null) doc[k]={v,t:T[k]||Date.now()}; });
    try{ await REF.set(doc); msg("☁️ Progress synced to your account"); }catch(_){ msg("📱 Progress saved on this device (sync failed)"); } },1500); }
  proto.setItem=function(k,v){ orig.call(this,k,v);
-   try{ if(this===LS&&PK.includes(k)&&!applying){ T[k]=Date.now(); orig.call(LS,TK,JSON.stringify(T)); push(); drawProg(); } }catch(_){} };
+   try{ if(this===LS&&isPK(k)&&!applying){ T[k]=Date.now(); orig.call(LS,TK,JSON.stringify(T)); push(); drawProg(); } }catch(_){} };
  // ----- dashboard -----
  function drawProg(){ const g=$("myProgGrid"); if(!g) return;
    let flashN=0, notesN=0, notesAll=0, tlN=0, gN=0, mockBest=null, mockLast=null, weakN=0;
@@ -41,10 +44,10 @@ JS = r'''
    const id=await user.id(); const ref=db.collection("data/users/"+id).doc("arcadeProgress");
    const snap=await ref.get(); const R=snap.exists?snap.data():{}; let changed=false;
    applying=true;
-   for(const k of PK){ const r=R[k]; if(r&&r.t>(T[k]||0)&&typeof r.v==="string"){ orig.call(LS,k,r.v); T[k]=r.t; changed=true; } }
+   for(const k of allPK(R)){ const r=R[k]; if(r&&r.t>(T[k]||0)&&typeof r.v==="string"){ orig.call(LS,k,r.v); T[k]=r.t; changed=true; } }
    orig.call(LS,TK,JSON.stringify(T)); applying=false;
    REF=ref;
-   const needPush=PK.some(k=>LS.getItem(k)!=null&&(!R[k]||(T[k]||0)>R[k].t||!T[k]));
+   const needPush=allPK().some(k=>LS.getItem(k)!=null&&(!R[k]||(T[k]||0)>R[k].t||!T[k]));
    if(changed){ let done=false; try{ done=sessionStorage.getItem("ppSyncReloaded")==="1"; }catch(_){}
      if(!done){ try{ sessionStorage.setItem("ppSyncReloaded","1"); }catch(_){} msg("☁️ Loading your progress…"); location.reload(); return; } }
    if(needPush&&(snap.exists||!snap.metadata||!snap.metadata.fromCache)) push(); else msg("☁️ Progress synced to your account");

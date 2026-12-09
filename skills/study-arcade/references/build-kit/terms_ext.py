@@ -17,7 +17,7 @@ if os.path.exists(_gp):
     for _c, _n in _G.get('cats', {}).items():
         HAVE.append([int(_c) if _c.isdigit() else _c, _n])
     for t in _G.get('terms', []):
-        T.append({'c': t['c'], 't': t['t'], 'd': t['d'], 'a': t.get('a', ''), 'f': 1 if (t['t'].lower() in FIN and t['c'] in ORDER) else 0, **({'s': 1} if t.get('s') else {})})
+        T.append({'c': t['c'], 't': t['t'], 'd': t['d'], 'a': t.get('a', ''), 'f': 1 if (t['t'].lower() in FIN and t['c'] in ORDER) else 0, **({'s': 1} if t.get('s') else {}), **({k: t[k] for k in ('syl', 'parts', 'hl') if t.get(k)})})
 EXTRA = [('A','Acronyms','NA'),('B','Nursing basics','NB'),('P','Body positions','NP')]
 import glob as _glob, re as _re
 _known = dict(CHAPS)

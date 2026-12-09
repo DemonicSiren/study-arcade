@@ -137,7 +137,7 @@ body.light #lkPop,body.light #glPop{border-color:#cfcde0;box-shadow:0 8px 30px #
 body.light .dis,body.light .gby{color:var(--muted)}
 body.light .trapans{color:#13804f}
 body.light .ytrow,body.light .review,body.light .tlb{border-color:#e2e0ec}
-body.light .sw span{background:#c9c7d6}
+body.light .sw span{background:#c9c7d6}body.light .sw input:checked+span{background:var(--accent)}
 body.light h1 span{color:color-mix(in srgb,var(--accent) 70%,#000)}
 body.light.hl-bold .gl{color:color-mix(in srgb,var(--accent) 55%,#000)}
 body.light.hl-line .gl{text-decoration-color:color-mix(in srgb,var(--accent) 75%,#000)}
@@ -302,9 +302,13 @@ JS = r'''
  // ----- export / import -----
  const enc=o=>"STUDYARCADE-"+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
  const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.trim().replace(/^STUDYARCADE-/,"")))));
- const KEEP=["hl","off","style","hide","theme","cb","size","mine","rx","tools"];
- function adopt(o){ KEEP.forEach(k=>{ if(o[k]!==undefined) ST[k]=o[k]; }); if(!Array.isArray(ST.mine)) ST.mine=[]; if(!Array.isArray(ST.off)) ST.off=[]; ST.draft=null; }
- $("stExp").onclick=async()=>{ const o={}; KEEP.forEach(k=>o[k]=ST[k]); const code=enc(o); $("stCode").textContent=code;
+ const KEEP=["hl","off","style","hide","theme","cb","size","mine","rx","tools","xTabs","xAuto","xVol","xChime","xForgive","xNoShame","xCountOn","xNoiseVol","xCheck","xTpw","quiz"];
+ // v2 codes carry every setting (add-ons store theirs in ST too) plus "version"; unknown tool ids are dropped on import.
+ const STSKIP=["draft","version"];
+ function adopt(o){ Object.keys(o||{}).forEach(k=>{ if(!STSKIP.includes(k)&&(KEEP.includes(k)||(o.version||1)>=2)&&o[k]!==undefined) ST[k]=o[k]; });
+   if(ST.tools&&typeof ST.tools==="object"&&typeof LT_CATS!=="undefined"){ const ok=new Set(Object.values(LT_CATS).flat()); Object.keys(ST.tools).forEach(k=>{ if(!ok.has(k)) delete ST.tools[k]; }); }
+   if(!Array.isArray(ST.mine)) ST.mine=[]; if(!Array.isArray(ST.off)) ST.off=[]; ST.draft=null; }
+ $("stExp").onclick=async()=>{ const o={version:2}; Object.keys(ST).forEach(k=>{ if(!STSKIP.includes(k)) o[k]=ST[k]; }); const code=enc(o); $("stCode").textContent=code;
    try{ await navigator.clipboard.writeText(code); $("stCode").insertAdjacentText("afterbegin","✅ Copied! "); }catch(_){ $("stCode").insertAdjacentText("afterbegin","Select and copy this: "); } };
  $("stImpBtn").onclick=()=>$("stImpBox").classList.toggle("hidden");
  $("stImpGo").onclick=()=>{ try{ adopt(dec($("stImp").value)); save(); applyLook(); syncBoxes(); rebuild(); $("stCode").textContent="✅ Settings applied."; $("stImpBox").classList.add("hidden"); }catch(_){ $("stCode").textContent="⚠️ That code didn't work. Copy the whole STUDYARCADE-… line."; } };
@@ -316,7 +320,7 @@ JS = r'''
    if(!db||!user){ clearTimeout(tm); syncMsg("📱 Saved on this device. Sign in to Claude to sync across devices."); return; }
    const id=await user.id(); const ref=db.collection("data/users/"+id).doc("arcadeSettings");
    const snap=await ref.get(); clearTimeout(tm);
-   if(snap.exists){ const r=snap.data(); if((r.updated||0)>(ST.updated||0)){ adopt(r); ST.updated=r.updated; try{localStorage.setItem(SK,JSON.stringify(pack()));}catch(_){} applyLook(); syncBoxes(); rebuild(); } }
+   if(snap.exists){ const r=snap.data(); if((r.updated||0)>(ST.updated||0)){ adopt(Object.assign({},r,{version:2})); ST.updated=r.updated; try{localStorage.setItem(SK,JSON.stringify(pack()));}catch(_){} applyLook(); syncBoxes(); rebuild(); } }
    CLOUD=ref;
    if(!snap.exists||(ST.updated||0)>((snap.data()||{}).updated||0)){ if(snap.exists||!snap.metadata||!snap.metadata.fromCache) await ref.set(pack()); }
    syncMsg("☁️ Synced to your Claude account: your themes and settings follow you to any device.");

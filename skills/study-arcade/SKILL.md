@@ -1,11 +1,11 @@
 ---
 name: study-arcade
-description: "Builds a customizable, ADHD-friendly 'Study Arcade' exam-review web page (notes, practice exams, mock exam, flashcards, games, running glossary, themes, account-synced progress) from a student's lecture slides, teacher practice questions, classmates' guides and other material. Includes 28 accessibility & learning-style tools in 8 groups. Driven by saved profiles (Nursing Pathophysiology and General presets included; students can add, import, export and switch profiles). Use when a student asks for a study arcade, study guide, exam review, practice test, flashcards or study games, or wants to set up, import or change a study-arcade profile or glossary."
+description: "Builds a customizable, ADHD-friendly 'Study Arcade' exam-review web page (notes, practice exams, mock exam, flashcards, games, running glossary, themes, account-synced progress) from a student's lecture slides, teacher practice questions, classmates' guides and other material. Includes 72 accessibility & learning-style tools in 11 groups, spaced-repetition flashcards, Next Gen NCLEX items and in-page question reports. Driven by saved profiles (presets for Nursing Pathophysiology, Pharmacology, Med-Surg and Mental Health, Anatomy & Physiology, General Sciences and any course; students can add, import, export and switch profiles). Use when a student asks for a study arcade, study guide, exam review, practice test, flashcards or study games, or wants to set up, import or change a study-arcade profile or glossary."
 ---
 
 # Study Arcade (customizable template)
 
-Build ONE single-file HTML "Study Arcade" per exam and publish it as an artifact. Everything is driven by the active **profile**. Options are listed in `references/customize.md`, and the presets are in `references/presets/`: `nursing-patho.json` and `general.json`.
+Build ONE single-file HTML "Study Arcade" per exam and publish it as an artifact. Everything is driven by the active **profile**. Options are listed in `references/customize.md`, and the presets are in `references/presets/` (table in `customize.md` → Presets): `nursing-patho`, `nursing-pharm`, `nursing-med-surg`, `nursing-mental-health`, `anatomy`, `sciences` and `general`.
 
 ## 0. Profiles (always first)
 - **Profile library:** all of the student's profiles live in ONE file, `study-arcade-profiles.json`. Where to find it, how to save it, and how to add / import / export / switch profiles: see `references/customize.md` → Profile library.
@@ -39,18 +39,19 @@ Build ONE single-file HTML "Study Arcade" per exam and publish it as an artifact
 6. **Questions:** the correct option is the longest in no more than `questions.longest_correct_max` of questions. Write only the styles in `questions.styles`.
 7. **ADHD-friendly:** if `learner.adhd_friendly` is on, use short bullets, **bold** keywords, tables, memory tricks and small timed blocks (`study_block_minutes`).
 8. **Tailor to how they learn:** read `learner.how_i_learn` and `learner.categories` before writing, and pass them to every helper. Adapt the content style (tables vs stories, spoken-style notes, worked math steps, gentler tone) as described in `learning-tools.md`.
+9. **Preset style:** follow `style_notes` and pass it to every helper. The Nurse Challenge mode names come from `challenge`, so write its two question styles to match (e.g. mental health: why-questions plus best-therapeutic-response questions).
 
 ## Workflow
 1. **Inventory:** extract slide text (marking highlights), slide images, teacher questions with the answer key, and classmates' guides into a work folder (`src/`, `simg/`, `guides/`). Helper scripts are in `references/build-kit/`.
 2. **Parallel helpers:** one per chapter or system group.
-   - Give each one `build-kit/RULES_content_helpers.md`, adapted to the profile and the topic list.
+   - Run `python build-kit/make_rules.py <work>`: it fills `RULES_content_helpers.md` from the profile (subject, units and topics, drugs, question styles, how they learn) and writes `<work>/RULES_content_helpers.md`. Give each helper that filled copy plus its topic list. Copy `fixlog.json` from the profile library into `<work>` first, if there is one.
    - Each returns strict JSON per chapter/system, validated with python, and works in its OWN scratch folder.
 3. **Build:**
    - Write the active profile to `<work>/profile.json` and the glossary to `<work>/terms/glossary.json`.
    - Put the exam's units in the profile (`units`: id, name, topics, source, questions) and `exam.total`. The build reads them, so no code edits are needed.
    - Run `ARCADE_WORK=<work> python3 build_final.py`. It hides tabs that are off, sets the drug toggle default, and embeds the profile card.
-4. **Test** at 390 px mobile with `test_all_tabs.py`: every enabled tab, quiz start, keyboard, games, light and dark themes, and no page errors. Test sync with `test_sync_two_devices.py`.
-5. **Publish:** declare `{db:{}, user:{}}` first, then publish. Also save the profile library with the arcade.
+4. **Test** at 390 px mobile with `test_all_tabs.py`: every enabled tab, quiz start, keyboard, games, light and dark themes, and no page errors. Test sync with `test_sync_two_devices.py`. The build prints the page size and fails over 15.5 MB, and fails on a missing or duplicate question id.
+5. **Publish:** declare `{db:{}, user:{}}` first (add `room:{}` if the student wants 👥 Study buddy and ⚔️ Quiz battle with classmates), then publish. Also save the profile library with the arcade.
 6. **Finish:** give a short summary per tab with counts, and point out the ⚠️ conflicts most likely to show up on the exam.
 
 ## Tabs
@@ -71,13 +72,26 @@ Any tab can be switched off in `profile.tabs`. Full specs are in `references/fea
 - **Abbreviations:** give every term its abbreviation(s).
 
 ## Settings page (built in)
-- **🧰 Learning Tools:** 8 groups (👁️ Reading & visual, 👂 Listening, 🎯 Focus & attention, ⏱️ Time & test anxiety, 🌿 Sensory & calm, 🧠 Memory & organization, 🔢 Math, ✋ Motor & touch). That's 28 tools, each on its own switch, including easy-read font, spacing, reading tint/ruler, read-aloud, extra time, focus mode, break reminders, calm mode, calculator and bigger buttons. Defaults come from `learner.tools`. Full list: `references/learning-tools.md`.
+- **🧰 Learning Tools:** 11 groups (👁️ Reading & visual, 👂 Listening, 🎯 Focus & attention, ⏱️ Time & test anxiety, 🌿 Sensory & calm, 🧠 Memory & organization, 🔢 Math, ✋ Motor & touch, ✍️ Writing & typing, 🗣️ Language & vocabulary, 🧩 Big picture & structure). That's 72 tools, each on its own switch, plus one-tap bundles named by need and a 20-second Try it on every tool. Highlights: read-along word highlight, spaced flashcards, step-by-step dosage math, lab range bars, say it simpler, question key words, main idea first, voice answers, forgive spelling. Content tools read helper fields (`big`, `simple`, `words`, `rules`, `qs`, `think`, `calc`, `labs` …) and hide when a field is missing. Defaults come from `learner.tools`. Full list: `references/learning-tools.md`.
 - **Term highlights:** with per-category toggles.
 - **💊 Drugs** toggle.
 - **📋 Arcade profile:** copy it as a code.
+- **🧩 Make a profile:** a guided form (start from any preset or this arcade's profile; class, test material, drugs, exam size, tabs, learning groups) that outputs a `STUDYPROFILE-` code to paste back for import. Recommended tools for each picked group are switched on.
 - **Themes:** 14 dark and 6 light, plus colorblind mode, text size, and 🎨 make-your-own themes.
 - **☁️ Sync:** settings and progress follow the viewer's Claude account in each arcade. 📤/📥 settings codes carry them between arcades.
+- **🛠️ Question reports, ⚙️ Quiz defaults, 🧹 Reset and backup, 🗑️ Clear my data, ⌨️ Keyboard & screen reader, My tabs, Match my device theme, volume and streak options.**
 - **Defaults:** `look.settings_code` becomes the page default (see `starter-settings.md`).
+
+## Fixing reported questions
+Students tap 🛠️ Report on a question. When they paste a `STUDYFIX-` code (base64 UTF-8 JSON: `version`, `subject`, `built`, `reports[]` with `id`, `status`, `reasons`, `note`, `snap` = the question as built, correct first, `edit` = their own version or null) or attach the .json:
+1. Match each report to its question by `id` in the work folder (or by `snap` text).
+2. Check it against the course material in `source_priority` order, never outside knowledge alone.
+3. Decide: **fix** (rewrite; keep 4 options, correct first, longest-correct ≤ 30%), **remove** (off-scope, duplicate, unfixable; "makes no sense" ones are rewritten to test one clear slide fact, else removed), **keep** (one-line reason), or **ask** (sources disagree: show both, add a ⚠️ Trap Sheet entry). Never reword teacher questions (`t-…` ids): a disputed key is **ask**. A student edit is a proposal: accept it if the sources back it.
+4. Record every decision in `fixlog.json` in the profile library, keyed by id: `{"12-q-07":{"action":"fix","why":"…","date":"YYYY-MM-DD","q":"…","o":[…],"e":"…"}}`. Never delete entries. Copy it into `<work>` and rebuild: the build applies it and the page shows the student a summary.
+5. Reply with a short table: question, decision, one-line reason.
+
+## Other codes students may paste
+- `STUDYDEBRIEF-` (after the exam, from 🎯 Game Plan): topics that showed up, question styles, what felt unprepared, optional score. Save it in the profile (`debriefs`) and weight the next arcade's notes, questions and Real Exam Mix toward those topics and styles.
 
 ## Getting material in
 For recorded lectures, ChatGPT share links, SimpleNursing and YouTube, see `references/sources.md`. Students sign in to their own accounts; never type passwords.

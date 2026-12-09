@@ -3,11 +3,61 @@
  "notes": [
   {
    "title": "⭐ [Sample] Anemia",
-   "html": "<ul><li><b>Anemia</b>: sample note text. Treated with <span class=\"rx\"><span class=\"rxc\">ACE inhibitors</span><span class=\"rxn\"><span class=\"rxp\"> (</span>lisinopril<span class=\"rxp\">)</span></span></span>.</li></ul><div class=\"tadd\">🍎 <b>Teacher adds:</b> sample.</div>"
+   "html": "<ul><li><b>Anemia</b>: sample note text. Treated with <span class=\"rx\"><span class=\"rxc\">ACE inhibitors</span><span class=\"rxn\"><span class=\"rxp\"> (</span>lisinopril<span class=\"rxp\">)</span></span></span>.</li></ul><div class=\"tadd\">🍎 <b>Teacher adds:</b> sample.</div><table><tr><th>Lab</th><th>Value</th></tr><tr><td>Potassium</td><td><span data-lab=\"Potassium\">6.2</span> mEq/L</td></tr></table><div class=\"pic\" data-desc=\"[Sample] A drawing of the heart with the left side shaded.\">🖼️ [Sample] slide picture</div><ul><li class=\"nice\">[Sample] Nice-to-know detail, unlikely on the test.</li><li data-src=\"S14\">[Sample] Give 250 mg of the sample drug, 5 mL per dose.</li></ul>",
+   "big": "[Sample] Anemia is the main idea of this section.",
+   "simple": "<ul><li>[Sample] <b>Anemia</b> in plain words. Short sentence one.</li><li>Short sentence two.</li></ul>",
+   "words": [
+    [
+     "Anemia",
+     "sample plain meaning"
+    ],
+    [
+     "Ischemia",
+     "not enough blood flow"
+    ]
+   ],
+   "rules": [
+    "If you see [Sample] clue 0 → think Anemia",
+    "If you see chest pain at rest → think unstable"
+   ],
+   "talk": [
+    "[Sample] The table shows Anemia in words."
+   ],
+   "why": [
+    [
+     "[Sample] Fact one",
+     "because of the sample reason"
+    ]
+   ]
   },
   {
    "title": "⭐ [Sample] DVT",
-   "html": "<ul><li><b>DVT</b>: sample note text. Treated with <span class=\"rx\"><span class=\"rxc\">ACE inhibitors</span><span class=\"rxn\"><span class=\"rxp\"> (</span>lisinopril<span class=\"rxp\">)</span></span></span>.</li></ul><div class=\"tadd\">🍎 <b>Teacher adds:</b> sample.</div>"
+   "html": "<ul><li><b>DVT</b>: sample note text. Treated with <span class=\"rx\"><span class=\"rxc\">ACE inhibitors</span><span class=\"rxn\"><span class=\"rxp\"> (</span>lisinopril<span class=\"rxp\">)</span></span></span>.</li></ul><div class=\"tadd\">🍎 <b>Teacher adds:</b> sample.</div><table><tr><th>Lab</th><th>Value</th></tr><tr><td>Potassium</td><td><span data-lab=\"Potassium\">6.2</span> mEq/L</td></tr></table><div class=\"pic\" data-desc=\"[Sample] A drawing of the heart with the left side shaded.\">🖼️ [Sample] slide picture</div><ul><li class=\"nice\">[Sample] Nice-to-know detail, unlikely on the test.</li><li data-src=\"S14\">[Sample] Give 250 mg of the sample drug, 5 mL per dose.</li></ul>",
+   "big": "[Sample] DVT is the main idea of this section.",
+   "simple": "<ul><li>[Sample] <b>DVT</b> in plain words. Short sentence one.</li><li>Short sentence two.</li></ul>",
+   "words": [
+    [
+     "DVT",
+     "sample plain meaning"
+    ],
+    [
+     "Ischemia",
+     "not enough blood flow"
+    ]
+   ],
+   "rules": [
+    "If you see [Sample] clue 1 → think DVT",
+    "If you see chest pain at rest → think unstable"
+   ],
+   "talk": [
+    "[Sample] The table shows DVT in words."
+   ],
+   "why": [
+    [
+     "[Sample] Fact one",
+     "because of the sample reason"
+    ]
+   ]
   }
  ],
  "questions": [
@@ -21,7 +71,19 @@
     "Distractor B0",
     "Distractor C0"
    ],
-   "e": "[Sample] Rationale."
+   "e": "[Sample] Rationale.",
+   "id": "10-q-01",
+   "qs": "[Sample] Plain words: Question 0 about Anemia?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -33,7 +95,19 @@
     "Distractor B1",
     "Distractor C1"
    ],
-   "e": "[Sample] Rationale."
+   "e": "[Sample] Rationale.",
+   "id": "10-q-02",
+   "qs": "[Sample] Plain words: Question 1 about DVT?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -45,7 +119,19 @@
     "Distractor B2",
     "Distractor C2"
    ],
-   "e": "[Sample] Rationale."
+   "e": "[Sample] Rationale.",
+   "id": "10-q-03",
+   "qs": "[Sample] Plain words: Question 2 about Anemia?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -57,7 +143,19 @@
     "Distractor B3",
     "Distractor C3"
    ],
-   "e": "[Sample] Rationale."
+   "e": "[Sample] Rationale.",
+   "id": "10-q-04",
+   "qs": "[Sample] Plain words: Question 3 about DVT?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -69,7 +167,19 @@
     "Distractor B4",
     "Distractor C4"
    ],
-   "e": "[Sample] Rationale."
+   "e": "[Sample] Rationale.",
+   "id": "10-q-05",
+   "qs": "[Sample] Plain words: Question 4 about Anemia?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -81,7 +191,19 @@
     "Distractor B5",
     "Distractor C5"
    ],
-   "e": "[Sample] Rationale."
+   "e": "[Sample] Rationale.",
+   "id": "10-q-06",
+   "qs": "[Sample] Plain words: Question 5 about DVT?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -93,7 +215,19 @@
     "Distractor B6",
     "Distractor C6"
    ],
-   "e": "[Sample] Rationale."
+   "e": "[Sample] Rationale.",
+   "id": "10-q-07",
+   "qs": "[Sample] Plain words: Question 6 about Anemia?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -105,7 +239,19 @@
     "Distractor B7",
     "Distractor C7"
    ],
-   "e": "[Sample] Rationale."
+   "e": "[Sample] Rationale.",
+   "id": "10-q-08",
+   "qs": "[Sample] Plain words: Question 7 about DVT?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -117,7 +263,19 @@
     "Distractor B8",
     "Distractor C8"
    ],
-   "e": "[Sample] Rationale."
+   "e": "[Sample] Rationale.",
+   "id": "10-q-09",
+   "qs": "[Sample] Plain words: Question 8 about Anemia?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -129,7 +287,19 @@
     "Distractor B9",
     "Distractor C9"
    ],
-   "e": "[Sample] Rationale."
+   "e": "[Sample] Rationale.",
+   "id": "10-q-10",
+   "qs": "[Sample] Plain words: Question 9 about DVT?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -141,7 +311,19 @@
     "Distractor B10",
     "Distractor C10"
    ],
-   "e": "[Sample] Rationale."
+   "e": "[Sample] Rationale.",
+   "id": "10-q-11",
+   "qs": "[Sample] Plain words: Question 10 about Anemia?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -153,7 +335,19 @@
     "Distractor B11",
     "Distractor C11"
    ],
-   "e": "[Sample] Rationale."
+   "e": "[Sample] Rationale.",
+   "id": "10-q-12",
+   "qs": "[Sample] Plain words: Question 11 about DVT?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   }
  ],
  "nclex": [
@@ -168,7 +362,19 @@
     "Distractor C100"
    ],
    "e": "[Sample] Rationale.",
-   "risk": 1
+   "risk": 1,
+   "id": "10-ncx-01",
+   "qs": "[Sample] Plain words: Question 100 about Anemia?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -181,7 +387,19 @@
     "Distractor C101"
    ],
    "e": "[Sample] Rationale.",
-   "risk": 1
+   "risk": 1,
+   "id": "10-ncx-02",
+   "qs": "[Sample] Plain words: Question 101 about DVT?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -194,7 +412,19 @@
     "Distractor C102"
    ],
    "e": "[Sample] Rationale.",
-   "risk": 1
+   "risk": 1,
+   "id": "10-ncx-03",
+   "qs": "[Sample] Plain words: Question 102 about Anemia?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -207,7 +437,19 @@
     "Distractor C103"
    ],
    "e": "[Sample] Rationale.",
-   "risk": 0
+   "risk": 0,
+   "id": "10-ncx-04",
+   "qs": "[Sample] Plain words: Question 103 about DVT?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -220,7 +462,19 @@
     "Distractor C104"
    ],
    "e": "[Sample] Rationale.",
-   "risk": 0
+   "risk": 0,
+   "id": "10-ncx-05",
+   "qs": "[Sample] Plain words: Question 104 about Anemia?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -233,7 +487,19 @@
     "Distractor C105"
    ],
    "e": "[Sample] Rationale.",
-   "risk": 0
+   "risk": 0,
+   "id": "10-ncx-06",
+   "qs": "[Sample] Plain words: Question 105 about DVT?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   }
  ],
  "cp": [
@@ -249,7 +515,19 @@
    ],
    "e": "[Sample] Rationale.",
    "mode": "patho",
-   "tip": "sample tip"
+   "tip": "sample tip",
+   "id": "10-cp-01",
+   "qs": "[Sample] Plain words: Question 200 about Anemia?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -263,7 +541,19 @@
    ],
    "e": "[Sample] Rationale.",
    "mode": "patho",
-   "tip": "sample tip"
+   "tip": "sample tip",
+   "id": "10-cp-02",
+   "qs": "[Sample] Plain words: Question 201 about DVT?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -277,7 +567,19 @@
    ],
    "e": "[Sample] Rationale.",
    "mode": "patho",
-   "tip": "sample tip"
+   "tip": "sample tip",
+   "id": "10-cp-03",
+   "qs": "[Sample] Plain words: Question 202 about Anemia?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -291,7 +593,19 @@
    ],
    "e": "[Sample] Rationale.",
    "mode": "clinical",
-   "tip": "sample tip"
+   "tip": "sample tip",
+   "id": "10-cp-04",
+   "qs": "[Sample] Plain words: Question 203 about DVT?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -305,7 +619,19 @@
    ],
    "e": "[Sample] Rationale.",
    "mode": "clinical",
-   "tip": "sample tip"
+   "tip": "sample tip",
+   "id": "10-cp-05",
+   "qs": "[Sample] Plain words: Question 204 about Anemia?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -319,7 +645,19 @@
    ],
    "e": "[Sample] Rationale.",
    "mode": "clinical",
-   "tip": "sample tip"
+   "tip": "sample tip",
+   "id": "10-cp-06",
+   "qs": "[Sample] Plain words: Question 205 about DVT?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   }
  ],
  "flashcards": [
@@ -400,7 +738,19 @@
     "Distractor B300",
     "Distractor C300"
    ],
-   "e": "[Sample] Rationale."
+   "e": "[Sample] Rationale.",
+   "id": "10-trap-01",
+   "qs": "[Sample] Plain words: Question 300 about Anemia?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -412,7 +762,19 @@
     "Distractor B301",
     "Distractor C301"
    ],
-   "e": "[Sample] Rationale."
+   "e": "[Sample] Rationale.",
+   "id": "10-trap-02",
+   "qs": "[Sample] Plain words: Question 301 about Anemia?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   }
  ],
  "cheat": "<h4>Circulatory</h4><ul><li>[Sample] cheat line</li></ul>",
@@ -504,7 +866,19 @@
     "Distractor B400",
     "Distractor C400"
    ],
-   "e": "[Sample] Rationale."
+   "e": "[Sample] Rationale.",
+   "id": "10-gq-01",
+   "qs": "[Sample] Plain words: Question 400 about Student guide?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -516,7 +890,19 @@
     "Distractor B401",
     "Distractor C401"
    ],
-   "e": "[Sample] Rationale."
+   "e": "[Sample] Rationale.",
+   "id": "10-gq-02",
+   "qs": "[Sample] Plain words: Question 401 about Student guide?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -528,7 +914,19 @@
     "Distractor B402",
     "Distractor C402"
    ],
-   "e": "[Sample] Rationale."
+   "e": "[Sample] Rationale.",
+   "id": "10-gq-03",
+   "qs": "[Sample] Plain words: Question 402 about Student guide?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   },
   {
    "c": 10,
@@ -540,7 +938,19 @@
     "Distractor B403",
     "Distractor C403"
    ],
-   "e": "[Sample] Rationale."
+   "e": "[Sample] Rationale.",
+   "id": "10-gq-04",
+   "qs": "[Sample] Plain words: Question 403 about Student guide?",
+   "think": [
+    "Find what the question asks",
+    "Pick the answer that matches the main idea"
+   ],
+   "ew": [
+    "",
+    "Distractor A is wrong because of a sample reason.",
+    "Distractor B is wrong because of a sample reason.",
+    "Distractor C is wrong because of a sample reason."
+   ]
   }
  ]
 }

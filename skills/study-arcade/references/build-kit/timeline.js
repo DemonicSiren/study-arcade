@@ -38,6 +38,19 @@ function tlBuild(){
       ["🛌 Stop early. Pack your stuff, set two alarms, sleep. Sleep locks in what you learned.","plan",0,"","rv_4"]]});
   }
   TL.push({d:TLDATE,t:"Exam day 🍀",b:[["⭐ 15-min warm-up only: 🃏 Flashcards (All) + skim 💡 Memory Hacks. No new material.","flash",15,"","ex_0"],["🍳 Eat protein, drink water, arrive early. Read every question twice. You've got this.","plan",0,"","ex_1"]]});
+  return tlAdapt(TL); }
+// Adaptive plan: in the last 5 days before the exam, a reading block on a unit you've mastered
+// (8+ answers, 80%+ right, at most 1 weak spot; stats from ppxChStats) becomes a Weak Spots drill on your weakest topics.
+// Ticked blocks never change: a ticked reading block stays, a ticked swapped block ("sw<unit>") stays swapped.
+function tlAdapt(TL){ let st={}; try{ st=JSON.parse(localStorage.getItem("ppxChStats")||"{}")||{}; }catch(_){}
+  const wk={}, wt={}; try{ Object.values(typeof WEAK!=="undefined"&&WEAK||{}).forEach(w=>{ wk[w.c]=(wk[w.c]||0)+1; if(w.topic) wt[w.topic]=(wt[w.topic]||0)+1; }); }catch(_){}
+  const mast=c=>{ const s=st[c]; return !!(s&&s[1]>=8&&s[0]/s[1]>=0.8&&(wk[c]||0)<=1); };
+  const top=Object.entries(wt).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0].replace(/[<>&"]/g,""));
+  const ex=dOf(TLDATE);
+  TL.forEach(D=>{ const left=Math.round((ex-dOf(D.d))/864e5); if(left>5||left<1) return;
+    D.b=D.b.map(B=>{ const m=/^s(.+)_0$/.exec(B[4]); if(!m) return B; const c=m[1], sk="sw"+c;
+      if(DN[TLK][B[4]]) return B; if(!DN[TLK][sk]&&!mast(c)) return B;
+      return [`🎯 Weak Spots drill${top.length?": "+top.join(", "):" on your misses"}.<span class="tlsw">🔄 Swapped in: you've mastered ${CHN[c]}, so this block drills your weakest topics instead of re-reading.</span>`,"weak",25,"",sk]; }); });
   return TL; }
 function tlDraw(){ const today=new Date(); const iso=isoOf(today); const TL=tlBuild(); let all=0,done=0;
   $("tl").innerHTML=TL.map((D,i)=>{ const cls=D.d===iso?"today":(D.d<iso?"past":""); const dd=D.b.filter(B=>DN[TLK][B[4]]).length; all+=D.b.length; done+=dd;

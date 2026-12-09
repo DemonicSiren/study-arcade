@@ -16,6 +16,26 @@
 },
 "terms": [
 {
+"c": 12,
+"t": "Pyelonephritis",
+"d": "[Sample] Infection of the kidney and its pelvis.",
+"syl": "pye·lo·ne·FRY·tis",
+"parts": [
+[
+"pyelo",
+"kidney pelvis"
+],
+[
+"nephr",
+"kidney"
+],
+[
+"-itis",
+"inflammation"
+]
+]
+},
+{
 "c": 10,
 "t": "ABO blood groups",
 "d": "Blood types A, B, AB, and O, based on which A/B antigens are on the RBC membrane; the plasma holds antibodies against the missing antigens."

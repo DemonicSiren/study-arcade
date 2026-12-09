@@ -14,6 +14,51 @@ for c in ORDER:
     if not S[c]: print(f'note: no content file out/S{c}.json, so system {c} is skipped (expected if this exam does not cover it)')
 SYS = [c for c in ORDER if S[c]]
 
+# ---------- question ids + fix log (v1.2.0) ----------
+# Every question needs a stable id "<chapter>-<bank>-<n>" (RULES_content_helpers.md). Reports, edits and fixes key on it.
+# Older content with no ids at all gets hash ids (with a warning); new content with some ids must have all of them.
+QBANKS = {'questions': 'q', 'nclex': 'ncx', 'cp': 'cp', 'trapq': 'trap', 'guideq': 'gq'}
+def _norm(t): return re.sub(r'\W', '', str(t).lower())[:160]
+_all = [(c, b, q) for c in SYS for b in QBANKS for q in (S[c].get(b) or [])]
+_has = sum(1 for _, _, q in _all if q.get('id'))
+_missing = [(c, b, q) for c, b, q in _all if not q.get('id')]
+if _has and _missing:
+    sys.exit('BUILD FAILED: %d question(s) have no id, e.g. %s' % (len(_missing), '; '.join(f'S{c}.{b}: {q.get("q", "")[:60]!r}' for c, b, q in _missing[:3])))
+if not _has and _all:
+    import hashlib
+    print('note: this content has no question ids, so hash ids were made. New helper output must include "id" (see RULES_content_helpers.md).')
+    for c, b, q in _all: q['id'] = f'{c}-{QBANKS[b]}-h' + hashlib.sha1(_norm(q.get('q', '')).encode()).hexdigest()[:8]
+_ids = {}
+for c, b, q in _all:
+    k = _norm(q.get('q', ''))
+    if q['id'] in _ids and _ids[q['id']] != k:
+        sys.exit(f'BUILD FAILED: duplicate question id {q["id"]} (two different questions)')
+    _ids[q['id']] = k
+# fixlog.json (written by Claude when it reviews STUDYFIX- reports): {id: {action: fix|remove|keep|ask, why, date, q?, o?, e?}}
+FIXLOG = {}
+for _fp in (os.path.join(WORK, 'fixlog.json'), os.path.join(WORK, 'build', 'fixlog.json')):
+    if os.path.exists(_fp):
+        FIXLOG = json.load(open(_fp, encoding='utf-8')); break
+_nfix = _nrem = 0
+for c in SYS:
+    for b in QBANKS:
+        L = S[c].get(b)
+        if not L: continue
+        keep = []
+        for q in L:
+            f = FIXLOG.get(q.get('id'))
+            if f and f.get('action') == 'remove': _nrem += 1; continue
+            if f and f.get('action') == 'fix':
+                for k in ('q', 'o', 'e', 'qs', 'think', 'ew', 'topic'):
+                    if k in f: q[k] = f[k]
+                _nfix += 1
+            keep.append(q)
+        S[c][b] = keep
+for _tid in [t for t in TALL if (FIXLOG.get(f't-{t}') or {}).get('action') == 'remove']:
+    TALL.pop(_tid); _nrem += 1
+if FIXLOG: print(f'fixlog: {_nfix} fixed, {_nrem} removed, {len(FIXLOG)} logged')
+RESOLVED = {k: {x: v.get(x) for x in ('action', 'why', 'date')} for k, v in FIXLOG.items()}
+
 def ok4(q): return len(q.get('o', [])) == 4 and len(set(q['o'])) == 4
 
 # ---------- assemble shared data for modules ----------
@@ -29,7 +74,36 @@ json.dump({'traps': TRAPS, 'questions': TRQ}, open(B+'TRAPS.json', 'w'), ensure_
 json.dump(CHEAT, open(B+'CHEAT.json', 'w'), ensure_ascii=False)
 for m in ['cp_ext', 'prep_ext', 'tools_ext', 'games_ext', 'terms_ext', 'settings_ext', 'sync_ext', 'tools_a11y_ext']:
     sys.modules.pop(m, None)
-import tools_ext as TX, cp_ext as CPX, prep_ext as PX, games_ext as GX, terms_ext as TM, settings_ext as SX, sync_ext as SY, tools_a11y_ext as LT
+import tools_ext as TX, cp_ext as CPX, prep_ext as PX, games_ext as GX, terms_ext as TM, settings_ext as SX, sync_ext as SY, tools_a11y_ext as LT, profile_maker_ext as PM
+
+# ---------- add-on modules (v1.2.0) ----------
+# Each add-on is an optional *_ext.py file in this folder. It may export:
+#   GROUPS = [(id, label, who, [tools])]  new Learning Tools groups (appended after the built-in ones)
+#   TOOLS  = {group_id: [tool tuples]}      tools added to an existing (or add-on) group
+#   CSS, JS                                 strings appended after the core modules
+#   DATA (string) or data(ctx) -> string    JS data; ctx is ADDON_CTX (built further down)
+#   SETTINGS_CARD, PLAN_CARD                HTML put in ⚙️ Settings (after 🧰 Learning Tools) / 🎯 Game Plan
+ADDON_NAMES = ['srs_ext', 'quiz_ext', 'reports_ext', 'read_ext', 'write_ext', 'math_ext', 'extras_ext', 'a11y_ext']
+if os.environ.get('ARCADE_ADDONS') is not None:  # comma list to build with only some add-ons (testing)
+    ADDON_NAMES = [x for x in ADDON_NAMES if x in os.environ['ARCADE_ADDONS'].split(',')]
+ADDONS = []
+for _m in ADDON_NAMES:
+    if os.path.exists(os.path.join(KIT, _m + '.py')):
+        sys.modules.pop(_m, None); ADDONS.append(__import__(_m))
+for _a in ADDONS:
+    for _g in getattr(_a, 'GROUPS', []):
+        if not any(x[0] == _g[0] for x in LT.CATS): LT.CATS.append((_g[0], _g[1], _g[2], []))
+for _a in ADDONS:
+    for _gid, _tl in getattr(_a, 'TOOLS', {}).items():
+        _grp = next(x for x in LT.CATS if x[0] == _gid)
+        _have = {t[0] for t in _grp[3]}
+        _grp[3].extend(t for t in _tl if t[0] not in _have)
+    for _g in getattr(_a, 'GROUPS', []):
+        _grp = next(x for x in LT.CATS if x[0] == _g[0]); _have = {t[0] for t in _grp[3]}
+        _grp[3].extend(t for t in _g[3] if t[0] not in _have)
+LT.CARD = LT._card()
+LT.TOOLMAP = {cid: [t[0] for t in tools] for cid, _, _, tools in LT.CATS}
+LT.DATA = 'const LT_CATS=' + json.dumps(LT.TOOLMAP) + ';\n'
 
 def chip(c): return f'<span class="chip ch{c}">{CHN[c]}</span>'
 
@@ -49,7 +123,7 @@ for c in SYS:
     F += [[c, f[1], f[2]] for f in d.get('flashcards', []) if len(f) >= 3]
     for tid in d.get('teacher_keep', []):
         t = TALL.get(tid)
-        if t and ok4(t): addq(Q, {"c": c, "t": 1, "q": t['q'], "o": t['o'], "e": t['e'], "topic": "🍎 Teacher"})
+        if t and ok4(t): addq(Q, {"c": c, "t": 1, "id": f"t-{tid}", "q": t['q'], "o": t['o'], "e": t['e'], "topic": "🍎 Teacher"})
     for q in d.get('guideq', []) or []:
         if ok4(q): GQ.append(dict(q, c=c, gq=1, topic=q.get('topic', 'Student guide')))
 for q in PX.TRQ: addq(Q, dict(q))
@@ -103,12 +177,16 @@ plan = f'''<section id="plan">
 '''
 
 # ---------- NOTES ----------
+NOTE_X = ('big', 'simple', 'words', 'rules', 'talk', 'why', 'vo')  # optional helper fields (RULES_content_helpers.md)
+NX = {}
 nh = ['<section id="notes" class="hidden">', '  <div class="card"><div class="row"><button class="btn" id="openAll">Open all</button><button class="btn" id="closeAll">Close all</button></div><p class="muted" style="margin-bottom:0">Slide information only (classmates\' guides are in 📚 Student Guides). ⭐ = from slides you highlighted. 🖼️ = info pulled out of a picture on the slide. 🍎 = something your teacher\'s questions add. ⚠️ = slide typo or contradiction.</p>',
       '  ' + jumpbar('nch') + '</div>']
 for c in SYS:
     nh.append(f'  <h2 class="chh" id="nch{c}">{chip(c)} <span class="muted" style="font-size:.9rem">{SRCCH[c]} · ~{EXQ[c]} questions</span></h2><div class="dis">{DIS[c]}</div>')
     for i, n in enumerate(S[c]['notes'], 1):
-        nh.append(f'  <details class="note"><summary>{i}. {html.escape(n["title"])}</summary>\n    {n["html"]}\n  </details>')
+        _x = {k: n[k] for k in NOTE_X if n.get(k)}
+        if _x: NX[f'{c}:{i}'] = _x
+        nh.append(f'  <details class="note" data-nx="{c}:{i}"><summary>{i}. {html.escape(n["title"])}</summary>\n    {n["html"]}\n  </details>')
     fl = S[c].get('flags') or []
     if fl:
         nh.append('  <details class="note"><summary>⚠️ Slide typos &amp; contradictions to know</summary><ul>' + ''.join(f'<li>{html.escape(x)}</li>' for x in fl) + '</ul></details>')
@@ -286,14 +364,31 @@ tjs = tjs[:a] + TLJS + tjs[tjs.index('\ndocument.addEventListener("click",e=>{ c
 tjs = tjs.replace('1721', 'Final')
 plan = plan.replace(TX.PLAN, TX.PLAN.replace('🗓️ Your study timeline</div>', '🗓️ Your study timeline <span id="tlWhen"></span></div>').replace('Small blocks, one chapter at a time, quiz right after you read.', 'Small blocks, a few systems a day, quiz right after you read. Set your exam date and the plan rebuilds itself. <label>📅 Exam: <input type="date" id="tlDate" style="background:#222;color:#fff;border:1px solid #555;border-radius:6px;padding:3px"></label>').replace('especially Monday', 'especially the night before').replace('🎬 video', '📚 Student Guide'))
 body = plan.replace('<section id="plan">\n', '<section id="plan">\n' + SY.PLAN_CARD, 1) + notes + guides + sprint + test + CPX.SECTION + ncx + PX.SECTION + flash + gsec + hacks + TM.SECTION + SX.SECTION.replace('<!--LT_CARD-->', LT.CARD) + '</div>\n'
+PROFILE = json.load(open(WORK + '/profile.json', encoding='utf-8')) if os.path.exists(WORK + '/profile.json') else {}
+PM_DATA = PM.data(PROFILE)
+
+# ---------- add-on output ----------
+CX = {str(c): {k: S[c][k] for k in ('calc', 'labs', 'map') if S[c].get(k)} for c in SYS}
+CX = {k: v for k, v in CX.items() if v}
+ADDON_CTX = {'profile': PROFILE, 'NX': NX, 'CX': CX, 'SYS': SYS, 'CHN': CHN, 'Q': Q, 'F': F, 'work': WORK}
+CORE_X = ('const NX=' + json.dumps(NX, ensure_ascii=False) + ';\nconst CX=' + json.dumps(CX, ensure_ascii=False)
+          + ';\nconst FORMULAS=' + json.dumps(PROFILE.get('formulas') or [], ensure_ascii=False)
+          + ';\nconst RESOLVED=' + json.dumps(RESOLVED, ensure_ascii=False) + ';\nconst BUILD_DATE=' + json.dumps(__import__('datetime').date.today().isoformat()) + ';\nconst SCHEMA_VERSION=2' + ';\nconst ARCADE_SUBJECT=' + json.dumps(PROFILE.get('subject', ''), ensure_ascii=False) + ';\n')
+ADDON_DATA = ''.join((_a.data(ADDON_CTX) if hasattr(_a, 'data') else getattr(_a, 'DATA', '')) for _a in ADDONS)
+ADDON_JS = ''.join('\n// ===== ' + _a.__name__ + ' =====\n' + getattr(_a, 'JS', '') for _a in ADDONS)
+ADDON_CSS = ''.join(getattr(_a, 'CSS', '') for _a in ADDONS)
+_sc = ''.join(getattr(_a, 'SETTINGS_CARD', '') for _a in ADDONS)
+if _sc: body = body.replace(LT.CARD, LT.CARD + _sc, 1)
+_pc = ''.join(getattr(_a, 'PLAN_CARD', '') for _a in ADDONS)
+if _pc: body = body.replace(SY.PLAN_CARD, SY.PLAN_CARD + _pc, 1)
+body = body.replace('<!--PROFILE_CARD-->', '<!--PROFILE_CARD-->' + PM.CARD, 1)  # 🧩 profile maker sits under the 📋 profile card
 
 def js(v): return json.dumps(v, ensure_ascii=False).replace('</', '<\\/')
 SYSINFO = {str(c): {"n": len(S[c]['notes']), "dis": DIS[c], "g": bool(S[c].get('guide'))} for c in SYS}
 script = ('<script>\nconst Q = ' + js(Q) + ';\nconst F = ' + js(F) + ';\nconst NCX = ' + js(NC) + ';\nconst GQ = ' + js(GQ) + ';\nconst SYSINFO = ' + js(SYSINFO) + ';\nconst SNQZ=[],SNQ=[];\n'
-          + gdata + CPX.DATA + PX.DATA + eng + extra + CPX.JS + PX.JS.replace('__STRATEGY__', PX.STRATEGY.replace('`', '\\`')) + tjs + gjs + TM.DATA + TM.JS + SX.JS + SY.JS + LT.DATA + LT.JS + '\n</script>\n</body>\n</html>\n')
+          + gdata + CPX.DATA + PX.DATA + eng + extra + CPX.JS + PX.JS.replace('__STRATEGY__', PX.STRATEGY.replace('`', '\\`')) + tjs + gjs + TM.DATA + TM.JS + SX.JS + SY.JS + LT.DATA + LT.JS + PM_DATA + PM.JS + CORE_X + ADDON_DATA + ADDON_JS + '\n</script>\n</body>\n</html>\n')
 script = script.replace('ppWeak1721', 'ppWeakFinal')
-css = TX.CSS + GX.CSS + PX.CSS + TM.CSS + SX.CSS + SY.CSS + LT.CSS + ':root{' + ''.join(f'--c{c}:{COL[c].split(";")[0]};' for c in ORDER) + '}'
-PROFILE = json.load(open(WORK + '/profile.json')) if os.path.exists(WORK + '/profile.json') else {}
+css = TX.CSS + GX.CSS + PX.CSS + TM.CSS + SX.CSS + SY.CSS + LT.CSS + PM.CSS + ADDON_CSS + ':root{' + ''.join(f'--c{c}:{COL[c].split(";")[0]};' for c in ORDER) + '}'
 OFF_TABS = [t for t, on in (PROFILE.get('tabs') or {}).items() if on is False and t != 'settings']
 for _tid in OFF_TABS:
     head = re.sub(r'\s*<button data-t="%s"[^>]*>.*?</button>' % re.escape(_tid), '', head)
@@ -329,8 +424,30 @@ if PROFILE:
              '<div class="row"><button class="btn" id="profCopy">📋 Copy profile code</button></div><div id="profCode" class="hidden muted" style="word-break:break-all;font-size:.75rem;margin-top:6px">' + _pc + '</div></div>')
     body = body.replace('<!--PROFILE_CARD-->', _card)
 out = head.replace('</style>', css + '</style>') + body + '<div id="ftimer"></div><div id="tdone"></div>\n' + script
+# profile.challenge renames the Nurse Challenge tab and its two modes (e.g. mental health: "💬 Therapeutic Response")
+_ch = PROFILE.get('challenge') or {}
+_lab = [('🩺 Nurse Challenge', _ch.get('tab')),
+        ('🔍 Pathophysiology Detective', _ch.get('why')), ('🔍 Patho Detective', _ch.get('why_short') or _ch.get('why')),
+        ('🩺 Clinical Nurse Challenge', _ch.get('scenario')), ('🩺 Clinical Nurse', _ch.get('scenario_short') or _ch.get('scenario'))]
+def _plain(s):  # labels land in HTML and in double-quoted / template JS strings, so keep them to plain text
+    return re.sub(r'[<>&"`\\$]', '', s.strip())
+for _old, _new in _lab:
+    if isinstance(_new, str) and _new.strip():
+        out = out.replace(_old, _plain(_new))
+for _k, _key in (('patho', 'why_how'), ('clinical', 'scenario_how')):
+    _t = _ch.get(_key)
+    if isinstance(_t, str) and _t.strip():
+        out = re.sub(r'(const CPHOW=\{.*?\b' + _k + r':)"[^"]*"', lambda m: m.group(1) + json.dumps(_plain(_t), ensure_ascii=False), out, count=1, flags=re.S)
 os.makedirs(WORK + '/site', exist_ok=True)
 open(OUT, 'w').write(out)
+# ---------- page size guard (artifacts are capped at 16 MB) ----------
+_mb = len(out.encode('utf-8')) / 1048576
+print(f'page size: {_mb:.2f} MB')
+if _mb > 12:
+    _imgs = sorted(((len(m.group(0)), m.group(0)[:60]) for m in re.finditer(r'data:image/[^"\')\s]+', out)), reverse=True)[:8]
+    print(('WARNING' if _mb <= 15.5 else 'BUILD FAILED') + f': page is {_mb:.1f} MB. Largest embedded images:')
+    for n, h in _imgs: print(f'  {n/1048576:.2f} MB  {h}...')
+    if _mb > 15.5: sys.exit('BUILD FAILED: page is over 15.5 MB; shrink or drop the images above (extract_slide_images.py resizes to 1200 px).')
 from collections import Counter
 print('Q', len(Q), dict(Counter(q['c'] for q in Q)), 'teacher', nT, 'NC', len(NC), 'F', len(F), 'GQ', len(GQ), 'CP', len(CPX.CP), 'TRQ', len(PX.TRQ),
       'SORT', len(SORT), 'SLOTS', len(SLOTS), 'TIDY', len(TIDY), 'bytes', len(out))

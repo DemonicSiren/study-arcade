@@ -28,12 +28,12 @@ Reference for SKILL.md. The build kit implements all of these.
   - 🧺 Laundry Sort: all clues dumped on the floor at once, toss each into a basket, Check bounces wrong ones back.
   Write the sort sets, process chains and mnemonics ONLY from the student's notes/memory hacks (same content rules).
 - 🤓 Patho for Dummy: a plain-English guide per chapter. Start with a "Start here" section, then one collapsible `<details class="dsec">` per section, with tables, mnemonics, priorities and a practice question with a hidden answer.
-  - Use ChatGPT's guide from the student's share link if the student has one; otherwise write it yourself from the slides + lecture only.
-  - Add a ⚠️ banner: for the test, slides + answer key win; ChatGPT adds drug names (the teacher may test classes), lab ranges and extras. Mark spots where ChatGPT contradicts the teacher (e.g. NPO) "go with your teacher".
+  - Use an outside guide (e.g. an AI chat the student shares) if the student has one; otherwise write it yourself from the slides + lecture only.
+  - Add a ⚠️ banner: for the test, slides + answer key win; an outside guide may add drug names (the teacher may test classes), lab ranges and extras. Mark spots where the outside guide contradicts the teacher (e.g. NPO) "go with your teacher".
 - 🩺 Nurse Challenge: the student's tests use two question styles a lot.
   - Modes: 🔍 **Pathophysiology Detective** (WHY / mechanism: cause → effect, watch ↑ vs ↓), 🩺 **Clinical Nurse Challenge** (short patient scenario → what is it / most concerning / FIRST action / greatest risk), and 🎯 Both.
   - Content: ~30 + 30 per big chapter, ~15 + 15 per 10-question chapter. Fields: `cp:"patho"|"clinical"`, plus a 🧠 tip appended to the rationale.
-  - Pull ChatGPT's own questions in this style from the student's share links. Keep exact duplicates of existing questions in this tab only (`tabOnly`) so Sprint/Practice don't repeat them.
+  - Pull an outside guide's own questions in this style from links the student shares. Keep exact duplicates of existing questions in this tab only (`tabOnly`) so Sprint/Practice don't repeat them.
   - Add the rest to the main bank, and add Sprint options 🔍 Patho Detective / 🩺 Clinical Nurse.
   - Prompt helpers with a shared CP_RULES.md (style + format + longest-correct ≤30%).
 - 🎯 Weak Spots: wrap `answer()` so every miss in ANY quiz (and in the Mock Exam) is saved in localStorage by question text. A question graduates after 2 correct in a row. The nav button shows the count. Drill all or by chapter, and show the weakest topics.
@@ -103,7 +103,7 @@ Keep build5.py as the base and add each feature as its own python module (tools_
 
   - **💊 Drugs (Settings):** three buttons, Classes only / Names-generics / Both. Body classes `rx-cls` / `rx-name` / `rx-both` hide `.rxn` or `.rxc` + `.rxp` from the rx markup (`customize.md`). Default comes from `profile.drugs.default_toggle`, is saved with the settings, and is included in the settings code. A note shows how many drug mentions can switch, or explains that the arcade was built with classes only.
 
-  - **🧰 Learning Tools (Settings):** 8 collapsible groups, 28 tools, each a switch or choice. Saved in `settings.tools`, synced, and included in settings codes. Implemented in `build-kit/tools_a11y_ext.py`: body classes `t-<id>` / `t-<id>-<value>`; startQuiz and mock-timer wrappers for extra time; a speechSynthesis read-aloud; floating 🫁 / 🧮 buttons; a resume prompt; and a Today's review card. See `learning-tools.md`.
+  - **🧰 Learning Tools (Settings):** 11 collapsible groups, 72 tools, each a switch or choice. Saved in `settings.tools`, synced, and included in settings codes. Implemented in `build-kit/tools_a11y_ext.py`: body classes `t-<id>` / `t-<id>-<value>`; startQuiz and mock-timer wrappers for extra time; a speechSynthesis read-aloud; floating 🫁 / 🧮 buttons; a resume prompt; and a Today's review card. See `learning-tools.md`.
 
   - **📝 Practice Exam sizes:** Real Exam Mix (blueprint), Teacher's questions, 10/25/50/75/100, Everything, plus a ✏️ type-your-own number box (Enter starts). Custom sizes mix across chapters in proportion to the bank.
   - **🧘 Mock Exam plan (📋 Choose chapters & question counts):** three modes. 🎯 Blueprint (default, follows `units[].questions`); 🔢 Questions each (checkbox + number per chapter); ％ Percentage (a total plus a % per chapter, with Split evenly). Shows how many questions each chapter has available and warns when a request is larger than the bank. Start is disabled at 0 questions. Mock results, Next/submit and the halfway breathing reset follow the chosen length.

@@ -122,7 +122,7 @@ Object.keys(TB).forEach(id=>{ const sec=$(id); if(!sec) return; const d=document
 let FQ=""; DN.flash=DN.flash||{};
 buildDeck=function(){ fdeck=shuffle(F.filter(f=>(fCh==="all"||f[0]==+fCh)&&(!FQ||(f[1]+" "+f[2]).toLowerCase().includes(FQ)))); ftotal=fdeck.length; fdone=0; drawCard(); };
 const _got=got; got=function(){ if(fcur){ DN.flash[fcur[1].slice(0,90)]=1; dSave(); } _got(); prog("flash"); };
-$("flashGot").onclick=got; buildDeck(); prog("flash");
+$("flashGot").onclick=()=>got(); buildDeck(); prog("flash");
 $("ftimer").onclick=()=>TM.run?tmPause():tmStart();
 tmTick();
 

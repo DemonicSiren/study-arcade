@@ -131,7 +131,7 @@ function gBlast(a){
   const T=$("bT"),Fd=$("bF");
   const nxt=()=>{ if(i>=pool.length){i=0;shuffle(pool);} cur=pool[i++]; T.textContent=cur[1]; y=-10; busy=false; };
   const hit=c=>{ if(busy||!cur) return; busy=true;
-    if(c==cur[0]){ combo++; score+=10+Math.min(combo,10)*2; speed=Math.min(3.2,speed+0.06); Fd.classList.remove("gflash");void Fd.offsetWidth;Fd.classList.add("gflash"); nxt(); }
+    if(c==cur[0]){ combo++; score+=10+Math.min(combo,10)*2; if(!document.body.classList.contains("t-slowgames")) speed=Math.min(3.2,speed+0.06); Fd.classList.remove("gflash");void Fd.offsetWidth;Fd.classList.add("gflash"); nxt(); }
     else{ combo=0; lives--; Fd.classList.remove("gshake");void Fd.offsetWidth;Fd.classList.add("gshake"); T.textContent="❌ "+cur[1]+" → Ch "+cur[0]; setTimeout(()=>lives>0&&nxt(),900); }
     upd(); };
   const upd=()=>{ $("bS").textContent=score; $("bL").textContent=lives; $("bC").textContent=combo; if(lives<=0){ gXP(Math.round(score/10)); const nb=gBest("blast",score); gOver(a,"💥 Organ Blaster",`Score: ${score}`,"blast",nb);} };
@@ -234,7 +234,7 @@ function gRisk(a){
       $("rN").onclick=()=>{k++;draw();}; };
     $("rO").onclick=e=>{const b=e.target.closest("button"); if(b) fin(+b.dataset.i);};
     gKey=e=>{ const n=+e.key; if(n>=1&&n<=opts.length&&!$("rO").dataset.done){e.preventDefault();fin(n-1);} else if(e.key==="Enter"&&$("rN")){e.preventDefault();$("rN").click();} };
-    gLoop=setInterval(()=>{ tl-=0.2; const b=$("rB"); if(b) b.style.width=Math.max(0,tl/SEC*100)+"%"; if(tl<=0) fin(null); },200);
+    gLoop=setInterval(()=>{ if(!document.body.classList.contains("t-slowgames")) tl-=0.2; const b=$("rB"); if(b) b.style.width=Math.max(0,tl/SEC*100)+"%"; if(tl<=0) fin(null); },200);
   };
   draw();
 }

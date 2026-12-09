@@ -1,79 +1,80 @@
 {
-  "preset": "general",
-  "arcade_name": "Study Arcade",
-  "subject": "Any course",
-  "learner": {
-    "adhd_friendly": true,
-    "study_block_minutes": 25,
-    "blocks_per_day": "3-5",
-    "categories": [],
-    "tools": {},
-    "how_i_learn": ""
-  },
-  "scope": {
-    "mode": "all-slides",
-    "read_slide_pictures": true,
-    "exclude_topics": []
-  },
-  "source_priority": [
-    "teacher answer key",
-    "slides / course notes",
-    "lecture",
-    "classmates' guides",
-    "outside sources"
+ "version": 2,
+ "preset": "general",
+ "arcade_name": "Study Arcade",
+ "subject": "Any course",
+ "learner": {
+  "adhd_friendly": true,
+  "study_block_minutes": 25,
+  "blocks_per_day": "3-5",
+  "categories": [],
+  "tools": {},
+  "how_i_learn": ""
+ },
+ "scope": {
+  "mode": "all-slides",
+  "read_slide_pictures": true,
+  "exclude_topics": []
+ },
+ "source_priority": [
+  "teacher answer key",
+  "slides / course notes",
+  "lecture",
+  "classmates' guides",
+  "outside sources"
+ ],
+ "drugs": {
+  "content": "none",
+  "default_toggle": "both",
+  "names_only_if_listed": true
+ },
+ "questions": {
+  "styles": [
+   "single best answer",
+   "apply-it scenarios",
+   "why/mechanism"
   ],
-  "drugs": {
-    "content": "none",
-    "default_toggle": "both",
-    "names_only_if_listed": true
-  },
-  "questions": {
-    "styles": [
-      "single best answer",
-      "apply-it scenarios",
-      "why/mechanism"
-    ],
-    "options_per_question": 4,
-    "longest_correct_max": 0.3,
-    "teacher_questions_verbatim": true
-  },
-  "exam": {
-    "blueprint": "ask",
-    "mock_minutes": "ask",
-    "total": 100
-  },
-  "tabs": {
-    "plan": true,
-    "notes": true,
-    "guides": true,
-    "sprint": true,
-    "test": true,
-    "cpq": false,
-    "ncx": false,
-    "weak": true,
-    "mock": true,
-    "trap": true,
-    "cheat": true,
-    "flash": true,
-    "hacks": true,
-    "games": true,
-    "terms": true,
-    "settings": true
-  },
-  "glossary": {
-    "starter": "empty",
-    "new_terms_rule": true,
-    "extra_lists": []
-  },
-  "look": {
-    "settings_code": ""
-  },
-  "sources": {
-    "chatgpt_links": "optional",
-    "lecture_transcripts": "optional"
-  },
-  "publishing": {
-    "public_and_private_copies": false
-  },
-  "units": []
+  "options_per_question": 4,
+  "longest_correct_max": 0.3,
+  "teacher_questions_verbatim": true
+ },
+ "exam": {
+  "blueprint": "ask",
+  "mock_minutes": "ask",
+  "total": 100
+ },
+ "tabs": {
+  "plan": true,
+  "notes": true,
+  "guides": true,
+  "sprint": true,
+  "test": true,
+  "cpq": false,
+  "ncx": false,
+  "weak": true,
+  "mock": true,
+  "trap": true,
+  "cheat": true,
+  "flash": true,
+  "hacks": true,
+  "games": true,
+  "terms": true,
+  "settings": true
+ },
+ "glossary": {
+  "starter": "empty",
+  "new_terms_rule": true,
+  "extra_lists": []
+ },
+ "look": {
+  "settings_code": ""
+ },
+ "sources": {
+  "chatgpt_links": "optional",
+  "lecture_transcripts": "optional"
+ },
+ "publishing": {
+  "public_and_private_copies": false
+ },
+ "units": []
 }

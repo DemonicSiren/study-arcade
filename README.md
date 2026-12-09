@@ -10,10 +10,10 @@ Give Claude your lecture slides, your teacher's practice questions and anything 
 - 🩺 Clinical and 🏥 NCLEX-style questions (nursing preset), ⚠️ trap sheet, 🌙 cheat sheet
 - 🃏 Flashcards, 💡 memory hacks, 🕹️ 7 study games
 - 🔤 A running glossary that grows with every exam (the nursing preset starts with 3,200+ terms). Tap any highlighted word for its definition.
-- 🧰 **Learning Tools**: 28 accessibility and learning-style tools in 8 groups, each with its own switch
+- 🧰 **Learning Tools**: 72 accessibility and learning-style tools in 11 groups, each with its own switch, plus one-tap bundles
 - ⚙️ 20 themes (14 dark, 6 light), colorblind mode, make-your-own themes, a 💊 drug display toggle (classes / generic names / both), and settings plus scores that follow your Claude account
 
-Everything is controlled by a **profile**: your course's units, what counts as test material, how drugs are shown, which tabs and question styles you get, and how you learn. Two presets come with it, **Nursing: Pathophysiology** and **General (any course)**. You can keep several profiles (one per class), add new ones, import a friend's, and switch between them.
+Everything is controlled by a **profile**: your course's units, what counts as test material, how drugs are shown, which tabs and question styles you get, and how you learn. Seven presets come with it: **Nursing: Pathophysiology**, **Nursing: Pharmacology**, **Nursing: Med-Surg**, **Nursing: Mental Health**, **Anatomy & Physiology**, **General Sciences** and **General (any course)**. You can keep several profiles (one per class), add new ones, import a friend's, and switch between them.
 
 **A few words used here:** a **plugin** is an add-on that teaches Claude a new skill. An **artifact** is a web page Claude makes and saves to your account (your arcade is one). **Claude Code** is Claude's coding workspace; you only need it if you want to change the plugin itself.
 
@@ -79,7 +79,7 @@ Say any of these in a chat with the plugin installed:
 | "Import this profile: STUDYPROFILE-…" (or attach the .json file) | Checks it, fills any gaps, shows a summary and saves it |
 | "Change my profile: drugs = classes only, no games" | Edits the profile and rebuilds if needed |
 
-Every arcade also shows its profile code under ⚙️ Settings → **📋 Arcade profile**, with a copy button, so a friend can import your setup.
+Every arcade also shows its profile code under ⚙️ Settings → **📋 Arcade profile**, with a copy button, so a friend can import your setup. To set up another class without chatting, open ⚙️ Settings → **🧩 Make a profile**, answer a few questions, copy the code and tell Claude "import this profile".
 
 **What you can change:** subject and name, your course's units and question split, ADHD-friendly layout, study-block length, what counts as test material (highlighted slides / every slide / a topic list), topics to skip, which source wins when they disagree, drug display, question styles, every tab on or off, the starting glossary, extra term lists, your Learning Tools, and the default look. The full list is in [`skills/study-arcade/references/customize.md`](skills/study-arcade/references/customize.md). Examples are in [`skills/study-arcade/references/profiles-example.json`](skills/study-arcade/references/profiles-example.json).
 
@@ -114,8 +114,8 @@ This repo contains no personal data, and `.gitignore` keeps profiles, settings c
 │   ├── SKILL.md                   ← instructions Claude follows
 │   └── references/
 │       ├── customize.md           ← every profile option + the profile library
-│       ├── learning-tools.md      ← the 28 tools, setup questions, tailoring guide
-│       ├── presets/               ← nursing-patho.json, general.json
+│       ├── learning-tools.md      ← the 72 tools, setup questions, tailoring guide
+│       ├── presets/               ← 7 presets (nursing patho/pharm/med-surg/mental health, anatomy, sciences, general)
 │       ├── profiles-example.json  ← example library (Patho, Pharm, General)
 │       ├── features.md            ← tab-by-tab specs
 │       ├── sources.md             ← lectures, ChatGPT links, SimpleNursing, YouTube

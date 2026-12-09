@@ -1,0 +1,103 @@
+{
+ "version": 2,
+ "preset": "nursing-mental-health",
+ "arcade_name": "Mental Health Study Arcade",
+ "subject": "Nursing: Mental Health (Psychiatric)",
+ "learner": {
+  "adhd_friendly": true,
+  "study_block_minutes": 25,
+  "blocks_per_day": "3-5",
+  "categories": [],
+  "tools": {},
+  "how_i_learn": ""
+ },
+ "scope": {
+  "mode": "highlighted",
+  "notes": "highlighted = slides with any highlighted text, plus the teacher's questions; all-slides = every slide; topic-list = every slide on the topics the student lists (highlighted ones get a star)",
+  "read_slide_pictures": true,
+  "exclude_topics": []
+ },
+ "source_priority": [
+  "teacher answer key",
+  "slides",
+  "lecture (teacher's words)",
+  "classmates' guides",
+  "outside sources (SimpleNursing, textbook, ChatGPT)"
+ ],
+ "drugs": {
+  "content": "both",
+  "default_toggle": "both",
+  "names_only_if_listed": true,
+  "notes": "content: classes | names | both = what gets written. default_toggle: cls | name | both = what the page shows first; students can switch in Settings. names_only_if_listed: only generic names that appear on the slides/teacher material."
+ },
+ "questions": {
+  "styles": [
+   "single best answer",
+   "NCLEX-style client scenarios",
+   "therapeutic communication: best nurse response",
+   "safety first: suicide risk, aggression, de-escalation, restraints",
+   "psych medications: therapeutic effects, adverse effects and toxicity",
+   "legal and ethical: rights, voluntary vs involuntary, confidentiality",
+   "client teaching: which statement shows understanding",
+   "who is at greatest risk"
+  ],
+  "options_per_question": 4,
+  "longest_correct_max": 0.3,
+  "teacher_questions_verbatim": true
+ },
+ "exam": {
+  "blueprint": "ask",
+  "mock_minutes": "ask",
+  "total": 100
+ },
+ "tabs": {
+  "plan": true,
+  "notes": true,
+  "guides": true,
+  "sprint": true,
+  "test": true,
+  "cpq": true,
+  "ncx": true,
+  "weak": true,
+  "mock": true,
+  "trap": true,
+  "cheat": true,
+  "flash": true,
+  "hacks": true,
+  "games": true,
+  "terms": true,
+  "settings": true
+ },
+ "glossary": {
+  "starter": "references/glossary.json",
+  "new_terms_rule": true,
+  "extra_lists": [
+   "Acronyms",
+   "Nursing basics",
+   "Therapeutic communication",
+   "Defense mechanisms",
+   "Legal & ethical terms"
+  ]
+ },
+ "look": {
+  "settings_code": ""
+ },
+ "sources": {
+  "simplenursing": "optional",
+  "chatgpt_links": "optional",
+  "lecture_transcripts": "optional"
+ },
+ "publishing": {
+  "public_and_private_copies": false
+ },
+ "units": [],
+ "challenge": {
+  "why": "🧠 Why Detective",
+  "why_short": "🧠 Why",
+  "why_how": "🧠 Ask: what is going on in the brain, the body or the situation that explains this behavior, symptom or drug effect?",
+  "scenario": "💬 Therapeutic Response",
+  "scenario_short": "💬 Responses",
+  "scenario_how": "💬 Safety first. Then pick the response that is open-ended, focuses on the client's feelings, and avoids judging, advising, reassuring falsely or asking why."
+ },
+ "style_notes": "Use person-first, non-stigmatizing language (a client with schizophrenia, not a schizophrenic). Write about suicide, self-harm, abuse and substance use factually and calmly, without graphic detail. Each disorder covers: key features, diagnostic criteria in plain words, nursing priorities, therapeutic communication, medications, and client and family teaching."
+}

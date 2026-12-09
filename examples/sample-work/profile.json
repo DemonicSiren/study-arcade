@@ -1,108 +1,119 @@
 {
-  "preset": "nursing-patho",
-  "arcade_name": "[Sample] Study Arcade",
-  "subject": "Nursing: Pathophysiology",
-  "learner": {
-    "adhd_friendly": true,
-    "study_block_minutes": 25,
-    "blocks_per_day": "3-5",
-    "categories": [],
-    "tools": {
-      "readbtn": true,
-      "xtime": "1.5"
-    },
-    "how_i_learn": ""
+ "preset": "nursing-patho",
+ "arcade_name": "[Sample] Study Arcade",
+ "subject": "Nursing: Pathophysiology",
+ "learner": {
+  "adhd_friendly": true,
+  "study_block_minutes": 25,
+  "blocks_per_day": "3-5",
+  "categories": [],
+  "tools": {
+   "readbtn": true,
+   "xtime": "1.5"
   },
-  "scope": {
-    "mode": "highlighted",
-    "notes": "highlighted = slides with any highlighted text, plus the teacher's questions; all-slides = every slide; topic-list = every slide on the topics the student lists (highlighted ones get a star)",
-    "read_slide_pictures": true,
-    "exclude_topics": [
-      "pediatrics (unless a slide in scope covers it)"
-    ]
-  },
-  "source_priority": [
-    "teacher answer key",
-    "slides",
-    "lecture (teacher's words)",
-    "classmates' guides",
-    "outside sources (SimpleNursing, textbook, ChatGPT)"
-  ],
-  "drugs": {
-    "content": "both",
-    "default_toggle": "both",
-    "names_only_if_listed": true,
-    "notes": "content: classes | names | both = what gets written. default_toggle: cls | name | both = what the page shows first; students can switch in Settings. names_only_if_listed: only generic names that appear on the slides/teacher material."
-  },
-  "questions": {
-    "styles": [
-      "single best answer",
-      "NCLEX-style client scenarios",
-      "who is at greatest risk",
-      "Patho Detective (why/mechanism)",
-      "Clinical Nurse Challenge (priority/first action)"
-    ],
-    "options_per_question": 4,
-    "longest_correct_max": 0.3,
-    "teacher_questions_verbatim": true
-  },
-  "exam": {
-    "blueprint": "10 cardiac + 10 circulatory",
-    "total": 20,
-    "mock_minutes": "ask"
-  },
-  "tabs": {
-    "plan": true,
-    "notes": true,
-    "guides": true,
-    "sprint": true,
-    "test": true,
-    "cpq": true,
-    "ncx": true,
-    "weak": true,
-    "mock": true,
-    "trap": true,
-    "cheat": true,
-    "flash": true,
-    "hacks": true,
-    "games": true,
-    "terms": true,
-    "settings": true
-  },
-  "glossary": {
-    "starter": "references/glossary.json",
-    "new_terms_rule": true,
-    "extra_lists": [
-      "Acronyms",
-      "Nursing basics",
-      "Body positions"
-    ]
-  },
-  "look": {
-    "settings_code": ""
-  },
-  "sources": {
-    "simplenursing": "optional",
-    "chatgpt_links": "optional",
-    "lecture_transcripts": "optional"
-  },
-  "publishing": {
-    "public_and_private_copies": false
-  },
-  "units": [
-    {
-      "id": 12,
-      "name": "❤️ Cardiac",
-      "topics": "[Sample] Angina · Heart failure",
-      "source": "Ch 12",
-      "questions": 10
-    },
-    {
-      "id": 10,
-      "name": "🩸 Circulatory",
-      "topics": "[Sample] Anemia · DVT",
-      "source": "Ch 10",
-      "questions": 10
-    }
+  "how_i_learn": ""
+ },
+ "scope": {
+  "mode": "highlighted",
+  "notes": "highlighted = slides with any highlighted text, plus the teacher's questions; all-slides = every slide; topic-list = every slide on the topics the student lists (highlighted ones get a star)",
+  "read_slide_pictures": true,
+  "exclude_topics": [
+   "pediatrics (unless a slide in scope covers it)"
   ]
+ },
+ "source_priority": [
+  "teacher answer key",
+  "slides",
+  "lecture (teacher's words)",
+  "classmates' guides",
+  "outside sources (SimpleNursing, textbook, ChatGPT)"
+ ],
+ "drugs": {
+  "content": "both",
+  "default_toggle": "both",
+  "names_only_if_listed": true,
+  "notes": "content: classes | names | both = what gets written. default_toggle: cls | name | both = what the page shows first; students can switch in Settings. names_only_if_listed: only generic names that appear on the slides/teacher material."
+ },
+ "questions": {
+  "styles": [
+   "single best answer",
+   "NCLEX-style client scenarios",
+   "who is at greatest risk",
+   "Patho Detective (why/mechanism)",
+   "Clinical Nurse Challenge (priority/first action)"
+  ],
+  "options_per_question": 4,
+  "longest_correct_max": 0.3,
+  "teacher_questions_verbatim": true
+ },
+ "exam": {
+  "blueprint": "10 cardiac + 10 circulatory",
+  "total": 20,
+  "mock_minutes": "ask"
+ },
+ "tabs": {
+  "plan": true,
+  "notes": true,
+  "guides": true,
+  "sprint": true,
+  "test": true,
+  "cpq": true,
+  "ncx": true,
+  "weak": true,
+  "mock": true,
+  "trap": true,
+  "cheat": true,
+  "flash": true,
+  "hacks": true,
+  "games": true,
+  "terms": true,
+  "settings": true
+ },
+ "glossary": {
+  "starter": "references/glossary.json",
+  "new_terms_rule": true,
+  "extra_lists": [
+   "Acronyms",
+   "Nursing basics",
+   "Body positions"
+  ]
+ },
+ "look": {
+  "settings_code": ""
+ },
+ "sources": {
+  "simplenursing": "optional",
+  "chatgpt_links": "optional",
+  "lecture_transcripts": "optional"
+ },
+ "publishing": {
+  "public_and_private_copies": false
+ },
+ "units": [
+  {
+   "id": 12,
+   "name": "❤️ Cardiac",
+   "topics": "[Sample] Angina · Heart failure",
+   "source": "Ch 12",
+   "questions": 10
+  },
+  {
+   "id": 10,
+   "name": "🩸 Circulatory",
+   "topics": "[Sample] Anemia · DVT",
+   "source": "Ch 10",
+   "questions": 10
+  }
+ ],
+ "version": 2,
+ "formulas": [
+  [
+   "[Sample] Dose (mL)",
+   "ordered ÷ on hand × volume"
+  ],
+  [
+   "1 kg",
+   "2.2 lb"
+  ]
+ ]
 }

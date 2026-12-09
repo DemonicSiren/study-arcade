@@ -7,7 +7,7 @@ This repo **is** a Claude plugin: `study-arcade`. It builds a customizable, acce
 - `skills/study-arcade/SKILL.md`: the instructions Claude follows (keep it under ~1,500 words; push detail into `references/`).
 - `skills/study-arcade/references/`:
   - `customize.md`: every profile option and the profile library rules
-  - `learning-tools.md`: the 28 accessibility tools, setup questions and tailoring guide
+  - `learning-tools.md`: the 72 accessibility tools, setup questions and tailoring guide
   - `features.md`: tab-by-tab specs
   - `sources.md`: lectures, ChatGPT links, SimpleNursing, YouTube
   - `presets/*.json`, `profiles-example.json`
@@ -16,7 +16,9 @@ This repo **is** a Claude plugin: `study-arcade`. It builds a customizable, acce
   - `build-kit/`: the page generator:
     - `engine_base.html`: base CSS + quiz engine (`startQuiz`, `renderQ`, `answer`, `next`, `finish`)
     - `build_final.py`: assembles the page; reads `<work>/profile.json`
-    - one module per feature, each exporting NAV / SECTION / CSS / JS / DATA strings: `tools_ext` (toolbar, timer, done-store), `games_ext`, `cp_ext` (Nurse Challenge), `prep_ext` (weak spots, mock, traps, cheat sheet), `terms_ext`, `settings_ext` (highlights, themes, drugs, sync, codes), `sync_ext` (progress sync), `tools_a11y_ext` (Learning Tools)
+    - one module per feature, each exporting NAV / SECTION / CSS / JS / DATA strings: `tools_ext` (toolbar, timer, done-store), `games_ext`, `cp_ext` (Nurse Challenge), `prep_ext` (weak spots, mock, traps, cheat sheet), `terms_ext`, `settings_ext` (highlights, themes, drugs, sync, codes), `sync_ext` (progress sync), `tools_a11y_ext` (Learning Tools), `profile_maker_ext` (🧩 Make a profile; embeds every preset)
+    - add-on modules (optional; `build_final.py` loads whichever exist, see the contract comment near the top of it): `srs_ext` (spaced flashcards), `write_ext` (typed answers, writing tools), `quiz_ext` (quiz tools, NGN items, quiz defaults), `reports_ext` (question reports, reset/backup, clear data), `read_ext` (reading/structure tools), `math_ext` (dosage math, drug cards, diagrams), `extras_ext` (bundles, timers, sounds, Game Plan extras, more settings), `a11y_ext` (screen reader, keyboard, WCAG/BDA). Add-ons share helpers through `window.__lt` and store synced progress in `ppx*` localStorage keys. `ARCADE_ADDONS=a,b` builds with only some of them.
+    - `make_rules.py <work>`: fills `RULES_content_helpers.md` (+ `RULES_extra_fields.md`) from the profile
     - `sysdef.py`: reads units (ids, names, topics, question counts, colors) and `exam.total` from `<work>/profile.json`, or discovers units from `out/S*.json`. No per-exam code edits needed.
     - `timeline.js`: date-driven study plan
     - `RULES_*.md`: prompts for the parallel content and glossary helpers (adapt the topic table per exam)
@@ -31,6 +33,8 @@ Work from a git clone of the repo (if you started from the zip, run `git init` f
 ```bash
 pip install playwright python-pptx pillow && playwright install chromium   # once; needs network. Offline: use any Chromium already installed
 python3 tests/run_tests.py                                                  # must print PASS
+python3 tests/run_tests.py --all-presets                                    # every preset; run before a release
+python3 tests/run_all.py                                                    # everything: all presets + every add-on suite (~5 min)
 ARCADE_WORK=examples/sample-work python3 skills/study-arcade/references/build-kit/build_final.py
 ```
 Builds write `site/`, `build/` and `shot_*.png` inside the work folder (gitignored). "note: no content file …" lines are normal when a unit has no helper output yet.
@@ -55,4 +59,4 @@ Never commit: real student profiles or profile libraries, settings codes, progre
 3. Package the installable file (plugin files only):
    `zip -r study-arcade.plugin .claude-plugin/plugin.json skills README.md -x "*__pycache__*"`
 4. Commit, tag `vX.Y.Z`, and attach `study-arcade.plugin` to a GitHub Release.
-5. Before submitting to any public plugin directory, the owner should choose and add a LICENSE (and `license` in plugin.json) and an icon.
+5. Before submitting to any public plugin directory, add an icon (the license is PolyForm Noncommercial 1.0.0, see `LICENSE.md`).

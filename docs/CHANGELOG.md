@@ -1,5 +1,31 @@
 # Changelog
 
+## v1.2.0 (2026-12-09)
+- 🧩 **Five new presets:** `nursing-pharm`, `nursing-med-surg`, `nursing-mental-health`, `anatomy` and `sciences`, each with its own question styles, glossary extra lists and writing notes. Presets table in `customize.md`; first-time setup now maps the course to a preset.
+- 💬 **Preset-named challenge modes:** new profile key `challenge` renames the 🩺 Nurse Challenge tab, its two modes, their Sprint buttons and tips (e.g. mental health: 🧠 Why Detective / 💬 Therapeutic Response; pharm: 🔍 Mechanism Detective / 🩺 Safe Med Challenge).
+- ✍️ New profile key `style_notes`: extra writing rules passed to every helper (e.g. person-first language for mental health).
+- 🐞 **Fix:** with any tab switched off (e.g. the General preset), the tab bar crashed and no tab could open. The tab switcher now skips removed sections.
+- 🧪 `tests/run_tests.py --all-presets` (or `--preset NAME`) builds and clicks through the sample with every preset, and checks switched-off tabs and challenge labels.
+- 🧩 **In-page profile maker** (⚙️ Settings → Make a profile): pick a preset or start from this arcade's profile, answer six short sections (class, test material, medications, exam size, tabs, how you learn), and copy a `STUDYPROFILE-` code to import. Picked learning groups switch on their recommended tools. The draft is saved on the device. Every preset is embedded (about +30 KB per page).
+- 🐞 **Fix:** in light themes, switches that were on still looked grey (only the knob moved). They now use the theme accent.
+- 📜 License: PolyForm Noncommercial 1.0.0 (`LICENSE.md`, `license` in plugin.json).
+
+**From the "Learning Tools by Learning Disability" build brief** (one add-on module per area, all optional and wired in by `build_final.py`):
+- 🧰 **Learning Tools grow from 28 tools in 8 groups to 72 in 11.** New groups: ✍️ Writing & typing, 🗣️ Language & vocabulary, 🧩 Big picture & structure. One-tap bundles named by need, a 20-second Try it on every tool, and a weekly "which tools helped?" check-in. Full list in `references/learning-tools.md`.
+- 🃏 **Spaced flashcards** (Leitner boxes 1/3/7/14 days) with "N due today" on Flashcards and in 📅 Today's review. Also 🎧 listen-only cards, swipe on phones, ☆ save, ⬇️ CSV export for Anki/Quizlet, ✍️ Type it, 🧠 Brain dump.
+- ✍️ Writing tools: forgive spelling, 🎤 speak your answer, word suggestions, word-bank answers.
+- 📖 Reading and structure tools: read-along word highlight, sentence replay, syllables, line gradient, declutter, reading mask, picture descriptions, one card at a time, words to know, 🗣️ say it simpler, main idea first, must-know only, rule cards, "in words" for tables, 🗺️ mind map, 🎲 Guess first pretest, 🤔 why prompts, source chips, 🎧 Listen mode for a whole chapter, ☆ saved notes and 📝 sticky notes, home-language glossary meanings.
+- 📝 Quiz tools: confidence check, my mistake patterns, a little math every day, ▶ Just 5, ↩ undo a tap, key words marked, two choices, how to think it through. Every quiz now explains why the option you picked is wrong (`ew`). 🔀 Mix look-alikes Sprint. Unfinished quizzes and Mock Exams resume after a reload. ⚙️ Quiz defaults and Mock Exam options.
+- 🏥 **Next Gen NCLEX items:** select all that apply, ordered response, matrix, drop-down cloze and highlight, with partial credit.
+- 🔢 Math: step-by-step dosage math, dimensional-analysis tiles, lab range bars, 📏 formula card, color-coded units, a 🔢 Dosage practice card. 💊 Drug cards with a "Which class?" game. 🏷️ Label-the-diagram cards.
+- 🛠️ **Question reports:** report any question (Send to Claude, Hide it, Fix it myself), a manual editor, a `STUDYFIX-` code, and Claude's decisions (`fixlog.json`) applied on the next build with a summary for the student.
+- 🎯 Game Plan: teacher pattern report, after-exam debrief (`STUDYDEBRIEF-`), study streak with forgiveness, a study plan that swaps mastered reading for weak-spot drills in the last 5 days, exam countdown chip, session summary, search all tabs, ? shortcut help.
+- ⚙️ Settings: Reset and backup, Clear my data, My tabs (reorder, hide, start tab), match my device theme, volume and soft chime, visual timer, focus sounds, slow games. 👥 Study buddy and ⚔️ Quiz battle need the `room` capability and hide without it.
+- ♿ **Accessibility upgrades:** quiz options are a labelled radio group, a live region announces results and timers, skip link, tablist with arrow keys, Esc closes popups, a focus ring in every theme, 44 px targets, light-theme contrast fixes, reduced motion honored, and dyslexia-friendly reading text (BDA style guide). Tested with axe-core on every tab.
+- 🧱 **Build:** stable question ids (`<unit>-<bank>-<n>`; the build fails on missing or duplicate ids), `fixlog.json`, schema `"version": 2` in profiles and codes, settings codes carry every setting and drop unknown tool ids, a page size guard (warns over 12 MB, fails over 15.5 MB), slide pictures resized to 1200 px, and `make_rules.py`, which fills the helper rules from the profile (no more nursing-only wording).
+- 🐞 Fixes found in testing: floating buttons no longer cover answer options on phones, and ▶ 5 no longer sits on top of 📏; a quiz left open in one tab no longer takes over a new quiz's buttons.
+- 🧪 Tests: `tests/run_all.py` runs the main suite on every preset plus one suite per add-on (`test_srs`, `test_quiz`, `test_reports`, `test_read`, `test_math`, `test_extras`, `test_a11y`). `test_all_tabs.py` now follows the profile's tabs and today's date.
+
 ## v1.1.0 (2026-12-08)
 - 📝 **Practice Exam:** pick 10 / 25 / 50 / 75 / 100 / Everything, or type any number.
 - 🧘 **Mock Exam:** a 📋 menu to choose chapters and set questions per chapter or percentages of a total (or keep the blueprint), with available-question counts and warnings.
@@ -29,12 +55,11 @@
 - Fix: the mock exam's Next/submit and halfway-breathing point follow the real question count.
 
 ## Next up (ideas, in rough priority)
-1. **Accessibility review:**
-   - check the Learning Tools against published guidance (e.g. British Dyslexia Association style guide, WCAG 2.2);
-   - add an optional bundled dyslexia-friendly webfont if the artifact CSP allows;
-   - test read-aloud on iOS/Android.
-2. **More presets:** nursing-pharm (names toggle default, drug-suffix glossary list), med-surg, anatomy, general sciences.
+1. ~~**Accessibility review**~~ (done in v1.2.0; no webfont, since pages may not download fonts). Still to do: test read-aloud on a real iPhone and Android phone (checklist in `docs/_parts/a11y.md`).
+2. ~~**More presets**~~ (done in v1.2.0: pharm, med-surg, mental health, anatomy, sciences).
 3. **Light-mode audit** of every game and the mock exam review screen; add a screenshot test per theme.
-4. **In-page profile maker:** a guided form in ⚙️ Settings that outputs a `STUDYPROFILE-` code.
-5. **Spaced repetition:** due-dates for flashcards and weak spots, feeding 📅 Today's review.
-6. **LICENSE** (owner's choice), an icon, then **publish** to a plugin marketplace once stable.
+4. ~~**In-page profile maker**~~ (done in v1.2.0).
+5. ~~**Spaced repetition**~~ (done in v1.2.0 for flashcards; weak spots are not scheduled yet).
+6. ~~LICENSE~~ (done: PolyForm Noncommercial). An icon, then **publish** to a plugin marketplace once stable.
+7. Bow-tie and unfolding case-study NCLEX items; NGN items in the Mock Exam.
+8. Undo in Tidy Up and Laundry Sort.

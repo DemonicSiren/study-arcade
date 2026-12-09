@@ -45,6 +45,9 @@ CATS = [
    ("bigtap", "Bigger buttons", "Larger buttons and answer choices that are easier to tap", None),
    ("keys", "Keyboard shortcut hints", "Shows the keys you can use instead of tapping", None),
  ]),
+ ("writing", "✍️ Writing & typing", "Spelling is hard, typing or handwriting is slow", []),
+ ("language", "🗣️ Language & vocabulary", "New vocabulary, long or tricky question wording", []),
+ ("structure", "🧩 Big picture & structure", "Losing the main idea, diagrams are hard to follow", []),
 ]
 
 def _card():
@@ -53,6 +56,7 @@ def _card():
          '    <div class="row"><button class="btn" id="ltOpenAll">Open all</button><button class="btn" id="ltCloseAll">Close all</button><button class="btn" id="ltReset">↺ Turn all tools off</button></div>',
          '    <div id="ltOn" class="muted" style="margin:8px 0"></div>']
     for cid, name, who, tools in CATS:
+        if not tools: continue
         h.append(f'    <details class="tcat" data-cat="{cid}"><summary><b>{name}</b> <span class="tcnt" data-cnt="{cid}"></span><div class="muted" style="font-size:.82rem;font-weight:400">{who}</div></summary><div class="tlist">')
         for tid, lab, desc, choices in tools:
             if choices:
@@ -123,12 +127,14 @@ body.t-bigtap .opt,body.t-bigtap .mopt{min-height:58px;padding:14px 16px;font-si
 body.t-bigtap .sw span{transform:scale(1.15)}
 body.t-keys #opts::before,body.t-keys #mOpts::before{content:"⌨️ Keys: 1–4 to answer · Enter = next";display:block;font-size:.8rem;color:var(--muted);margin:4px 0}
 @media (max-width:520px){.ltfab{padding:9px 11px;font-size:.95rem}#ltBreathe{bottom:66px}#ltCalcBtn{bottom:116px}}
+/* phones: the floating button stack sits in a right-hand gutter, so answer options never run under it */
+@media (max-width:520px){body:is(.t-breathe,.t-calc,.t-formulas,.t-just5) :is(#opts .opt,#mOpts .mopt){margin-right:58px;width:calc(100% - 58px)}}
 '''
 
 JS = r'''
 // ---------- 🧰 LEARNING TOOLS ----------
 (()=>{
- const H=window.__hl; if(!H) return; const ST=H.ST; if(!ST.tools||typeof ST.tools!=="object") ST.tools={};
+ const LTX=window.__lt=window.__lt||{hooks:[]}; const H=window.__hl; if(!H) return; const ST=H.ST; if(!ST.tools||typeof ST.tools!=="object") ST.tools={};
  const T=()=>(H.ST.tools&&typeof H.ST.tools==="object")?H.ST.tools:(H.ST.tools={}), on=k=>!!T()[k];
  const add=(id,tag,html)=>{ let e=document.getElementById(id); if(!e){ e=document.createElement(tag); e.id=id; if(html) e.innerHTML=html; document.body.appendChild(e);} return e; };
  add("ltTint","div"); const ruler=add("ltRuler","div"); add("ltFlash","div");
@@ -141,7 +147,7 @@ JS = r'''
  const qText=root=>{ const q=root.querySelector(".q"); if(!q) return ""; const os=[...root.querySelectorAll("#opts .opt, #mOpts .mopt")].map((b,i)=>"Option "+(i+1)+". "+b.textContent.replace(/^\s*\d\s*/,"")); return q.textContent+". "+os.join(". "); };
  function decorate(root){ if(!on("readbtn")) return;
    root.querySelectorAll("details.note[open], details.gsec[open], details.dsec[open]").forEach(d=>{ if(d.querySelector(":scope > .rdb")) return; const b=document.createElement("button"); b.className="rdb"; b.textContent="🔊 Read this";
-     b.onclick=e=>{ e.preventDefault(); const c=d.cloneNode(true); c.querySelectorAll("summary,.rdb,button").forEach(x=>x.remove()); say(d.querySelector("summary").textContent+". "+c.textContent,b); }; d.querySelector("summary").after(b); });
+     b.onclick=e=>{ e.preventDefault(); const c=d.cloneNode(true); c.querySelectorAll("summary,.rdb,button,.bd-wrap").forEach(x=>x.remove()); say(d.querySelector("summary").textContent+". "+c.textContent,b); }; d.querySelector("summary").after(b); });
    root.querySelectorAll(".q").forEach(q=>{ if(q.nextElementSibling&&q.nextElementSibling.classList.contains("rdb")) return; const b=document.createElement("button"); b.className="rdb"; b.textContent="🔊 Read question";
      b.onclick=()=>say(qText(q.parentElement),b); q.after(b); }); }
  // ----- word-start bolding (notes) -----
@@ -188,7 +194,7 @@ JS = r'''
  let lastQ=""; const mo=new MutationObserver(()=>{ const sec=typeof activeTab!=="undefined"?$(activeTab):null; const q=sec?sec.querySelector(".q"):null;
    document.body.classList.toggle("quizzing",!!q);
    if(sec){ decorate(sec); }
-   if(q&&on("autoread")&&q.textContent!==lastQ){ lastQ=q.textContent; setTimeout(()=>say(qText(q.parentElement),null),250); }
+   if(q&&on("autoread")&&q.textContent!==lastQ){ lastQ=q.textContent; setTimeout(()=>LTX.say(qText(q.parentElement),null),250); }
    if(!q){ lastQ=""; document.body.classList.remove("focusPaused"); xf.textContent="👁️ Show menus"; } });
  mo.observe(document.querySelector(".wrap")||document.body,{childList:true,subtree:true});
  document.addEventListener("toggle",e=>{ const d=e.target; if(!(d instanceof HTMLDetailsElement)||!d.open) return;
@@ -205,7 +211,7 @@ JS = r'''
    if(!on("readbtn")) document.querySelectorAll(".rdb").forEach(x=>x.remove()); else document.querySelectorAll("section").forEach(decorate);
    if(!on("wordbold")){ unbold(); document.querySelectorAll("details.note[data-wb]").forEach(d=>delete d.dataset.wb); } else document.querySelectorAll("#notes details.note[open]").forEach(d=>{ if(!d.dataset.wb){ d.dataset.wb="1"; boldify(d); } });
    if(!on("autoread")&&!on("readbtn")&&SS) SS.cancel();
-   dailyCard(); syncUI(); }
+   dailyCard(); syncUI(); LTX.hooks.forEach(f=>{ try{ f(); }catch(e){ console.error(e); } }); }
  function syncUI(){ document.querySelectorAll('#ltCard input[data-tool]').forEach(i=>i.checked=on(i.dataset.tool));
    document.querySelectorAll('#ltCard button[data-tool]').forEach(x=>x.classList.toggle("sel",(T()[x.dataset.tool]||"")===x.dataset.v));
    let total=0; Object.entries(LT_CATS).forEach(([c,ids])=>{ const n=ids.filter(k=>{ const v=T()[k]; return v===true||(typeof v==="string"&&v); }).length; total+=n; const e=document.querySelector(`[data-cnt="${c}"]`); if(e) e.textContent=n?n+" on":""; });
@@ -219,5 +225,6 @@ JS = r'''
  // resume prompt
  setTimeout(()=>{ if(!on("resume")||!rs.t||rs.t==="plan"||Date.now()-(rs.d||0)>14*864e5) return; const nb=document.querySelector(`#nav button[data-t="${rs.t}"]`); if(!nb) return;
    const r=add("ltResume","button"); r.textContent=`↩ Pick up where you left off: ${nb.textContent.trim()}`; r.onclick=()=>{ nb.click(); setTimeout(()=>scrollTo(0,rs.y||0),80); r.remove(); }; setTimeout(()=>r&&r.remove(),20000); },600);
+ Object.assign(LTX,{say,toast,on,T,decorate,flash,qText,apply,clean,add});
 })();
 '''

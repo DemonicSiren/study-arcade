@@ -27,7 +27,7 @@ The plugin grew out of one student's exam-prep workflow in claude.ai, refined ac
 - **On every reading tab:** a toolbar (search, shared focus timer, progress checkboxes) and the floating 🔎 Look up button.
 - **Settings:**
   - term highlights (tap for definition; per-category toggles incl. Acronyms / Nursing basics / Body positions; 3 styles);
-  - 🧰 Learning Tools (8 groups, 28 tools);
+  - 🧰 Learning Tools (11 groups, 72 tools as of v1.2.0);
   - 💊 drugs;
   - 📋 Arcade profile card;
   - 14 dark + 6 light themes, colorblind mode, text size, 🎨 make-your-own themes;

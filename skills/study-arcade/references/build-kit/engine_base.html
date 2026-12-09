@@ -115,7 +115,7 @@ let activeTab="plan";
 $("nav").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
   document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));
-  ["plan","notes","cn","sprint","test","flash","hacks","sn","snq","ncx","videos"].forEach(t=>$(t).classList.toggle("hidden",t!==b.dataset.t));
+  ["plan","notes","cn","sprint","test","flash","hacks","sn","snq","ncx","videos"].forEach(t=>$(t)&&$(t).classList.toggle("hidden",t!==b.dataset.t));
   activeTab=b.dataset.t;
   if(activeTab==="flash" && !fdeck.length) buildDeck();
   window.scrollTo(0,0);
@@ -251,7 +251,7 @@ function flip(){ if(!fcur) return; fflip=!fflip; const el=$("flashCard"); el.cla
   el.innerHTML = fflip?`<div>${fcur[2]}</div>`:`<div>${chip(fcur[0])}<div style="margin-top:12px">${fcur[1]}</div><div class="muted" style="font-size:.85rem;margin-top:12px">tap / space to flip</div></div>`; }
 function got(){ if(!fcur) return; fdeck.shift(); fdone++; S.xp+=2; save(); hud(); drawCard(); }
 function again(){ if(!fcur) return; const c=fdeck.shift(); fdeck.splice(Math.min(3,fdeck.length),0,c); drawCard(); }
-$("flashCard").onclick=flip; $("flashFlip").onclick=flip; $("flashGot").onclick=got; $("flashAgain").onclick=again;
+$("flashCard").onclick=()=>flip(); $("flashFlip").onclick=()=>flip(); $("flashGot").onclick=()=>got(); $("flashAgain").onclick=()=>again();
 
 // ---------- KEYBOARD ----------
 document.addEventListener("keydown",e=>{
