@@ -129,3 +129,6 @@ This repo contains no personal data, and `.gitignore` keeps profiles, settings c
 ├── examples/sample-work/          ← made-up sample data for testing
 └── tests/run_tests.py
 ```
+
+## 📜 License
+[PolyForm Noncommercial 1.0.0](LICENSE.md): free to use, change and share your own additions for noncommercial purposes (studying, teaching, schools). Selling it or using it commercially is not allowed.

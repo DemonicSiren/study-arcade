@@ -1,4 +1,4 @@
-# FINAL EXAM Study Arcade — helper rules (nursing patho final; student has ADHD)
+# FINAL EXAM Study Arcade — helper rules (nursing patho final; keep it ADHD-friendly)
 
 The final = 100 questions spread ~evenly over 11 body systems (~9 each). ONLY these diseases are on it:
 
