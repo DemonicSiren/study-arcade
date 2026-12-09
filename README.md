@@ -23,6 +23,8 @@ Everything is controlled by a **profile**: your course's units, what counts as t
 
 Study Arcade grew out of my own studying: the page I built, exam by exam, to actually stick with my notes. I made it with Claude, then finalized and tested every release myself. If it helps you study too, that's why it's here.
 
+Made your own version? Please give me credit and link back here. Have an idea or a fix, big or small? [Leave it as an issue](https://github.com/DemonicSiren/study-arcade/issues). I'd love to hear them all!
+
 ## 📥 How to install
 
 **You need:** a Claude account and a computer (claude.ai in a browser, or the Claude desktop app). Install on a computer. Once installed, the plugin is saved to your Claude account.
