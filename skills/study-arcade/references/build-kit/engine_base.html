@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 14–16 Study Arcade: Neuro, Eyes &amp; Ears, Endocrine</title>
+<style>
+:root{
+  --bg:#0f1020;--panel:#181a33;--panel2:#20234a;--ink:#f3f3ff;--muted:#a9abd6;
+  --accent:#ffcc33;--good:#3ddc97;--bad:#ff5c7a;--blue:#6aa8ff;--purple:#b48cff;
+  --c1:#ff9f43;--c2:#4fc3f7;--c4:#ff6b9d;--c5:#ffd54f;--c6:#69f0ae;--c7:#b388ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+h1{font-size:1.35rem;margin:0}
+h1 span{color:var(--accent)}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:var(--panel);border:1px solid #2c2f5c;border-radius:999px;padding:4px 12px;font-size:.9rem;font-weight:600}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 16px}
+nav button{background:var(--panel);color:var(--muted);border:1px solid #2c2f5c;border-radius:12px;padding:8px 14px;font-weight:600}
+nav button.on{background:var(--accent);color:#1a1300;border-color:var(--accent)}
+.card{background:var(--panel);border:1px solid #2c2f5c;border-radius:18px;padding:20px;margin-bottom:14px}
+.muted{color:var(--muted)}
+.big{font-size:1.2rem;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--panel2);color:var(--ink);border:1px solid #3a3e78;border-radius:12px;padding:10px 16px;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#1a1300;border-color:var(--accent)}
+.btn.sel{outline:3px solid var(--accent)}
+.chip{display:inline-block;border-radius:8px;padding:2px 9px;font-size:.78rem;font-weight:700;color:#111}
+.ch14{background:#b48cff}.ch15{background:#4fc3f7}.ch16{background:#69f0ae}.chD{background:#ffcc33}.chT{background:#ff8a65}.tadd{background:#3a2a1a;border-left:5px solid #ff8a65;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.95rem}.chC{background:#ff8fab}.chSN{background:#26c6da}.chS{background:#ffd54f;color:#222}table.cnt{width:100%;border-collapse:collapse;margin:8px 0;font-size:.92rem}table.cnt td,table.cnt th{border:1px solid #444;padding:6px;vertical-align:top;text-align:left}a.btn{text-decoration:none;display:inline-block}a.btn.yt{background:#ff3b3b;color:#fff;border-color:#ff3b3b}.ytrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #333;flex-wrap:wrap}.ytrow input{width:20px;height:20px}.ch1{background:var(--c1)}.ch2{background:var(--c2)}.ch4{background:var(--c4)}.ch5{background:var(--c5)}.ch6{background:var(--c6)}.ch7{background:var(--c7)}
+.q{font-size:1.2rem;font-weight:650;margin:10px 0 14px}
+.opt{display:block;width:100%;text-align:left;background:var(--panel2);color:var(--ink);border:2px solid #343869;border-radius:14px;padding:12px 14px;margin:8px 0;font-size:1rem}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt .k{display:inline-block;width:26px;height:26px;border-radius:7px;background:#2f3366;text-align:center;line-height:26px;font-weight:800;margin-right:10px;font-size:.85rem}
+.opt.right{border-color:var(--good);background:#143a2e}
+.opt.wrong{border-color:var(--bad);background:#3e1726}
+.opt.picked{border-color:var(--blue);background:#1b2d55}
+.fb{border-radius:14px;padding:12px 14px;margin-top:10px;font-size:.98rem}
+.fb.good{background:#123528;border:1px solid var(--good)}
+.fb.bad{background:#3a1522;border:1px solid var(--bad)}
+.bar{height:10px;background:#2a2d58;border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--good),var(--accent));transition:width .3s}
+.timer{font-variant-numeric:tabular-nums;font-weight:800}
+.flash{min-height:230px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.35rem;font-weight:700;cursor:pointer;background:var(--panel2);border:2px dashed #444a8c;border-radius:20px;padding:24px;user-select:none}
+.flash.back{border-style:solid;border-color:var(--accent);font-size:1.12rem;font-weight:550}
+.hack{border-left:6px solid var(--accent);padding:12px 14px;background:var(--panel2);border-radius:12px;margin:10px 0}
+.hack b{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{border:1px solid #343869;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#262a55}
+.kbd{display:inline-block;border:1px solid #555a99;border-bottom-width:3px;border-radius:6px;padding:0 6px;font-size:.8rem;font-weight:700}
+.center{text-align:center}
+.score{font-size:3rem;font-weight:900;color:var(--accent)}
+ol li,ul li{margin:4px 0}
+.hidden{display:none}
+.review{border-top:1px solid #343869;padding:10px 0}
+@media (max-width:560px){html,body{font-size:16px}.card{padding:15px}}
+details.note{background:var(--panel);border:1px solid #2c2f5c;border-radius:14px;margin:8px 0;padding:0 16px}
+details.note[open]{padding-bottom:12px}
+details.note summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:1.05rem}
+details.note li{margin:5px 0}
+.pic{background:#1d2a3f;border-left:5px solid var(--blue);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.95rem}
+.pic table{margin-top:6px}
+h2.chh{font-size:1.1rem;margin:22px 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>🧠 Ch 14–16 <span>Study Arcade</span></h1>
+  <div class="stats">
+    <div class="pill">⭐ XP <span id="xp">0</span></div>
+    <div class="pill">🔥 Streak <span id="streak">0</span></div>
+    <div class="pill">🏆 Best <span id="best">–</span></div>
+  </div>
+</header>
+<nav id="nav">
+  <button data-t="plan" class="on">🎯 Game Plan</button>
+  <button data-t="notes">📖 Study Notes</button>
+  <button data-t="cn">🧠 Cranial Nerves</button>
+  <button data-t="sprint">⚡ Sprint</button>
+  <button data-t="test">📝 Practice Exam</button>
+  <button data-t="flash">🃏 Flashcards</button>
+  <button data-t="hacks">💡 Memory Hacks</button>
+  <button data-t="sn">🩺 SimpleNursing</button>
+  <button data-t="snq">🧩 SimpleNursing Quizzes</button>
+  <button data-t="ncx">🏥 NCLEX/ATI Quizzes</button>
+  <button data-t="videos">🎬 Videos</button>
+</nav>
+
+<!-- PLAN -->
+<section id="plan"></section>
+<script>
+// ---------- STATE ----------
+const CH = [14,15,16];
+const CHN = {14:"Neuro",15:"Eyes & Ears",16:"Endocrine"};
+let S = {xp:0,best:null};
+try{ const s = JSON.parse(localStorage.getItem("ppArcade1416")||"null"); if(s) S = Object.assign(S,s); }catch(e){}
+let streak = 0;
+function save(){ try{ localStorage.setItem("ppArcade1416",JSON.stringify(S)); }catch(e){} }
+function hud(){ $("xp").textContent=S.xp; $("streak").textContent=streak; $("best").textContent = S.best==null?"–":S.best+"%"; }
+function $(id){return document.getElementById(id)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function chip(c){return `<span class="chip ch${c}">Ch ${c} · ${CHN[c]}</span>`}
+const CHEERS=["Nailed it! 🎯","Big brain energy 🧠","Let's gooo 🔥","Correct! ✨","Easy money 💸","You're cooking 👨‍🍳"];
+const OOPS=["Not quite. Here's the trick:","Close! Remember:","Oof. Lock this in:","Nope, but now you know:"];
+hud();
+
+// ---------- TABS ----------
+let activeTab="plan";
+$("nav").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));
+  ["plan","notes","cn","sprint","test","flash","hacks","sn","snq","ncx","videos"].forEach(t=>$(t).classList.toggle("hidden",t!==b.dataset.t));
+  activeTab=b.dataset.t;
+  if(activeTab==="flash" && !fdeck.length) buildDeck();
+  window.scrollTo(0,0);
+});
+
+// ---------- QUIZ ENGINE ----------
+let quiz=null, timerInt=null;
+function startQuiz(list, opts){
+  clearInterval(timerInt);
+  quiz = {list:list.map(q=>({q, order:shuffle([0,1,2,3])})), i:0, picks:[], mode:opts.mode, area:opts.area, title:opts.title, seconds:opts.seconds||0, answered:false, kind:opts.kind, setup:opts.setup};
+  if(quiz.seconds){ timerInt=setInterval(()=>{ quiz.seconds--; const t=$("tmr"); if(t) t.textContent=fmt(quiz.seconds); if(quiz.seconds<=0){clearInterval(timerInt); if(t) t.textContent="⏰ Time! Finish this one, or keep going if you're in the zone";} },1000); }
+  renderQ();
+}
+function fmt(s){ if(s<0)s=0; return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function renderQ(){
+  const z=quiz, it=z.list[z.i], A=$(z.area);
+  z.answered=false;
+  const pct=Math.round(z.i/z.list.length*100);
+  A.innerHTML=`<div class="card">
+    <div class="row" style="justify-content:space-between"><div>${chip(it.q.c)}${it.q.t?' <span class="chip chT">🍎 Teacher</span>':''}${it.q.d?' <span class="chip chD">🍬 Diabetes</span>':''}${it.q.cn?' <span class="chip chC">🧠 Cranial nerves</span>':''}${it.q.sn||it.q.snq?' <span class="chip chSN">🩺 SimpleNursing</span>':''}${it.q.ncx?' <span class="chip" style="background:#e57373;color:#fff">🏥 NCLEX/ATI'+(it.q.src==="tb"?" · test bank":" · from slides")+'</span>':''}${it.q.risk?' <span class="chip" style="background:#ffb74d;color:#222">🎯 Who&#39;s at risk</span>':''}${it.q.topic?' <span class="chip" style="background:#444;color:#fff">'+it.q.topic+'</span>':''}</div>
+    <div class="muted">${z.title} · Q ${z.i+1}/${z.list.length} ${z.seconds?`· ⏱ <span class="timer" id="tmr">${fmt(z.seconds)}</span>`:""}</div></div>
+    <div class="bar"><div style="width:${pct}%"></div></div>
+    <div class="q">${it.q.q}</div>
+    <div id="opts">${it.order.map((oi,k)=>`<button class="opt" data-k="${k}"><span class="k">${k+1}</span>${it.q.o[oi]}</button>`).join("")}</div>
+    <div id="fb"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="quitBtn">Quit</button> <button class="btn primary hidden" id="nextBtn">Next ↵</button></div>
+  </div>`;
+  $("opts").onclick=e=>{const b=e.target.closest(".opt"); if(b) answer(+b.dataset.k);};
+  $("nextBtn").onclick=next;
+  $("quitBtn").onclick=()=>finish(true);
+}
+function answer(k){
+  const z=quiz; if(z.answered) return; z.answered=true;
+  const it=z.list[z.i], chosen=it.order[k], ok=chosen===0;
+  z.picks[z.i]=chosen;
+  const btns=[...document.querySelectorAll("#opts .opt")];
+  btns.forEach(b=>b.disabled=true);
+  if(ok){ S.xp+=10; streak++; if(streak%5===0) S.xp+=15; } else { streak=0; }
+  save(); hud();
+  if(z.mode==="exam"){
+    btns[k].classList.add("picked");
+    setTimeout(next,250);
+    return;
+  }
+  btns.forEach((b,j)=>{ if(it.order[j]===0) b.classList.add("right"); else if(j===k) b.classList.add("wrong"); });
+  const bonus = ok && streak%5===0 ? ` <b>+15 streak bonus!</b>` : "";
+  $("fb").innerHTML = ok
+    ? `<div class="fb good"><b>${CHEERS[Math.floor(Math.random()*CHEERS.length)]}</b>${bonus}<br>${it.q.e}</div>`
+    : `<div class="fb bad"><b>${OOPS[Math.floor(Math.random()*OOPS.length)]}</b><br>${it.q.e}</div>`;
+  $("nextBtn").classList.remove("hidden");
+}
+function next(){ const z=quiz; if(!z) return; if(z.i<z.list.length-1){ z.i++; renderQ(); } else finish(false); }
+function finish(quit){
+  clearInterval(timerInt);
+  const z=quiz; if(!z) return;
+  const done=z.list.slice(0,z.picks.length);
+  const right=done.filter((it,i)=>z.picks[i]===0).length;
+  const missed=done.filter((it,i)=>z.picks[i]!==0).map(it=>it.q);
+  const total=done.length||1, pct=Math.round(right/total*100);
+  if(z.kind==="test" && !quit && done.length>=20){ if(S.best==null||pct>S.best) S.best=pct; save(); hud(); }
+  const msg = pct>=90?"🏆 Absolute menace. You're ready.":pct>=80?"🔥 Solid! Rematch the misses and you're golden.":pct>=70?"💪 Getting there. One more rematch round.":"🌱 Good start. Every miss is now a thing you'll remember. Rematch!";
+  const byCh={}; done.forEach((it,i)=>{const c=it.q.c; byCh[c]=byCh[c]||[0,0]; byCh[c][1]++; if(z.picks[i]===0) byCh[c][0]++;});
+  const chRows=Object.keys(byCh).map(c=>`<tr><td>${chip(+c)}</td><td>${byCh[c][0]}/${byCh[c][1]}</td><td>${Math.round(byCh[c][0]/byCh[c][1]*100)}%</td></tr>`).join("");
+  let review="";
+  if(missed.length){
+    review=`<div class="card"><div class="big">🔍 What you missed</div>`+
+      done.map((it,i)=> z.picks[i]===0?"":`<div class="review">${chip(it.q.c)}<div><b>${it.q.q}</b></div>
+      ${z.picks[i]!=null?`<div style="color:var(--bad)">✗ You said: ${it.q.o[z.picks[i]]}</div>`:""}
+      <div style="color:var(--good)">✓ ${it.q.o[0]}</div><div class="muted">${it.q.e}</div></div>`).join("")+`</div>`;
+  }
+  $(z.area).innerHTML=`<div class="card center">
+    <div class="muted">${z.title}${quit?" (stopped early)":""}</div>
+    <div class="score">${right}/${done.length}</div>
+    <div class="big">${pct}% · ${msg}</div>
+    <p></p>
+    <div class="row" style="justify-content:center">
+      ${missed.length?`<button class="btn primary" id="rematch">🔁 Rematch the ${missed.length} I missed</button>`:""}
+      <button class="btn" id="again">New round</button>
+    </div>
+  </div>
+  ${Object.keys(byCh).length>1?`<div class="card"><div class="big">📊 By chapter</div><table><tr><th>Chapter</th><th>Score</th><th>%</th></tr>${chRows}</table><p class="muted">Lowest % = where your next Sprint should go.</p></div>`:""}
+  ${review}`;
+  const area=z.area;
+  if($("rematch")) $("rematch").onclick=()=>startQuiz(shuffle(missed),{mode:"learn",area,title:"Rematch",kind:"rematch",setup:z.setup});
+  $("again").onclick=()=>{ quiz=null; $(area).innerHTML=""; $(z.setup||(area==="sprintArea"?"sprintSetup":"testSetup")).classList.remove("hidden"); };
+  quiz = {...z, finished:true};
+  window.scrollTo(0,0);
+}
+
+// ---------- SPRINT ----------
+let sprintCh="all";
+$("sprintCh").innerHTML=`<button class="btn sel" data-c="all">🎲 All chapters</button>`+CH.map(c=>`<button class="btn" data-c="${c}">Ch ${c}: ${CHN[c]}</button>`).join("")+`<button class="btn" data-c="d">🍬 Diabetes only</button>`;
+$("sprintCh").onclick=e=>{const b=e.target.closest("button"); if(!b) return; sprintCh=b.dataset.c; [...$("sprintCh").children].forEach(x=>x.classList.toggle("sel",x===b));};
+$("sprintGo").onclick=()=>{
+  const pool = sprintCh==="all"?Q:sprintCh==="d"?Q.filter(q=>q.d):Q.filter(q=>q.c==+sprintCh);
+  $("sprintSetup").classList.add("hidden");
+  startQuiz(shuffle(pool).slice(0,10),{mode:"learn",area:"sprintArea",title:sprintCh==="all"?"Sprint: All":sprintCh==="d"?"Sprint: 🍬 Diabetes":"Sprint: Ch "+sprintCh,seconds:600,kind:"sprint",setup:"sprintSetup"});
+};
+
+// ---------- TEST ----------
+let testN="X", testM="learn";
+$("testLen").onclick=e=>{const b=e.target.closest("button"); if(!b) return; testN=(b.dataset.n==="X"||b.dataset.n==="T")?b.dataset.n:+b.dataset.n; [...$("testLen").children].forEach(x=>x.classList.toggle("sel",x===b));};
+$("testMode").onclick=e=>{const b=e.target.closest("button"); if(!b) return; testM=b.dataset.m; [...$("testMode").children].forEach(x=>x.classList.toggle("sel",x===b));};
+$("testGo").onclick=()=>{
+  let picked=[];
+  if(testN==="T"){ picked=shuffle(Q.filter(q=>q.t)); }
+  else if(testN==="X"){ const pk=(f,n)=>shuffle(Q.filter(f)).slice(0,n); picked=shuffle([].concat(pk(q=>q.c===14,30),pk(q=>q.c===15,10),pk(q=>q.c===16&&!q.d,10),pk(q=>q.c===16&&q.d,10))); }
+  else if(testN>=Q.length){ picked=shuffle(Q); }
+  else{
+    CH.forEach(c=>{ const p=Q.filter(q=>q.c===c); picked=picked.concat(shuffle(p).slice(0,Math.round(testN*p.length/Q.length))); });
+    picked=shuffle(picked).slice(0,testN);
+  }
+  $("testSetup").classList.add("hidden");
+  startQuiz(picked,{mode:testM,area:"testArea",title:(testN==="X"?"🎯 Real Exam Mix":testN==="T"?"🍎 Teacher's questions":"Practice Exam")+(testM==="exam"?" (Exam)":" (Learn)"),kind:"test",setup:"testSetup"});
+};
+
+// ---------- FLASHCARDS ----------
+let fCh="all", fdeck=[], fcur=null, fflip=false, fdone=0, ftotal=0;
+$("flashCh").innerHTML=`<button class="btn sel" data-c="all">All</button>`+CH.map(c=>`<button class="btn" data-c="${c}">Ch ${c}</button>`).join("");
+$("flashCh").onclick=e=>{const b=e.target.closest("button"); if(!b) return; fCh=b.dataset.c; [...$("flashCh").children].forEach(x=>x.classList.toggle("sel",x===b)); buildDeck();};
+function buildDeck(){
+  fdeck=shuffle(F.filter(f=>fCh==="all"||f[0]==+fCh)); ftotal=fdeck.length; fdone=0; drawCard();
+}
+function drawCard(){
+  fflip=false; const el=$("flashCard"); el.classList.remove("back");
+  $("flashBar").style.width=(ftotal?Math.round(fdone/ftotal*100):0)+"%";
+  $("flashCount").textContent=`${fdone} of ${ftotal} mastered · ${fdeck.length} left in pile`;
+  if(!fdeck.length){ fcur=null; el.innerHTML=`🎉 Deck cleared!<br><span class="muted" style="font-size:1rem">Tap a chapter above to go again.</span>`; return; }
+  fcur=fdeck[0];
+  el.innerHTML=`<div>${chip(fcur[0])}<div style="margin-top:12px">${fcur[1]}</div><div class="muted" style="font-size:.85rem;margin-top:12px">tap / space to flip</div></div>`;
+}
+function flip(){ if(!fcur) return; fflip=!fflip; const el=$("flashCard"); el.classList.toggle("back",fflip);
+  el.innerHTML = fflip?`<div>${fcur[2]}</div>`:`<div>${chip(fcur[0])}<div style="margin-top:12px">${fcur[1]}</div><div class="muted" style="font-size:.85rem;margin-top:12px">tap / space to flip</div></div>`; }
+function got(){ if(!fcur) return; fdeck.shift(); fdone++; S.xp+=2; save(); hud(); drawCard(); }
+function again(){ if(!fcur) return; const c=fdeck.shift(); fdeck.splice(Math.min(3,fdeck.length),0,c); drawCard(); }
+$("flashCard").onclick=flip; $("flashFlip").onclick=flip; $("flashGot").onclick=got; $("flashAgain").onclick=again;
+
+// ---------- KEYBOARD ----------
+document.addEventListener("keydown",e=>{
+  if(activeTab==="flash"){
+    if(e.code==="Space"){e.preventDefault();flip();}
+    else if(e.key==="ArrowRight") got();
+    else if(e.key==="ArrowLeft") again();
+    return;
+  }
+  if(quiz && !quiz.finished && quiz.area===activeTab+"Area"){
+    if(["1","2","3","4"].includes(e.key)) answer(+e.key-1);
+    else if(e.key==="Enter" && quiz.answered){ e.preventDefault(); next(); }
+  }
+});
+
+// ---------- CRANIAL NERVES ----------
+</script>

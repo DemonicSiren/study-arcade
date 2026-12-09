@@ -1,0 +1,546 @@
+{
+ "c": 10,
+ "notes": [
+  {
+   "title": "⭐ [Sample] Anemia",
+   "html": "<ul><li><b>Anemia</b>: sample note text. Treated with <span class=\"rx\"><span class=\"rxc\">ACE inhibitors</span><span class=\"rxn\"><span class=\"rxp\"> (</span>lisinopril<span class=\"rxp\">)</span></span></span>.</li></ul><div class=\"tadd\">🍎 <b>Teacher adds:</b> sample.</div>"
+  },
+  {
+   "title": "⭐ [Sample] DVT",
+   "html": "<ul><li><b>DVT</b>: sample note text. Treated with <span class=\"rx\"><span class=\"rxc\">ACE inhibitors</span><span class=\"rxn\"><span class=\"rxp\"> (</span>lisinopril<span class=\"rxp\">)</span></span></span>.</li></ul><div class=\"tadd\">🍎 <b>Teacher adds:</b> sample.</div>"
+  }
+ ],
+ "questions": [
+  {
+   "c": 10,
+   "topic": "Anemia",
+   "q": "[Sample] Question 0 about Anemia?",
+   "o": [
+    "Correct answer 0",
+    "Distractor A0",
+    "Distractor B0",
+    "Distractor C0"
+   ],
+   "e": "[Sample] Rationale."
+  },
+  {
+   "c": 10,
+   "topic": "DVT",
+   "q": "[Sample] Question 1 about DVT?",
+   "o": [
+    "Correct answer 1",
+    "Distractor A1",
+    "Distractor B1",
+    "Distractor C1"
+   ],
+   "e": "[Sample] Rationale."
+  },
+  {
+   "c": 10,
+   "topic": "Anemia",
+   "q": "[Sample] Question 2 about Anemia?",
+   "o": [
+    "Correct answer 2",
+    "Distractor A2",
+    "Distractor B2",
+    "Distractor C2"
+   ],
+   "e": "[Sample] Rationale."
+  },
+  {
+   "c": 10,
+   "topic": "DVT",
+   "q": "[Sample] Question 3 about DVT?",
+   "o": [
+    "Correct answer 3",
+    "Distractor A3",
+    "Distractor B3",
+    "Distractor C3"
+   ],
+   "e": "[Sample] Rationale."
+  },
+  {
+   "c": 10,
+   "topic": "Anemia",
+   "q": "[Sample] Question 4 about Anemia?",
+   "o": [
+    "Correct answer 4",
+    "Distractor A4",
+    "Distractor B4",
+    "Distractor C4"
+   ],
+   "e": "[Sample] Rationale."
+  },
+  {
+   "c": 10,
+   "topic": "DVT",
+   "q": "[Sample] Question 5 about DVT?",
+   "o": [
+    "Correct answer 5",
+    "Distractor A5",
+    "Distractor B5",
+    "Distractor C5"
+   ],
+   "e": "[Sample] Rationale."
+  },
+  {
+   "c": 10,
+   "topic": "Anemia",
+   "q": "[Sample] Question 6 about Anemia?",
+   "o": [
+    "Correct answer 6",
+    "Distractor A6",
+    "Distractor B6",
+    "Distractor C6"
+   ],
+   "e": "[Sample] Rationale."
+  },
+  {
+   "c": 10,
+   "topic": "DVT",
+   "q": "[Sample] Question 7 about DVT?",
+   "o": [
+    "Correct answer 7",
+    "Distractor A7",
+    "Distractor B7",
+    "Distractor C7"
+   ],
+   "e": "[Sample] Rationale."
+  },
+  {
+   "c": 10,
+   "topic": "Anemia",
+   "q": "[Sample] Question 8 about Anemia?",
+   "o": [
+    "Correct answer 8",
+    "Distractor A8",
+    "Distractor B8",
+    "Distractor C8"
+   ],
+   "e": "[Sample] Rationale."
+  },
+  {
+   "c": 10,
+   "topic": "DVT",
+   "q": "[Sample] Question 9 about DVT?",
+   "o": [
+    "Correct answer 9",
+    "Distractor A9",
+    "Distractor B9",
+    "Distractor C9"
+   ],
+   "e": "[Sample] Rationale."
+  },
+  {
+   "c": 10,
+   "topic": "Anemia",
+   "q": "[Sample] Question 10 about Anemia?",
+   "o": [
+    "Correct answer 10",
+    "Distractor A10",
+    "Distractor B10",
+    "Distractor C10"
+   ],
+   "e": "[Sample] Rationale."
+  },
+  {
+   "c": 10,
+   "topic": "DVT",
+   "q": "[Sample] Question 11 about DVT?",
+   "o": [
+    "Correct answer 11",
+    "Distractor A11",
+    "Distractor B11",
+    "Distractor C11"
+   ],
+   "e": "[Sample] Rationale."
+  }
+ ],
+ "nclex": [
+  {
+   "c": 10,
+   "topic": "Anemia",
+   "q": "[Sample] Question 100 about Anemia?",
+   "o": [
+    "Correct answer 100",
+    "Distractor A100",
+    "Distractor B100",
+    "Distractor C100"
+   ],
+   "e": "[Sample] Rationale.",
+   "risk": 1
+  },
+  {
+   "c": 10,
+   "topic": "DVT",
+   "q": "[Sample] Question 101 about DVT?",
+   "o": [
+    "Correct answer 101",
+    "Distractor A101",
+    "Distractor B101",
+    "Distractor C101"
+   ],
+   "e": "[Sample] Rationale.",
+   "risk": 1
+  },
+  {
+   "c": 10,
+   "topic": "Anemia",
+   "q": "[Sample] Question 102 about Anemia?",
+   "o": [
+    "Correct answer 102",
+    "Distractor A102",
+    "Distractor B102",
+    "Distractor C102"
+   ],
+   "e": "[Sample] Rationale.",
+   "risk": 1
+  },
+  {
+   "c": 10,
+   "topic": "DVT",
+   "q": "[Sample] Question 103 about DVT?",
+   "o": [
+    "Correct answer 103",
+    "Distractor A103",
+    "Distractor B103",
+    "Distractor C103"
+   ],
+   "e": "[Sample] Rationale.",
+   "risk": 0
+  },
+  {
+   "c": 10,
+   "topic": "Anemia",
+   "q": "[Sample] Question 104 about Anemia?",
+   "o": [
+    "Correct answer 104",
+    "Distractor A104",
+    "Distractor B104",
+    "Distractor C104"
+   ],
+   "e": "[Sample] Rationale.",
+   "risk": 0
+  },
+  {
+   "c": 10,
+   "topic": "DVT",
+   "q": "[Sample] Question 105 about DVT?",
+   "o": [
+    "Correct answer 105",
+    "Distractor A105",
+    "Distractor B105",
+    "Distractor C105"
+   ],
+   "e": "[Sample] Rationale.",
+   "risk": 0
+  }
+ ],
+ "cp": [
+  {
+   "c": 10,
+   "topic": "Anemia",
+   "q": "[Sample] Question 200 about Anemia?",
+   "o": [
+    "Correct answer 200",
+    "Distractor A200",
+    "Distractor B200",
+    "Distractor C200"
+   ],
+   "e": "[Sample] Rationale.",
+   "mode": "patho",
+   "tip": "sample tip"
+  },
+  {
+   "c": 10,
+   "topic": "DVT",
+   "q": "[Sample] Question 201 about DVT?",
+   "o": [
+    "Correct answer 201",
+    "Distractor A201",
+    "Distractor B201",
+    "Distractor C201"
+   ],
+   "e": "[Sample] Rationale.",
+   "mode": "patho",
+   "tip": "sample tip"
+  },
+  {
+   "c": 10,
+   "topic": "Anemia",
+   "q": "[Sample] Question 202 about Anemia?",
+   "o": [
+    "Correct answer 202",
+    "Distractor A202",
+    "Distractor B202",
+    "Distractor C202"
+   ],
+   "e": "[Sample] Rationale.",
+   "mode": "patho",
+   "tip": "sample tip"
+  },
+  {
+   "c": 10,
+   "topic": "DVT",
+   "q": "[Sample] Question 203 about DVT?",
+   "o": [
+    "Correct answer 203",
+    "Distractor A203",
+    "Distractor B203",
+    "Distractor C203"
+   ],
+   "e": "[Sample] Rationale.",
+   "mode": "clinical",
+   "tip": "sample tip"
+  },
+  {
+   "c": 10,
+   "topic": "Anemia",
+   "q": "[Sample] Question 204 about Anemia?",
+   "o": [
+    "Correct answer 204",
+    "Distractor A204",
+    "Distractor B204",
+    "Distractor C204"
+   ],
+   "e": "[Sample] Rationale.",
+   "mode": "clinical",
+   "tip": "sample tip"
+  },
+  {
+   "c": 10,
+   "topic": "DVT",
+   "q": "[Sample] Question 205 about DVT?",
+   "o": [
+    "Correct answer 205",
+    "Distractor A205",
+    "Distractor B205",
+    "Distractor C205"
+   ],
+   "e": "[Sample] Rationale.",
+   "mode": "clinical",
+   "tip": "sample tip"
+  }
+ ],
+ "flashcards": [
+  [
+   10,
+   "[Sample] front 0",
+   "back 0"
+  ],
+  [
+   10,
+   "[Sample] front 1",
+   "back 1"
+  ],
+  [
+   10,
+   "[Sample] front 2",
+   "back 2"
+  ],
+  [
+   10,
+   "[Sample] front 3",
+   "back 3"
+  ],
+  [
+   10,
+   "[Sample] front 4",
+   "back 4"
+  ],
+  [
+   10,
+   "[Sample] front 5",
+   "back 5"
+  ],
+  [
+   10,
+   "[Sample] front 6",
+   "back 6"
+  ],
+  [
+   10,
+   "[Sample] front 7",
+   "back 7"
+  ],
+  [
+   10,
+   "[Sample] front 8",
+   "back 8"
+  ],
+  [
+   10,
+   "[Sample] front 9",
+   "back 9"
+  ]
+ ],
+ "hacks": [
+  "<b>[Sample] Trick:</b> explanation"
+ ],
+ "flags": [
+  "⚠️ [Sample] slide typo"
+ ],
+ "traps": [
+  {
+   "c": 10,
+   "topic": "Anemia",
+   "trap": "[Sample] trap",
+   "answer": "right answer",
+   "why": "reason"
+  }
+ ],
+ "trapq": [
+  {
+   "c": 10,
+   "topic": "Anemia",
+   "q": "[Sample] Question 300 about Anemia?",
+   "o": [
+    "Correct answer 300",
+    "Distractor A300",
+    "Distractor B300",
+    "Distractor C300"
+   ],
+   "e": "[Sample] Rationale."
+  },
+  {
+   "c": 10,
+   "topic": "Anemia",
+   "q": "[Sample] Question 301 about Anemia?",
+   "o": [
+    "Correct answer 301",
+    "Distractor A301",
+    "Distractor B301",
+    "Distractor C301"
+   ],
+   "e": "[Sample] Rationale."
+  }
+ ],
+ "cheat": "<h4>Circulatory</h4><ul><li>[Sample] cheat line</li></ul>",
+ "sort": [
+  {
+   "n": "Anemia vs DVT",
+   "ch": 10,
+   "b": [
+    "Anemia",
+    "DVT"
+   ],
+   "i": [
+    [
+     "clue 0",
+     0
+    ],
+    [
+     "clue 1",
+     1
+    ],
+    [
+     "clue 2",
+     0
+    ],
+    [
+     "clue 3",
+     1
+    ],
+    [
+     "clue 4",
+     0
+    ],
+    [
+     "clue 5",
+     1
+    ],
+    [
+     "clue 6",
+     0
+    ],
+    [
+     "clue 7",
+     1
+    ]
+   ]
+  }
+ ],
+ "slots": [
+  [
+   10,
+   "[Sample] memory ___",
+   "hack",
+   [
+    "a",
+    "b",
+    "c"
+   ]
+  ]
+ ],
+ "tidy": [
+  [
+   10,
+   "[Sample] process",
+   [
+    "step 1",
+    "step 2",
+    "step 3",
+    "step 4"
+   ]
+  ]
+ ],
+ "teacher_keep": [],
+ "guide": {
+  "title": "[Sample] classmate guide",
+  "authors": "",
+  "html": "<h4>Sample guide</h4><p>Classmate text goes here.</p>",
+  "flags": [
+   "⚠️ [Sample] guide conflict"
+  ]
+ },
+ "guideq": [
+  {
+   "c": 10,
+   "topic": "Student guide",
+   "q": "[Sample] Question 400 about Student guide?",
+   "o": [
+    "Correct answer 400",
+    "Distractor A400",
+    "Distractor B400",
+    "Distractor C400"
+   ],
+   "e": "[Sample] Rationale."
+  },
+  {
+   "c": 10,
+   "topic": "Student guide",
+   "q": "[Sample] Question 401 about Student guide?",
+   "o": [
+    "Correct answer 401",
+    "Distractor A401",
+    "Distractor B401",
+    "Distractor C401"
+   ],
+   "e": "[Sample] Rationale."
+  },
+  {
+   "c": 10,
+   "topic": "Student guide",
+   "q": "[Sample] Question 402 about Student guide?",
+   "o": [
+    "Correct answer 402",
+    "Distractor A402",
+    "Distractor B402",
+    "Distractor C402"
+   ],
+   "e": "[Sample] Rationale."
+  },
+  {
+   "c": 10,
+   "topic": "Student guide",
+   "q": "[Sample] Question 403 about Student guide?",
+   "o": [
+    "Correct answer 403",
+    "Distractor A403",
+    "Distractor B403",
+    "Distractor C403"
+   ],
+   "e": "[Sample] Rationale."
+  }
+ ]
+}

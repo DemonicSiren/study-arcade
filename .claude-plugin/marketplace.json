@@ -1,0 +1,17 @@
+{
+  "name": "study-arcade",
+  "owner": {
+    "name": "DemonicSiren"
+  },
+  "metadata": {
+    "description": "Customizable Claude plugin that turns lecture slides, teacher practice questions and study guides into an interactive, accessibility-first \"Study Arcade\": notes, practice and mock exams, flashcards, games, a growing glossary, 28 learning tools, 20 themes and synced progress. Profile-based for any course; nursing preset included."
+  },
+  "plugins": [
+    {
+      "name": "study-arcade",
+      "source": "./",
+      "description": "Customizable Claude plugin that turns lecture slides, teacher practice questions and study guides into an interactive, accessibility-first \"Study Arcade\": notes, practice and mock exams, flashcards, games, a growing glossary, 28 learning tools, 20 themes and synced progress. Profile-based for any course; nursing preset included.",
+      "version": "1.1.0"
+    }
+  ]
+}

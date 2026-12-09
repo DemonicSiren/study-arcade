@@ -1,0 +1,66 @@
+# ───────── Personal data: never commit ─────────
+# Student profiles & profile libraries (the generic examples in references/ are kept)
+**/profile.json
+!examples/sample-work/profile.json
+**/study-arcade-profiles.json
+/profiles.json
+**/my-profile*.json
+# Settings codes, saved themes, synced progress exports
+*settings-code*
+*.studyarcade
+progress*.json
+# Logins, keys, tokens, cookies
+.env
+.env.*
+*.pem
+*.key
+*credentials*
+*secret*
+*token*
+cookies*.txt
+# Claude local settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+# ───────── A student's course material & build output ─────────
+# Work folders (slides text, helper output, guides, built pages, personal glossary)
+/work/
+/arcade-work/
+/src/
+/out/
+/simg/
+/guides/
+/site/
+/build/
+/terms/
+/uploads/
+# Course files (slides, teacher questions, test banks, recordings)
+*.pptx
+*.ppt
+*.docx
+*.doc
+*.xlsx
+*.pdf
+*.m4a
+*.mp3
+*.mp4
+*.mov
+*.wav
+# Slide images / screenshots pulled from course files
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.heic
+
+# ───────── Generated / system junk ─────────
+*.plugin
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+node_modules/
+examples/sample-work/site/
+examples/sample-work/build/
+examples/sample-work/shot_*.png

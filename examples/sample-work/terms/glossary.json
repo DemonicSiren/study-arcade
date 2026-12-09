@@ -1,0 +1,636 @@
+{
+"about": "Starter running glossary for Study Arcades (nursing preset): pathophysiology Ch 1–24 (no Ch 3, 19, 22) plus A=Acronyms, B=Nursing basics, P=Body positions. Terms {c,t(term),d(definition),a(abbrev),s:1 = added from SimpleNursing study guides}.",
+"updated": "2026-12-08",
+"cats": {
+"10": "Blood",
+"12": "Cardiovascular",
+"A": "Acronyms"
+},
+"new": {
+"label": "[Sample] new batch",
+"date": "",
+"cats": [
+"A"
+],
+"terms": []
+},
+"terms": [
+{
+"c": 10,
+"t": "ABO blood groups",
+"d": "Blood types A, B, AB, and O, based on which A/B antigens are on the RBC membrane; the plasma holds antibodies against the missing antigens."
+},
+{
+"c": 10,
+"t": "Abruptio placentae",
+"d": "Early separation of the placenta from the uterine wall; an obstetric complication that can trigger DIC."
+},
+{
+"c": 10,
+"t": "Achlorhydria",
+"d": "No hydrochloric acid in the stomach (hypochlorhydria = low acid). Found in <b>pernicious anemia</b> because the gastric lining has atrophied."
+},
+{
+"c": 10,
+"t": "Acute chest syndrome",
+"d": "Sickle cells block vessels in the <b>lungs</b>, causing infarction; a dangerous sickle cell complication."
+},
+{
+"c": 10,
+"t": "Acute leukemia",
+"d": "Leukemia with many <b>immature, nonfunctional</b> cells (blasts); abrupt onset with marked signs. Mainly children and young adults. Types: ALL and AML. ALL in young children responds well to chemo."
+},
+{
+"c": 10,
+"t": "Anemia",
+"d": "A <b>hemoglobin deficit</b> that lowers the blood's O₂-carrying capacity, so tissues become hypoxic. General signs: fatigue, pallor, dyspnea, tachycardia."
+},
+{
+"c": 10,
+"t": "Anticoagulants",
+"d": "Drug class that lowers the risk of clot formation. Main <b>treatment for DVT</b>; monitored with PT/INR and PTT."
+},
+{
+"c": 10,
+"t": "Antigen",
+"d": "A marker on a cell surface that the immune system recognizes. RBC antigens (A, B, D) determine blood type."
+},
+{
+"c": 10,
+"t": "Aortic aneurysm",
+"d": "Localized bulging and weakening of the aortic wall from a defect in the <b>medial layer</b>. Often silent until large or ruptured; bruit or pulsing mass on the abdomen. Causes: atherosclerosis, trauma, syphilis, congenital defects."
+},
+{
+"c": 10,
+"t": "Aplastic anemia",
+"d": "<b>Bone marrow failure</b> (temporary or permanent), often idiopathic or from myelotoxins (radiation, chemicals, drugs), viruses (hepatitis C), or genetics. Causes <b>pancytopenia</b>; RBCs look normal. Life-threatening if the cause isn't found and treated."
+},
+{
+"c": 10,
+"t": "Arteries",
+"d": "Vessels that carry blood <b>away from the heart</b>; branch into arterioles."
+},
+{
+"c": 10,
+"t": "Arteriography",
+"d": "X-ray of arteries using contrast dye to find blockages (used in PVD)."
+},
+{
+"c": 10,
+"t": "Biconcave",
+"d": "Disc shape thinner in the middle than the edges; gives RBCs flexibility and surface area."
+},
+{
+"c": 10,
+"t": "Biological therapy",
+"d": "Treatment that boosts the immune system, such as interferon, used in some leukemias."
+},
+{
+"c": 10,
+"t": "Bleeding time",
+"d": "Test of how long a small cut bleeds; measures <b>platelet function</b>. Normal in hemophilia A."
+},
+{
+"c": 10,
+"t": "Blood transfusion",
+"d": "Giving whole blood, packed RBCs, or platelets for severe anemia or thrombocytopenia. Incompatible blood can cause hemolysis."
+},
+{
+"c": 10,
+"t": "Blood typing",
+"d": "Identifying blood group by RBC antigens (ABO and Rh) before transfusion."
+},
+{
+"c": 10,
+"t": "Bone marrow exam",
+"d": "Sample of marrow to check how blood cells are being made. In pernicious anemia the marrow is <b>hyperactive</b> (making many megaloblasts)."
+},
+{
+"c": 10,
+"t": "Bone marrow transplantation",
+"d": "Replacing diseased marrow with healthy stem cells (needs a close tissue match). Used for some cancers, severe immunodeficiency, sickle cell, and aplastic or myelodysplastic disorders."
+},
+{
+"c": 10,
+"t": "Bruit",
+"d": "A swishing sound heard with a stethoscope over turbulent blood flow, e.g., over an aortic aneurysm."
+},
+{
+"c": 10,
+"t": "Capillaries",
+"d": "Tiny vessels where gases, nutrients, and wastes are exchanged with tissues (microcirculation)."
+},
+{
+"c": 10,
+"t": "Chelation therapy",
+"d": "Drug treatment that binds and removes extra iron (iron overload) after many transfusions, as in myelodysplastic syndrome."
+},
+{
+"c": 10,
+"t": "Chipmunk face",
+"d": "Prominent cheekbones and jaw from bone marrow overgrowth (bone deformity) in severe thalassemia. (Slide spells it 'chickmunk.')"
+},
+{
+"c": 10,
+"t": "Chronic leukemia",
+"d": "Leukemia with more <b>mature but poorly functioning</b> cells; insidious onset, milder signs, better prognosis. Mostly older adults. Types: CLL and CML."
+},
+{
+"c": 10,
+"t": "Coagulation",
+"d": "The clotting cascade: prothrombin → thrombin, which turns fibrinogen → fibrin mesh. Third step of hemostasis."
+},
+{
+"c": 10,
+"t": "Coffee-ground emesis",
+"d": "Vomit with coarse brown particles from digested blood (hematemesis); a sign of bleeding in the upper GI tract."
+},
+{
+"c": 10,
+"t": "Complete blood count",
+"d": "Basic blood test giving totals of RBCs, WBCs, and platelets, plus hemoglobin and hematocrit.",
+"a": "CBC"
+},
+{
+"c": 10,
+"t": "Deep vein thrombosis",
+"d": "A blood clot in a deep vein, usually the leg. Often <b>silent</b>; may cause aching, burning, tenderness. Biggest danger: <b>pulmonary embolism</b>.",
+"a": "DVT"
+},
+{
+"c": 10,
+"t": "Differential count",
+"d": "Breakdown of the WBC count into each type (neutrophils, eosinophils, lymphocytes, etc.)."
+},
+{
+"c": 10,
+"t": "Dissecting aneurysm",
+"d": "A tear in the intima lets blood push between the layers of the artery wall. <b>An emergency.</b>"
+},
+{
+"c": 10,
+"t": "Disseminated intravascular coagulation",
+"d": "Both <b>excessive clotting and bleeding</b>: widespread clots use up clotting factors, then uncontrollable hemorrhage follows. Complication of obstetric problems, infections, cancer, or major trauma. High death rate.",
+"a": "DIC"
+},
+{
+"c": 10,
+"t": "Doppler studies",
+"d": "Ultrasound test that measures blood flow in vessels; used to diagnose PVD."
+},
+{
+"c": 10,
+"t": "Duodenum",
+"d": "First part of the small intestine, where <b>iron is absorbed</b>. Malabsorption here causes iron deficiency anemia."
+},
+{
+"c": 10,
+"t": "Dysphagia",
+"d": "Trouble swallowing. Can occur with anemia from poor renewal of the lining of the mouth and throat (the slide's 'dysphasia' means this)."
+},
+{
+"c": 10,
+"t": "Ecchymosis",
+"d": "A bruise: flat purple/blue patch from bleeding under the skin."
+},
+{
+"c": 10,
+"t": "Embolus",
+"d": "A clot (or piece of one) that breaks loose and travels in the blood until it lodges in a vessel."
+},
+{
+"c": 10,
+"t": "Endothelial injury",
+"d": "Damage to the inner lining of a vein wall (e.g., IV site, trauma). One of the <b>3 factors</b> that cause a thrombus."
+},
+{
+"c": 10,
+"t": "Eosinophils",
+"d": "WBCs that increase in allergic responses and parasitic infections."
+},
+{
+"c": 10,
+"t": "Epistaxis",
+"d": "Nosebleed. Repeated nosebleeds suggest a clotting disorder (e.g., von Willebrand's)."
+},
+{
+"c": 10,
+"t": "Erythroblastosis fetalis",
+"d": "Hemolytic disease of the newborn: mother's antibodies (often Rh) destroy the baby's RBCs."
+},
+{
+"c": 10,
+"t": "Erythrocytes",
+"d": "Red blood cells: flexible biconcave discs with no nucleus that carry hemoglobin; live about <b>120 days</b>.",
+"a": "RBCs"
+},
+{
+"c": 10,
+"t": "Erythropoiesis-stimulating agents",
+"d": "Drug class that is a man-made form of erythropoietin; used for anemia from cancer or chronic renal failure and before some surgeries."
+},
+{
+"c": 10,
+"t": "Erythropoietin",
+"d": "Hormone made by the <b>kidney</b> that tells the marrow to make RBCs. Low in polycythemia vera, high in secondary polycythemia.",
+"a": "EPO"
+},
+{
+"c": 10,
+"t": "Factor VIII",
+"d": "Clotting factor that is deficient or abnormal in <b>hemophilia A</b>; replaced as treatment."
+},
+{
+"c": 10,
+"t": "Fanconi's anemia",
+"d": "Rare inherited bone marrow failure; a genetic cause of aplastic anemia."
+},
+{
+"c": 10,
+"t": "Fibrin",
+"d": "Protein threads that form the mesh of a clot. Made when thrombin acts on fibrinogen."
+},
+{
+"c": 10,
+"t": "Fibrinogen",
+"d": "Clotting protein (factor I) that thrombin converts into fibrin threads."
+},
+{
+"c": 10,
+"t": "Folic acid",
+"d": "B vitamin needed to make RBCs. Supplemented in sickle cell anemia because of rapid RBC turnover."
+},
+{
+"c": 10,
+"t": "Fusiform aneurysm",
+"d": "Aneurysm with circumferential (all-around) widening along a section of artery."
+},
+{
+"c": 10,
+"t": "Gastric atrophy",
+"d": "Thinning and loss of the stomach lining. In pernicious anemia an <b>antibody (immune) reaction</b> destroys it, so no intrinsic factor is made."
+},
+{
+"c": 10,
+"t": "Globin",
+"d": "Protein chains of hemoglobin. Built incorrectly in thalassemia. (Slide's 'globulin' means globin.)"
+},
+{
+"c": 10,
+"t": "Glossitis",
+"d": "Sore, inflamed tongue. Seen in iron deficiency; in pernicious anemia the tongue is <b>enlarged, red, sore, and shiny</b>."
+},
+{
+"c": 10,
+"t": "Hand-foot syndrome",
+"d": "Painful swelling of hands and feet when sickle cells block small vessels; often an early sign in young children."
+},
+{
+"c": 10,
+"t": "Hemarthrosis",
+"d": "Bleeding into a joint, making it swollen, red, and painful. Classic in hemophilia."
+},
+{
+"c": 10,
+"t": "Hematemesis",
+"d": "Vomiting blood, often as coffee-ground emesis."
+},
+{
+"c": 10,
+"t": "Hematocrit",
+"d": "Percentage of blood volume made up of red cells. Low in anemia.",
+"a": "Hct"
+},
+{
+"c": 10,
+"t": "Hematopoiesis",
+"d": "Making of blood cells in the bone marrow."
+},
+{
+"c": 10,
+"t": "Hematuria",
+"d": "Blood in the urine; possible in hemophilia."
+},
+{
+"c": 10,
+"t": "Heme",
+"d": "Iron-containing part of hemoglobin that binds oxygen. Its breakdown makes bilirubin."
+},
+{
+"c": 10,
+"t": "Hemoglobin",
+"d": "Iron-containing protein in RBCs that carries O₂. Low hemoglobin is the basic problem in every anemia.",
+"a": "Hgb"
+},
+{
+"c": 10,
+"t": "Hemoglobin electrophoresis",
+"d": "Blood test that separates hemoglobin types; finds <b>HbS</b> in sickle cell and abnormal Hb in thalassemia."
+},
+{
+"c": 10,
+"t": "Hemoglobin S",
+"d": "Abnormal hemoglobin of sickle cell disease; it is unstable and makes RBCs sickle when oxygen is low.",
+"a": "HbS"
+},
+{
+"c": 10,
+"t": "Hemolysis",
+"d": "Breaking apart of RBCs. High rates cause anemia, high bilirubin, jaundice, and gallstones."
+},
+{
+"c": 10,
+"t": "Hemolytic anemia",
+"d": "RBCs are destroyed faster than they can be made. Causes: genetic defects, immune reactions, malaria, toxins, incompatible transfusion, erythroblastosis fetalis."
+},
+{
+"c": 10,
+"t": "Hemophilia A",
+"d": "<b>Classic hemophilia</b>: inherited lack of <b>factor VIII</b>. <b>X-linked recessive</b> (men affected, women carry). Prolonged bleeding after minor injury and bleeding into joints. <b>PTT prolonged</b>; bleeding time and PT normal. Treated with factor VIII replacement and a synthetic ADH drug."
+},
+{
+"c": 10,
+"t": "Hemoptysis",
+"d": "Coughing up blood."
+},
+{
+"c": 10,
+"t": "Hemostasis",
+"d": "The body's process of stopping bleeding by forming a clot. Too much clotting in a vein leads to DVT."
+},
+{
+"c": 10,
+"t": "Hepatomegaly",
+"d": "Enlarged liver; seen in polycythemia and leukemia."
+},
+{
+"c": 10,
+"t": "Heterozygous",
+"d": "Having one normal and one abnormal gene copy, e.g., sickle cell <b>trait</b>; carriers are partly protected from malaria."
+},
+{
+"c": 10,
+"t": "Homozygous",
+"d": "Having two copies of the same gene. Sickle cell <b>anemia</b> occurs when both genes are abnormal (homozygous recessive)."
+},
+{
+"c": 10,
+"t": "Hyperbilirubinemia",
+"d": "High bilirubin in the blood from rapid RBC breakdown; causes jaundice and gallstones (e.g., sickle cell)."
+},
+{
+"c": 10,
+"t": "Hypercellular bone marrow",
+"d": "Marrow packed with too many cells; found in polycythemia."
+},
+{
+"c": 10,
+"t": "Hypercoagulability",
+"d": "Blood that clots more easily than normal. One of the <b>3 factors</b> that cause a thrombus (DVT)."
+},
+{
+"c": 10,
+"t": "Hypersegmented neutrophil",
+"d": "A neutrophil with too many nuclear lobes. Seen on the smear in <b>B12 deficiency</b>."
+},
+{
+"c": 10,
+"t": "Hyperuricemia",
+"d": "High uric acid in the blood from high cell turnover; seen in polycythemia."
+},
+{
+"c": 10,
+"t": "Hypochromic",
+"d": "RBCs that are <b>pale</b> because they hold little hemoglobin. Seen in <b>iron deficiency</b> anemia."
+},
+{
+"c": 10,
+"t": "Hypoxemia",
+"d": "Low oxygen in the blood. Triggers sickling of HbS cells and secondary polycythemia."
+},
+{
+"c": 10,
+"t": "Hypoxia",
+"d": "Not enough O₂ reaching the tissues. Anemia causes it by lowering O₂ transport; brain, heart, and lungs show it first."
+},
+{
+"c": 10,
+"t": "Ileum",
+"d": "Last part of the small intestine, where the <b>B12 + intrinsic factor</b> complex is absorbed."
+},
+{
+"c": 10,
+"t": "Incomplete dominance",
+"d": "Inheritance where one abnormal gene gives a milder trait and two give the full disease, as in sickle cell."
+},
+{
+"c": 10,
+"t": "Infarction",
+"d": "Tissue death from blocked blood flow. In sickle cell, crises cause multiple infarctions in the brain, bones, and organs."
+},
+{
+"c": 10,
+"t": "Intermittent claudication",
+"d": "Leg pain/cramping with exercise from muscle <b>ischemia</b> that eases with rest; the key sign of peripheral vascular disease."
+},
+{
+"c": 10,
+"t": "International normalized ratio",
+"d": "Standardized version of the PT. Used to monitor clotting and anticoagulant therapy.",
+"a": "INR"
+},
+{
+"c": 10,
+"t": "Intrinsic factor",
+"d": "Protein made by the stomach's <b>parietal cells</b> that B12 needs to be absorbed. <b>Missing in pernicious anemia</b>.",
+"a": "IF"
+},
+{
+"c": 10,
+"t": "Iron deficiency anemia",
+"d": "Too little iron to make hemoglobin, so RBCs are <b>small and pale</b> (microcytic, hypochromic). Very common, especially in women of childbearing age and pregnancy.",
+"a": "IDA"
+},
+{
+"c": 10,
+"t": "Jaundice",
+"d": "Yellow skin and eyes from high bilirubin. Seen with hemolysis (sickle cell)."
+},
+{
+"c": 10,
+"t": "Leukemia",
+"d": "Cancers of white blood cells: uncontrolled production of immature, nonfunctional WBCs that crowd out other marrow cells and infiltrate lymph nodes, spleen, liver, and brain. Diagnosed by blood smear and <b>bone marrow biopsy</b>; treated with chemotherapy."
+},
+{
+"c": 10,
+"t": "Leukocytes",
+"d": "White blood cells that fight infection.",
+"a": "WBCs"
+},
+{
+"c": 10,
+"t": "Leukocytosis",
+"d": "High white blood cell count. Seen with DVT because of inflammation."
+},
+{
+"c": 10,
+"t": "Leukopenia",
+"d": "Low WBC count; seen with some viral infections, radiation, chemotherapy, and aplastic anemia."
+},
+{
+"c": 10,
+"t": "Macrocytic",
+"d": "RBCs that are <b>larger</b> than normal. Seen in <b>pernicious (B12) anemia</b>."
+},
+{
+"c": 10,
+"t": "Malabsorption",
+"d": "The gut can't absorb nutrients well. In the duodenum it causes iron deficiency; lack of intrinsic factor causes poor B12 absorption."
+},
+{
+"c": 10,
+"t": "Mean corpuscular volume",
+"d": "Average <b>size</b> of RBCs. Low (microcytic) in iron deficiency, high (macrocytic) in pernicious anemia.",
+"a": "MCV"
+},
+{
+"c": 10,
+"t": "Megaloblasts",
+"d": "Very large, immature, nucleated RBCs with a short life span. The hallmark cells of <b>pernicious anemia</b>."
+},
+{
+"c": 10,
+"t": "Melena",
+"d": "Black, tarry stool from digested blood; blood in feces may also be hidden (occult)."
+},
+{
+"c": 10,
+"t": "Microcirculation",
+"d": "Blood flow through the smallest vessels (arterioles, capillaries, venules). Sickle cells are too stiff to pass through it."
+},
+{
+"c": 10,
+"t": "Microcytic",
+"d": "RBCs that are <b>smaller</b> than normal. Seen in <b>iron deficiency</b> anemia."
+},
+{
+"c": 10,
+"t": "Morphology",
+"d": "The size, shape, and maturity of blood cells on a smear. Used to tell types of anemia apart."
+},
+{
+"c": 10,
+"t": "Myelodysplastic syndrome",
+"d": "Bone marrow makes too few or abnormal cells (a <b>pre-leukemia</b> condition); idiopathic or after chemo/radiation. Anemia is common. Treated with transfusions, chelation, marrow transplant.",
+"a": "MDS"
+},
+{
+"c": 10,
+"t": "Myelotoxins",
+"d": "Substances that damage bone marrow (radiation, industrial chemicals, some drugs); a cause of aplastic anemia."
+},
+{
+"c": 10,
+"t": "Normocytic / normochromic",
+"d": "RBCs of normal size / normal color. The reference point for 'micro' vs 'macro' and 'hypo' vs 'hyper.'"
+},
+{
+"c": 10,
+"t": "Opportunistic infections",
+"d": "Infections that take advantage of a weak immune system; pneumonia and sepsis are major complications of leukemia."
+},
+{
+"c": 10,
+"t": "Pallor",
+"d": "Pale skin and mucous membranes from low hemoglobin. A classic anemia sign."
+},
+{
+"c": 10,
+"t": "Palpitations",
+"d": "Feeling the heart race or pound. Happens in anemia as the heart speeds up to make up for low O₂."
+},
+{
+"c": 10,
+"t": "Pancytopenia",
+"d": "Low counts of <b>all</b> blood cells: anemia + leukopenia + thrombocytopenia. Hallmark of aplastic anemia."
+},
+{
+"c": 10,
+"t": "Paresthesia",
+"d": "Pins and needles, tingling, or numbness. In <b>pernicious anemia</b> it comes from B12-related nerve damage and <b>may be reversible</b>."
+},
+{
+"c": 10,
+"t": "Parietal cells",
+"d": "Cells in the stomach lining that make <b>intrinsic factor</b> (and stomach acid). Destroyed in pernicious anemia."
+},
+{
+"c": 10,
+"t": "Partial thromboplastin time",
+"d": "Clotting test of a different part of the clotting pathway. Also used to monitor anticoagulant therapy.",
+"a": "PTT"
+},
+{
+"c": 10,
+"t": "Peripheral vascular disease",
+"d": "Atherosclerosis in arteries outside the heart (abdominal aorta, carotid, femoral, iliac); more common with diabetes. Leg fatigue, <b>intermittent claudication</b>, weak distal pulses, pale/cyanotic dry hairless skin, thick toenails. Risk of gangrene and amputation.",
+"a": "PVD"
+},
+{
+"c": 10,
+"t": "Peripheral vasodilators",
+"d": "Drug class that widens peripheral arteries to improve blood flow in PVD."
+},
+{
+"c": 10,
+"t": "Pernicious anemia",
+"d": "Can't <b>absorb</b> vitamin B12 because there is <b>no intrinsic factor</b>. RBCs are large and immature, and nerve damage occurs. Diet is very rarely the cause.",
+"a": "PA"
+},
+{
+"c": 10,
+"t": "Petechiae",
+"d": "Pinpoint, flat, red spots on skin and mucous membranes from tiny bleeds; a sign of clotting/platelet problems."
+},
+{
+"c": 10,
+"t": "Phlebothrombosis",
+"d": "A clot that forms in a vein <b>spontaneously, without inflammation</b>. It is loosely attached, so it can <b>break off</b> and become an embolus."
+},
+{
+"c": 10,
+"t": "Phlebotomy",
+"d": "Removing blood from a vein. <b>Periodic phlebotomy</b> treats polycythemia by thinning the blood."
+},
+{
+"c": 10,
+"t": "Plasma",
+"d": "Liquid part of blood that carries proteins, nutrients, and wastes."
+},
+{
+"c": 10,
+"t": "Plasma volume expanders",
+"d": "Plasma or colloid solutions given to maintain blood volume."
+},
+{
+"c": 10,
+"t": "Plasmin",
+"d": "Enzyme that breaks down a clot after healing (fibrinolysis)."
+},
+{
+"c": 10,
+"t": "Platelet inhibitors",
+"d": "Drug class that stops platelets from sticking together (antiplatelets); used in PVD to prevent clots."
+},
+{
+"c": 10,
+"t": "Plethysmography",
+"d": "Test measuring the size of limbs and blood volume in tissues; used to assess PVD."
+},
+{
+"c": 10,
+"t": "Polycythemia",
+"d": "Too many RBCs. <b>Primary (polycythemia vera)</b>: rare marrow neoplasm, <b>low EPO</b>. <b>Secondary (erythrocytosis)</b>: response to long-term hypoxia, <b>high EPO</b>. Thick, sluggish blood → high BP, clots, headaches, splenomegaly; high Hgb/Hct. Treated with marrow suppression and phlebotomy."
+}
+]
+}
