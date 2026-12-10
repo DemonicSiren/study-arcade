@@ -1,0 +1,129 @@
+{
+ "version": 1,
+ "source": "[Sample] Study Arcade",
+ "flashcards": [
+  {
+   "id": "1-f1",
+   "system": "🫀 [Sample] Heart",
+   "front": "[Sample] SA node = ?",
+   "back": "The heart's natural pacemaker",
+   "arcadeKey": "1|[Sample] SA node = ?"
+  },
+  {
+   "id": "2-f1",
+   "system": "🫁 [Sample] Lungs",
+   "front": "[Sample] Alveoli = ?",
+   "back": "Tiny air sacs where gas exchange happens",
+   "arcadeKey": "2|[Sample] Alveoli = ?"
+  }
+ ],
+ "popQuiz": [
+  {
+   "id": "1-q1",
+   "system": "🫀 [Sample] Heart",
+   "question": "[Sample] Which chamber pumps blood to the body?",
+   "choices": [
+    "Left ventricle",
+    "Right atrium",
+    "Right ventricle",
+    "Left atrium"
+   ],
+   "correctIndex": 0,
+   "why": "The left ventricle sends oxygen-rich blood out through the aorta.",
+   "teacher": false,
+   "arcadeKey": "[Sample] Which chamber pumps blood to the body?"
+  },
+  {
+   "id": "2-q1",
+   "system": "🫁 [Sample] Lungs",
+   "question": "[Sample] Where does gas exchange happen?",
+   "choices": [
+    "Alveoli",
+    "Trachea",
+    "Bronchi",
+    "Pleura"
+   ],
+   "correctIndex": 0,
+   "why": "Oxygen and carbon dioxide cross the thin alveolar walls.",
+   "teacher": false,
+   "arcadeKey": "[Sample] Where does gas exchange happen?"
+  }
+ ],
+ "priority": [
+  {
+   "id": "1-p1",
+   "system": "🫀 [Sample] Heart",
+   "question": "[Sample] A client suddenly has crushing chest pain. What comes first?",
+   "choices": [
+    "Assess airway, breathing and circulation",
+    "Finish the shift report",
+    "Offer a snack",
+    "Schedule a follow-up visit"
+   ],
+   "correctIndex": 0,
+   "why": "Safety and ABCs first.",
+   "teacher": false,
+   "arcadeKey": "[Sample] A client suddenly has crushing chest pain. What comes first?"
+  }
+ ],
+ "acronyms": [
+  {
+   "id": "a1",
+   "term": "HR",
+   "meaning": "Heart rate"
+  },
+  {
+   "id": "a2",
+   "term": "RR",
+   "meaning": "Respiratory rate"
+  }
+ ],
+ "labDrill": [
+  {
+   "name": "Heart rate",
+   "low": 60,
+   "high": 100,
+   "unit": "bpm",
+   "note": ""
+  },
+  {
+   "name": "Serum pH",
+   "low": 7.35,
+   "high": 7.45,
+   "unit": "",
+   "note": "[Sample] note"
+  }
+ ],
+ "questionBank": [
+  {
+   "id": "1-q1",
+   "system": "🫀 [Sample] Heart",
+   "question": "[Sample] Which chamber pumps blood to the body?",
+   "choices": [
+    "Left ventricle",
+    "Right atrium",
+    "Right ventricle",
+    "Left atrium"
+   ],
+   "correctIndex": 0,
+   "why": "The left ventricle sends oxygen-rich blood out through the aorta.",
+   "teacher": false,
+   "arcadeKey": "[Sample] Which chamber pumps blood to the body?"
+  },
+  {
+   "id": "2-q1",
+   "system": "🫁 [Sample] Lungs",
+   "question": "[Sample] Where does gas exchange happen?",
+   "choices": [
+    "Alveoli",
+    "Trachea",
+    "Bronchi",
+    "Pleura"
+   ],
+   "correctIndex": 0,
+   "why": "Oxygen and carbon dioxide cross the thin alveolar walls.",
+   "teacher": false,
+   "arcadeKey": "[Sample] Where does gas exchange happen?"
+  }
+ ]
+}
