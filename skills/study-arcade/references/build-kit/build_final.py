@@ -133,6 +133,23 @@ for c in SYS:
 for q in PX.TRQ: addq(Q, dict(q))
 for q in CPX.CP: addq(Q, dict(q))
 
+# ---------- extra question sets: <work>/src/sets/*.json ----------
+# {"id","name","emoji","note","groups":[{"id","name"}],"questions":[{"c","q","o":[correct first + 3],"e","topic","g":[group ids],"id"}]}
+SETS = []
+for _f in sorted(glob.glob(os.path.join(WORK, 'src', 'sets', '*.json'))):
+    try: _s = json.load(open(_f))
+    except Exception as _e: print('note: could not read question set', _f, _e); continue
+    _sid = re.sub(r'\W', '', str(_s.get('id') or os.path.basename(_f)[:-5])) or 'set'
+    _n0 = len(Q); _gc = {}
+    for _q in _s.get('questions', []):
+        if _q.get('c') in SYS and ok4(_q):
+            _before = len(Q); addq(Q, dict(_q, xs=_sid, xg=list(_q.get('g', [])), topic=_q.get('topic') or _s.get('name', 'Set')))
+            if len(Q) > _before:
+                for _g in _q.get('g', []): _gc[_g] = _gc.get(_g, 0) + 1
+    _groups = [dict(g, n=_gc.get(g['id'], 0)) for g in _s.get('groups', []) if _gc.get(g['id'])]
+    SETS.append({'id': _sid, 'name': _s.get('name', _sid), 'emoji': _s.get('emoji', '📦'), 'note': _s.get('note', ''), 'groups': _groups, 'n': len(Q) - _n0})
+    print(f"question set {_sid}: {len(Q) - _n0} added")
+
 # ---------- head ----------
 head = E3[:E3.index('<section id="plan">')]
 chipcss = ''.join(f'.ch{c}{{background:{COL[c]}}}' for c in ORDER)
@@ -238,6 +255,7 @@ sprint = '''<section id="sprint" class="hidden">
 </section>
 '''
 nT = sum(1 for q in Q if q.get('t'))
+SETS_HTML = ''.join(f'''<p><b>{html.escape(x['emoji'])} {html.escape(x['name'])}</b> <span class="muted">{html.escape(x['note'])}</span></p><div class="row xsRow"><button class="btn" data-n="S:{x['id']}">{html.escape(x['emoji'])} All {x['n']}</button>''' + ''.join(f'<button class="btn" data-n="S:{x["id"]}:{html.escape(g["id"])}">{html.escape(g["name"])} ({g["n"]})</button>' for g in x['groups']) + '</div>' for x in SETS if x['n'])
 test = f'''<section id="test" class="hidden">
   <div class="card" id="testSetup">
     <div class="big">📝 Practice Exam</div>
@@ -245,7 +263,7 @@ test = f'''<section id="test" class="hidden">
     <p><b>Length</b></p>
     <div class="row" id="testLen"><button class="btn sel" data-n="X">🎯 Real Exam Mix ({TOTAL})</button><button class="btn" data-n="T">🍎 Teacher's questions ({nT})</button><button class="btn" data-n="10">10</button><button class="btn" data-n="25">25</button><button class="btn" data-n="50">50</button><button class="btn" data-n="75">75</button><button class="btn" data-n="100">100</button><button class="btn" data-n="999">Everything ({len(Q)})</button></div>
     <div class="row" style="margin-top:6px"><label class="muted">✏️ Or type your own: <input type="number" id="testCustom" min="1" max="{len(Q)}" placeholder="e.g. 40" inputmode="numeric" style="width:96px;padding:7px;border-radius:9px;border:1px solid #555;background:var(--bg);color:var(--ink)"></label> <span class="muted" id="testCustomNote"></span></div>
-    <p><b>Mode</b></p>
+{SETS_HTML}    <p><b>Mode</b></p>
     <div class="row" id="testMode"><button class="btn sel" data-m="learn">Learn Mode: answers as you go</button><button class="btn" data-m="exam">Exam Mode: results at the end</button></div>
     <p></p><button class="btn primary" id="testGo">Start ▶</button>
   </div>
@@ -304,6 +322,15 @@ eng = eng.replace('ppArcade1416', 'ppArcadeFinal')
 eng = eng.replace('["plan","notes","cn","sprint","test","flash","hacks","sn","snq","ncx","videos"]', '["plan","notes","guides","sprint","test","cpq","ncx","weak","mock","trap","cheat","flash","hacks","games","terms","settings"]'[:-1] + ''.join(',' + json.dumps(t) for t in ADDON_TABS) + ']')
 eng = eng.replace('+`<button class="btn" data-c="d">🍬 Diabetes only</button>`', '+`<button class="btn" data-c="t">🍎 Teacher\'s questions</button><button class="btn" data-c="p">🔍 Patho Detective</button><button class="btn" data-c="k">🩺 Clinical Nurse</button><button class="btn" data-c="r">⚠️ Traps</button>`')
 eng = eng.replace('sprintCh==="d"?Q.filter(q=>q.d)', 'sprintCh==="t"?Q.filter(q=>q.t):sprintCh==="p"?Q.filter(q=>q.cp==="patho"):sprintCh==="k"?Q.filter(q=>q.cp==="clinical"):sprintCh==="r"?Q.filter(q=>q.trap)').replace('sprintCh==="d"?"Sprint: 🍬 Diabetes"', 'sprintCh==="t"?"Sprint: 🍎 Teacher":sprintCh==="p"?"Sprint: 🔍 Patho Detective":sprintCh==="k"?"Sprint: 🩺 Clinical Nurse":sprintCh==="r"?"Sprint: ⚠️ Traps"')
+# extra question sets in Practice Exam + Sprint
+_o = 'if(testN==="T"){ picked=shuffle(Q.filter(q=>q.t)); }'; assert _o in eng
+eng = eng.replace(_o, 'if(String(testN).startsWith("S:")){ const [,s0,g0]=testN.split(":"); picked=shuffle(Q.filter(q=>q.xs===s0&&(!g0||(q.xg||[]).includes(g0)))); }\n  else '+_o)
+_o = '(testN==="X"?"🎯 Real Exam Mix":'; assert _o in eng
+eng = eng.replace(_o, '(String(testN).startsWith("S:")?xsTitle(testN):testN==="X"?"🎯 Real Exam Mix":')
+eng = eng.replace('sprintCh==="t"?Q.filter(q=>q.t)', 'String(sprintCh).startsWith("S:")?Q.filter(q=>q.xs===sprintCh.slice(2)):sprintCh==="t"?Q.filter(q=>q.t)')
+eng = eng.replace('sprintCh==="t"?"Sprint: 🍎 Teacher"', 'String(sprintCh).startsWith("S:")?"Sprint: "+xsTitle(sprintCh):sprintCh==="t"?"Sprint: 🍎 Teacher"')
+eng = eng.replace('<button class="btn" data-c="t">🍎 Teacher\'s questions</button>', '<button class="btn" data-c="t">🍎 Teacher\'s questions</button>`+XSETS.filter(x=>x.n).map(x=>`<button class="btn" data-c="S:${x.id}">${x.emoji} ${x.name}</button>`).join("")+`', 1)
+eng = 'const XSETS = ' + json.dumps(SETS, ensure_ascii=False).replace('</', '<\\/') + ';\nfunction xsTitle(k){ const [,s0,g0]=String(k).split(":"); const x=XSETS.find(z=>z.id===s0); if(!x) return "Question set"; const g=g0&&x.groups.find(z=>z.id===g0); return g?g.name:x.emoji+" "+x.name; }\n' + eng
 old = 'pk(q=>q.c===14,30),pk(q=>q.c===15,10),pk(q=>q.c===16&&!q.d,10),pk(q=>q.c===16&&q.d,10)'
 assert old in eng
 eng = eng.replace(old, '...ORDER_EX.map(([c,n])=>pk(q=>q.c===c,n))')
@@ -320,6 +347,11 @@ document.addEventListener("click",e=>{ const b=e.target.closest("button[data-qgo
 (()=>{ const ci=$("testCustom"); if(!ci) return; ci.addEventListener("input",()=>{ const n=Math.floor(+ci.value); if(n>0){ testN=Math.min(n,Q.length); [...$("testLen").children].forEach(x=>x.classList.remove("sel")); $("testCustomNote").textContent=n>Q.length?`max is ${Q.length}`:`${testN} questions, mixed across chapters`; } else { $("testCustomNote").textContent=""; } });
   ci.addEventListener("keydown",e=>{ e.stopPropagation(); if(e.key==="Enter") $("testGo").click(); });
   $("testLen").addEventListener("click",()=>{ ci.value=""; $("testCustomNote").textContent=""; }); })();
+(()=>{ const rows=()=>[...document.querySelectorAll("#testSetup .xsRow button")];
+  document.addEventListener("click",e=>{ const b=e.target.closest("#testSetup .xsRow button"); if(!b) return;
+    testN=b.dataset.n; [...$("testLen").children].forEach(x=>x.classList.remove("sel")); rows().forEach(x=>x.classList.toggle("sel",x===b));
+    const ci=$("testCustom"); if(ci){ ci.value=""; $("testCustomNote").textContent=""; } });
+  $("testLen").addEventListener("click",()=>rows().forEach(x=>x.classList.remove("sel"))); })();
 $("openAll").onclick=()=>document.querySelectorAll("#notes details.note").forEach(d=>d.open=true);
 $("closeAll").onclick=()=>document.querySelectorAll("#notes details.note").forEach(d=>d.open=false);
 $("gOpenAll").onclick=()=>document.querySelectorAll("#guides details.gsec").forEach(d=>d.open=true);

@@ -1,0 +1,12 @@
+{
+  "id": "review",
+  "name": "[Sample] Teacher review games",
+  "emoji": "🎯",
+  "note": "Made-up example of an extra question set (e.g. a teacher's Kahoot or Quizlet review).",
+  "groups": [{"id": "r1", "name": "Review game 1"}, {"id": "r2", "name": "Review game 2"}],
+  "questions": [
+    {"id": "xs-s1", "c": 12, "g": ["r1"], "topic": "[Sample] Heart", "q": "[Sample] Which chamber pumps blood out to the body?", "o": ["Left ventricle", "Right atrium", "Right ventricle", "Left atrium"], "e": "[Sample] The left ventricle sends blood into the aorta and out to the body."},
+    {"id": "xs-s2", "c": 12, "g": ["r1", "r2"], "topic": "[Sample] Heart", "q": "[Sample] Cardiac output equals heart rate times what?", "o": ["Stroke volume", "Blood pressure", "Respiratory rate", "Preload alone"], "e": "[Sample] Cardiac output = heart rate x stroke volume."},
+    {"id": "xs-s3", "c": 10, "g": ["r2"], "topic": "[Sample] Blood", "q": "[Sample] Which hormone from the kidneys raises red blood cell production?", "o": ["Erythropoietin", "Aldosterone", "Renin alone", "Calcitonin"], "e": "[Sample] Erythropoietin tells the bone marrow to make more red blood cells."}
+  ]
+}

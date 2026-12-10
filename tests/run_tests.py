@@ -88,6 +88,14 @@ def run(work, label, prof=None):
                 pg.click('#nav button[data-t="sprint"]'); pg.click('#sprintGo'); pg.keyboard.press('1'); pg.keyboard.press('Enter')
             if 'test' in tabs:
                 pg.click('#nav button[data-t="test"]'); pg.click('#testGo'); pg.keyboard.press('1')
+                if pg.locator('#testSetup .xsRow button').count():
+                    for sel, want in (('#testSetup .xsRow button[data-n="S:review"]', 3), ('#testSetup .xsRow button[data-n="S:review:r2"]', 2)):
+                        pg.click('#nav button[data-t="test"]'); pg.evaluate("document.querySelector('#testArea .btn, #testArea button') && 0")
+                        pg.evaluate("$('testSetup').classList.remove('hidden')"); pg.click(sel); pg.click('#testGo')
+                        got = pg.evaluate("(document.querySelector('#testArea').innerText.match(/Q \\d+\\/(\\d+)/)||[])[1]")
+                        if str(got) != str(want): fails.append(f'{label}: question set {sel} gave {got} questions, expected {want}')
+                    pg.click('#nav button[data-t="sprint"]'); pg.click('#sprintCh button[data-c="S:review"]'); pg.click('#sprintGo')
+                    if 'Sample' not in pg.inner_text('#sprintArea'): fails.append(f'{label}: question-set sprint did not start')
             if 'cpq' in tabs:
                 pg.click('#nav button[data-t="cpq"]')
                 for m in ('clinical', 'both', 'patho'): pg.click(f'#cpMode button[data-m="{m}"]')

@@ -27,5 +27,18 @@ WebFetch only gets metadata, so open the link in the built-in browser.
 - Relevant library categories: Pathophysiology (e.g. neuro-patho, endocrine-patho) and Med-Surg topic playlists; skip pediatrics unless in scope.
 - Session may expire → ask the student's to sign in again (Cmd/Ctrl+Shift+B to show the browser pane).
 
+## Teacher review games (Kahoot, Quizlet, Blooket and similar)
+- The student signs in themselves (built-in browser); never type passwords. Read only what the page itself shows or loads: a Kahoot's details page lists every question and, for public kahoots, its answers. Do not play or submit a game for the student (that records a score in the teacher's report).
+- Treat the teacher's own review questions like teacher practice questions: keep the stem and correct answer word for word, write your own short rationales, and flag answers that conflict with the slides (slides win, ⚠️ note).
+- Kahoot answers are often the longest option. Rebalance distractors so the correct answer is the longest in ≤ 30% of items; turn multi-select items into single-answer.
+- Sort each question into a unit (her diseases first, then any condition in that chapter's slides). Leave out what falls outside the exam's units, and tell the student how many were left out and why.
+- Save them as an extra question set: `<work>/src/sets/<id>.json` (format below). The build adds them to the question pool and gives them their own buttons in 📝 Practice Exam (all, or one game at a time) and ⚡ Sprint.
+
+```json
+{"id":"kahoot","name":"Teacher's Kahoots","emoji":"🎯","note":"short line shown above the buttons",
+ "groups":[{"id":"g1","name":"Final review 9/26"}],
+ "questions":[{"id":"k-1a2b","c":12,"g":["g1"],"topic":"Heart failure","q":"...","o":["correct","wrong","wrong","wrong"],"e":"rationale"}]}
+```
+
 ## YouTube links
 In the built-in browser open `youtube.com/results?search_query=...` and read `window.ytInitialData` (collect videoRenderer videoId/title/channel/length) — never guess video IDs. Prefer SimpleNursing's free channel, then RegisteredNurseRN, Level Up RN.

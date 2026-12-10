@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.6.0 (2026-12-15)
+- 🎯 **Extra question sets:** drop `<work>/src/sets/<id>.json` files (e.g. a teacher's Kahoot reviews) and the build adds them to the question pool with their own row in 📝 Practice Exam (all, or one group/game at a time) and a ⚡ Sprint button. Format and the Kahoot workflow are in `references/sources.md`.
+- 🐞 **Fix: save buttons did nothing inside a Claude artifact.** 💾 Backup, ⬇️ flashcard CSV export and the question-report file used plain download links, which the artifact viewer blocks. They now go through one helper, `window.__arcadeSave`, that uses the artifact `downloads` capability (you confirm the save) and falls back to a normal download in a standalone file. Saying no shows a short message instead of a false "saved".
+- 📦 Publishing now declares `{db:{}, user:{}, sample:{}, tts:{}, downloads:true}` (plus `room:{}` for Study buddy and Quiz battle).
+- 🧪 Sample set in `examples/sample-work/src/sets/`; `tests/run_tests.py` checks the set buttons and sprint.
+
 ## v1.5.0 (2026-12-15)
 - 🎬 **Study Studio tab** (new add-on `studio_ext`), ideas from NotebookLM's Video and Audio Overviews: pick units of the notes and/or 📥 your own material (pasted text or a .txt/.md file such as a book chapter or the 🎙️ Lecture Companion notes; it stays on the device), then make a 🎬 **video lesson** (narrated scenes with bullets that build, captions, scene buttons, speed, full screen) or a 🎧 **audio chat** (two hosts, two voices, live transcript). Claude writes both (`sample`), in its own words, with 🧠 check-yourself questions. ⚡ **Quick lesson** turns the notes into a video lesson with no AI. Narration uses Claude voices (`tts`), else the device's voice, else timed captions. The last 12 lessons are saved and synced (`ppxStudio`).
 - 🧩 **My tabs & links** (new add-on `customtabs_ext`, ⚙️ Settings): add your own tab-bar buttons: 🔗 a link button that opens any website, or 📄 your own tab with notes, a list of links and (if the site allows it) the website shown inside. Edit, reorder, delete; works with 🗂️ My tabs; synced (`ppxTabs`). Profile key `custom_tabs` gives an arcade starting buttons.

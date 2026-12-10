@@ -9,7 +9,7 @@ Reference for SKILL.md. The build kit implements all of these.
 - 📖 Study Notes: one `<details class="note">` per slide topic, grouped by chapter with chips (`.ch14` etc.), 🍎 "Teacher adds" boxes where teacher Qs add facts, ⚠️ flags. Open/close-all buttons.
 - Special quiz when asked (e.g. 🧠 Cranial Nerves: table + modes name↔number, function, sensory/motor/both, clinical).
 - ⚡ Sprint (10 Q, 10-min timer; per chapter + special pools like 🍬 diabetes-only)
-- 📝 Practice Exam: Real Exam Mix, 🍎 Teacher's questions (all, verbatim allowed since they're theirs), 25, All; Learn vs Exam mode
+- 📝 Practice Exam: Real Exam Mix, 🍎 Teacher's questions (all, verbatim allowed since they're theirs), 25, All; Learn vs Exam mode. Extra question sets from `<work>/src/sets/*.json` (e.g. the teacher's Kahoots) get their own row: All, or one group at a time; they also appear as a ⚡ Sprint button (see sources.md).
 - 🃏 Flashcards (Space flip, → got it, ← again)
 - 💡 Memory Hacks (mnemonics per chapter)
 - 🩺 SimpleNursing: notes from the student's collection + SN study guides, labeled by chapter, chapter jump bar, ▶ SimpleNursing + ▶ YouTube buttons per section, SN quiz with chapter filter
