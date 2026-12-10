@@ -628,6 +628,8 @@ If the text is not a real medication or medication class, return {"error":"short
   Object.values(lib()).forEach(c=>names.add(c.n));
   [...names].sort((a,b)=>a.localeCompare(b)).forEach(x=>{ const o=el("option"); o.value=x; dl.append(o); }); }
 
+ // Show/hide this tab from the tab bar itself, so it also works on pages whose tab list predates it.
+ { const nav=$m("nav"); if(nav) nav.addEventListener("click",ev=>{ const t=ev.target.closest("button[data-t]"); if(t) $m("meds").classList.toggle("hidden",t.dataset.t!=="meds"); }); }
  $m("mdForm").addEventListener("submit",ev=>{ ev.preventDefault(); lookup($m("mdIn").value); });
  $m("mdFilter").addEventListener("input",drawLib);
  $m("mdHide").onclick=ev=>{ hide=!hide; ev.target.textContent=hide?"👀 Show answers":"🙈 Practice: hide answers"; ev.target.setAttribute("aria-pressed",hide);
