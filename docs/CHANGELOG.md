@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.3.0 (2026-12-10)
+- ⌚ **Watch mode** (new add-on `watch_ext`): study on an Apple Watch. A full-screen, tiny-screen layout with 10-item ⚡ Quiz, 🃏 Flashcards, 🎰 Fill the blank and 🎯 Weak spots rounds, a unit picker and big buttons. It opens by itself on a watch-sized screen, from a link ending in `#watch`, or from the new ⌚ card on the Game Plan (which also explains how to send the link to your watch). XP and Weak Spots carry over. Works with every theme, colorblind mode and the matching Learning Tools.
+- 🧱 Add-on contract: add-ons may export `HEAD` (tags placed in `<head>`); `watch_ext` uses it for watchOS's `disabled-adaptations` meta tag.
+- 🧪 `tests/test_watch.py`.
+
 ## v1.2.1 (2026-12-09)
 - 🐞 **Fix: scores and progress across devices.** With the arcade open on two devices at once, the later upload replaced the other device's progress (a ticked note or points earned could disappear). Progress now merges item by item with deletions kept, XP adds up across devices, and a device picks up the other's work when you come back to its tab. Accounts saved in the old format upgrade on first sync without double-counting XP. 🗑️ Clear my data now also clears your other devices.
 - 🧪 `tests/test_sync.py` replaces `build-kit/test_sync_two_devices.py`.

@@ -83,7 +83,8 @@ import tools_ext as TX, cp_ext as CPX, prep_ext as PX, games_ext as GX, terms_ex
 #   CSS, JS                                 strings appended after the core modules
 #   DATA (string) or data(ctx) -> string    JS data; ctx is ADDON_CTX (built further down)
 #   SETTINGS_CARD, PLAN_CARD                HTML put in ⚙️ Settings (after 🧰 Learning Tools) / 🎯 Game Plan
-ADDON_NAMES = ['srs_ext', 'quiz_ext', 'reports_ext', 'read_ext', 'write_ext', 'math_ext', 'extras_ext', 'a11y_ext']
+#   HEAD                                    tags put in <head> before the viewport meta (e.g. watch_ext's disabled-adaptations)
+ADDON_NAMES = ['srs_ext', 'quiz_ext', 'reports_ext', 'read_ext', 'write_ext', 'math_ext', 'extras_ext', 'a11y_ext', 'watch_ext']
 if os.environ.get('ARCADE_ADDONS') is not None:  # comma list to build with only some add-ons (testing)
     ADDON_NAMES = [x for x in ADDON_NAMES if x in os.environ['ARCADE_ADDONS'].split(',')]
 ADDONS = []
@@ -379,6 +380,8 @@ ADDON_JS = ''.join('\n// ===== ' + _a.__name__ + ' =====\n' + getattr(_a, 'JS', 
 ADDON_CSS = ''.join(getattr(_a, 'CSS', '') for _a in ADDONS)
 _sc = ''.join(getattr(_a, 'SETTINGS_CARD', '') for _a in ADDONS)
 if _sc: body = body.replace(LT.CARD, LT.CARD + _sc, 1)
+_hd = ''.join(getattr(_a, 'HEAD', '') for _a in ADDONS)
+if _hd: head = head.replace('<meta name="viewport"', _hd + '<meta name="viewport"', 1)
 _pc = ''.join(getattr(_a, 'PLAN_CARD', '') for _a in ADDONS)
 if _pc: body = body.replace(SY.PLAN_CARD, SY.PLAN_CARD + _pc, 1)
 body = body.replace('<!--PROFILE_CARD-->', '<!--PROFILE_CARD-->' + PM.CARD, 1)  # 🧩 profile maker sits under the 📋 profile card

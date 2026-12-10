@@ -62,6 +62,7 @@ Any tab can be switched off in `profile.tabs`. Full specs are in `references/fea
 - **Quizzes:** ⚡ Sprint, 📝 Practice Exam, 🩺 Nurse Challenge (cpq), 🏥 NCLEX/ATI (ncx), 🎯 Weak Spots and 🧘 Mock Exam.
 - **Review:** ⚠️ Trap Sheet, 🌙 Cheat Sheet, 🃏 Flashcards, 💡 Memory Hacks and 🕹️ Games.
 - 🔤 **Terms** and ⚙️ **Settings**.
+- ⌚ **Watch mode:** a full-screen overlay for an Apple Watch (or any screen under ~260 px): 10-item Quiz, Flashcards and Fill-the-blank rounds with big buttons. It opens by itself on a watch, from the `#watch` link, or from the Game Plan card. Spec in `features.md`.
 - Every reading tab also gets a toolbar (search, focus timer, progress) and the 🔎 Look up button.
 
 ## Running glossary (🔤 Terms)
