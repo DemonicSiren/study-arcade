@@ -1,0 +1,106 @@
+# Builds the Apple Watch app on a GitHub-hosted Mac, so you don't need one.
+#  • "build" runs on every change to watch-app/ and just checks it compiles (no Apple account needed).
+#  • "testflight" uploads to TestFlight. It only runs when the TESTFLIGHT repository variable is "true"
+#    and the App Store Connect secrets are set. Setup steps: watch-app/README.md.
+name: Watch app
+
+on:
+  push:
+    paths: ["watch-app/**", ".github/workflows/watch-app.yml"]
+  pull_request:
+    paths: ["watch-app/**", ".github/workflows/watch-app.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    defaults: { run: { working-directory: watch-app } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          brew install xcodegen
+          python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q pillow
+      - name: Icon + project
+        run: |
+          /tmp/venv/bin/python make_icon.py
+          xcodegen generate
+      - name: Build watch app (simulator, unsigned)
+        run: >
+          xcodebuild -project StudyArcade.xcodeproj -scheme StudyArcadeWatch
+          -destination 'generic/platform=watchOS Simulator'
+          CODE_SIGNING_ALLOWED=NO build | tail -n 40; exit ${PIPESTATUS[0]}
+        shell: bash
+      - name: Build iPhone app with the watch app inside (simulator, unsigned)
+        run: >
+          xcodebuild -project StudyArcade.xcodeproj -scheme StudyArcade
+          -destination 'generic/platform=iOS Simulator'
+          CODE_SIGNING_ALLOWED=NO build | tail -n 40; exit ${PIPESTATUS[0]}
+        shell: bash
+
+  testflight:
+    needs: build
+    if: vars.TESTFLIGHT == 'true' && github.event_name != 'pull_request'
+    runs-on: macos-15
+    defaults: { run: { working-directory: watch-app } }
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY: ${{ secrets.ASC_KEY }}
+      TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+      BUNDLE_PREFIX: ${{ vars.BUNDLE_PREFIX }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check setup
+        run: |
+          missing=""
+          for v in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY TEAM_ID BUNDLE_PREFIX; do
+            [ -n "${!v}" ] || missing="$missing $v"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing:$missing. See watch-app/README.md, step 4."; exit 1
+          fi
+        shell: bash
+      - name: Tools
+        run: |
+          brew install xcodegen
+          python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q pillow
+      - name: Icon + project
+        run: |
+          /tmp/venv/bin/python make_icon.py
+          xcodegen generate
+      - name: API key file
+        run: |
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s\n' "$ASC_KEY" > "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8"
+      - name: Archive (Apple signs it with your account)
+        run: >
+          xcodebuild -project StudyArcade.xcodeproj -scheme StudyArcade
+          -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/StudyArcade.xcarchive"
+          -allowProvisioningUpdates
+          -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8"
+          -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          DEVELOPMENT_TEAM="$TEAM_ID" BUNDLE_PREFIX="$BUNDLE_PREFIX"
+          CURRENT_PROJECT_VERSION="${{ github.run_number }}"
+          archive | tail -n 60; exit ${PIPESTATUS[0]}
+        shell: bash
+      - name: Upload to TestFlight
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/StudyArcade.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+      - name: Remove key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"

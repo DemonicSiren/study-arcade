@@ -11,7 +11,7 @@
       "name": "study-arcade",
       "source": "./",
       "description": "Customizable Claude plugin that turns lecture slides, teacher practice questions and study guides into an interactive, accessibility-first \"Study Arcade\": notes, practice and mock exams, flashcards, games, a growing glossary, 72 learning tools, 20 themes and synced progress. Profile-based for any course; nursing preset included.",
-      "version": "1.2.1"
+      "version": "1.4.0"
     }
   ]
 }

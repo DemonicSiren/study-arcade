@@ -49,9 +49,10 @@ Build ONE single-file HTML "Study Arcade" per exam and publish it as an artifact
 3. **Build:**
    - Write the active profile to `<work>/profile.json` and the glossary to `<work>/terms/glossary.json`.
    - Put the exam's units in the profile (`units`: id, name, topics, source, questions) and `exam.total`. The build reads them, so no code edits are needed.
+   - 💊 For every drug in the in-scope slides that isn't a built-in class, write a med card to `<work>/meds/meds.json` (shape and rules in `features.md`, `"slides": true`, paraphrased).
    - Run `ARCADE_WORK=<work> python3 build_final.py`. It hides tabs that are off, sets the drug toggle default, and embeds the profile card.
 4. **Test** at 390 px mobile with `test_all_tabs.py`: every enabled tab, quiz start, keyboard, games, light and dark themes, and no page errors. Test sync with `test_sync_two_devices.py`. The build prints the page size and fails over 15.5 MB, and fails on a missing or duplicate question id.
-5. **Publish:** declare `{db:{}, user:{}}` first (add `room:{}` if the student wants 👥 Study buddy and ⚔️ Quiz battle with classmates), then publish. Also save the profile library with the arcade.
+5. **Publish:** declare `{db:{}, user:{}, sample:{}}` first (`sample` lets 💊 Med Cards ask Claude) (add `room:{}` if the student wants 👥 Study buddy and ⚔️ Quiz battle with classmates), then publish. Also save the profile library with the arcade.
 6. **Finish:** give a short summary per tab with counts, and point out the ⚠️ conflicts most likely to show up on the exam.
 
 ## Tabs
@@ -61,7 +62,9 @@ Any tab can be switched off in `profile.tabs`. Full specs are in `references/fea
 - 📚 **Student Guides:** classmates' guides kept separate from the notes.
 - **Quizzes:** ⚡ Sprint, 📝 Practice Exam, 🩺 Nurse Challenge (cpq), 🏥 NCLEX/ATI (ncx), 🎯 Weak Spots and 🧘 Mock Exam.
 - **Review:** ⚠️ Trap Sheet, 🌙 Cheat Sheet, 🃏 Flashcards, 💡 Memory Hacks and 🕹️ Games.
+- 💊 **Med Cards:** type a drug or class for a filled medication template (ATI layout). Every search and every drug in the notes becomes a card filed by category, like Terms. Built-in classes plus ✨ Ask Claude (declare `sample`). Spec in `features.md`.
 - 🔤 **Terms** and ⚙️ **Settings**.
+- ⌚ **Watch mode:** a full-screen overlay for an Apple Watch (or any screen under ~260 px): 10-item Quiz, Flashcards and Fill-the-blank rounds with big buttons. It opens by itself on a watch, from the `#watch` link, or from the Game Plan card. Spec in `features.md`.
 - Every reading tab also gets a toolbar (search, focus timer, progress) and the 🔎 Look up button.
 
 ## Running glossary (🔤 Terms)

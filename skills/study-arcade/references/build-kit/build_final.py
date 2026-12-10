@@ -83,7 +83,9 @@ import tools_ext as TX, cp_ext as CPX, prep_ext as PX, games_ext as GX, terms_ex
 #   CSS, JS                                 strings appended after the core modules
 #   DATA (string) or data(ctx) -> string    JS data; ctx is ADDON_CTX (built further down)
 #   SETTINGS_CARD, PLAN_CARD                HTML put in ⚙️ Settings (after 🧰 Learning Tools) / 🎯 Game Plan
-ADDON_NAMES = ['srs_ext', 'quiz_ext', 'reports_ext', 'read_ext', 'write_ext', 'math_ext', 'extras_ext', 'a11y_ext']
+#   HEAD                                    tags put in <head> before the viewport meta (e.g. watch_ext's disabled-adaptations)
+#   NAV, SECTION                            a new tab: its nav button(s) (data-t="id") go before 🔤 Terms, its <section id="id"> before the Terms section
+ADDON_NAMES = ['srs_ext', 'quiz_ext', 'reports_ext', 'read_ext', 'write_ext', 'math_ext', 'extras_ext', 'a11y_ext', 'watch_ext', 'medcard_ext']
 if os.environ.get('ARCADE_ADDONS') is not None:  # comma list to build with only some add-ons (testing)
     ADDON_NAMES = [x for x in ADDON_NAMES if x in os.environ['ARCADE_ADDONS'].split(',')]
 ADDONS = []
@@ -102,6 +104,8 @@ for _a in ADDONS:
         _grp = next(x for x in LT.CATS if x[0] == _g[0]); _have = {t[0] for t in _grp[3]}
         _grp[3].extend(t for t in _g[3] if t[0] not in _have)
 LT.CARD = LT._card()
+ADDON_NAV = ''.join(getattr(_a, 'NAV', '') for _a in ADDONS)
+ADDON_TABS = re.findall(r'data-t="([^"]+)"', ADDON_NAV)
 LT.TOOLMAP = {cid: [t[0] for t in tools] for cid, _, _, tools in LT.CATS}
 LT.DATA = 'const LT_CATS=' + json.dumps(LT.TOOLMAP) + ';\n'
 
@@ -153,7 +157,7 @@ head = re.sub(r'<nav id="nav">.*?</nav>', '''<nav id="nav">
   <button data-t="flash">🃏 Flashcards</button>
   <button data-t="hacks">💡 Memory Hacks</button>
   <button data-t="games">🕹️ Games</button>
-  <button data-t="terms">🔤 Terms</button>
+'''+ADDON_NAV+'''  <button data-t="terms">🔤 Terms</button>
   <button data-t="settings">⚙️ Settings</button>
 </nav>''', head, flags=re.S)
 head = head.replace('</style>', '.chT{background:#ff8a65}.chR{background:#ffb74d;color:#222}a.btn{text-decoration:none;display:inline-block}li.tadd{list-style:none}'
@@ -297,7 +301,7 @@ body = plan + notes + guides + sprint + test + CPX.SECTION + ncx + PX.SECTION + 
 eng = E3[E3.index('// ---------- STATE ----------'):E3.index('// ---------- CRANIAL NERVES ----------')]
 eng = eng.replace('const CH = [14,15,16];', 'const CH = ' + json.dumps(SYS) + ';').replace('const CHN = {14:"Neuro",15:"Eyes & Ears",16:"Endocrine"};', 'const CHN = ' + json.dumps({str(k): v for k, v in CHN.items()}, ensure_ascii=False) + ';\nconst ORDER_EX = ' + json.dumps([[c, EXQ[c]] for c in SYS]) + ';')
 eng = eng.replace('ppArcade1416', 'ppArcadeFinal')
-eng = eng.replace('["plan","notes","cn","sprint","test","flash","hacks","sn","snq","ncx","videos"]', '["plan","notes","guides","sprint","test","cpq","ncx","weak","mock","trap","cheat","flash","hacks","games","terms","settings"]')
+eng = eng.replace('["plan","notes","cn","sprint","test","flash","hacks","sn","snq","ncx","videos"]', '["plan","notes","guides","sprint","test","cpq","ncx","weak","mock","trap","cheat","flash","hacks","games","terms","settings"]'[:-1] + ''.join(',' + json.dumps(t) for t in ADDON_TABS) + ']')
 eng = eng.replace('+`<button class="btn" data-c="d">🍬 Diabetes only</button>`', '+`<button class="btn" data-c="t">🍎 Teacher\'s questions</button><button class="btn" data-c="p">🔍 Patho Detective</button><button class="btn" data-c="k">🩺 Clinical Nurse</button><button class="btn" data-c="r">⚠️ Traps</button>`')
 eng = eng.replace('sprintCh==="d"?Q.filter(q=>q.d)', 'sprintCh==="t"?Q.filter(q=>q.t):sprintCh==="p"?Q.filter(q=>q.cp==="patho"):sprintCh==="k"?Q.filter(q=>q.cp==="clinical"):sprintCh==="r"?Q.filter(q=>q.trap)').replace('sprintCh==="d"?"Sprint: 🍬 Diabetes"', 'sprintCh==="t"?"Sprint: 🍎 Teacher":sprintCh==="p"?"Sprint: 🔍 Patho Detective":sprintCh==="k"?"Sprint: 🩺 Clinical Nurse":sprintCh==="r"?"Sprint: ⚠️ Traps"')
 old = 'pk(q=>q.c===14,30),pk(q=>q.c===15,10),pk(q=>q.c===16&&!q.d,10),pk(q=>q.c===16&&q.d,10)'
@@ -379,8 +383,12 @@ ADDON_JS = ''.join('\n// ===== ' + _a.__name__ + ' =====\n' + getattr(_a, 'JS', 
 ADDON_CSS = ''.join(getattr(_a, 'CSS', '') for _a in ADDONS)
 _sc = ''.join(getattr(_a, 'SETTINGS_CARD', '') for _a in ADDONS)
 if _sc: body = body.replace(LT.CARD, LT.CARD + _sc, 1)
+_hd = ''.join(getattr(_a, 'HEAD', '') for _a in ADDONS)
+if _hd: head = head.replace('<meta name="viewport"', _hd + '<meta name="viewport"', 1)
 _pc = ''.join(getattr(_a, 'PLAN_CARD', '') for _a in ADDONS)
 if _pc: body = body.replace(SY.PLAN_CARD, SY.PLAN_CARD + _pc, 1)
+_sx = ''.join(getattr(_a, 'SECTION', '') for _a in ADDONS)
+if _sx: body = body.replace(TM.SECTION, _sx + TM.SECTION, 1)
 body = body.replace('<!--PROFILE_CARD-->', '<!--PROFILE_CARD-->' + PM.CARD, 1)  # 🧩 profile maker sits under the 📋 profile card
 
 def js(v): return json.dumps(v, ensure_ascii=False).replace('</', '<\\/')
