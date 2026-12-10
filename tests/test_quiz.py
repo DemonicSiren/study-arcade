@@ -233,8 +233,12 @@ def suite_desktop(pg, url):
 
     # resume an unfinished quiz
     tab(pg, 'test'); pg.click('#testLen button[data-n="10"]'); pg.click('#testMode button[data-m="learn"]'); pg.click('#testGo')
-    for _ in range(2):
-        pg.keyboard.press('1'); pg.click('#nextBtn >> visible=true')
+    for _ in range(2):  # the shuffled quiz may hand us an NGN item, where "1" only ticks a box
+        pg.keyboard.press('1'); pg.wait_for_timeout(150)
+        if not pg.locator('#nextBtn >> visible=true').count() and pg.locator('#ngnGo >> visible=true').count():
+            pg.click('#ngnGo >> visible=true'); pg.wait_for_timeout(150)
+        if pg.locator('#nextBtn >> visible=true').count(): pg.click('#nextBtn >> visible=true')
+        else: pg.evaluate('next()')
     pg.reload(); pg.wait_for_timeout(900); tab(pg, 'test')
     check('Continue your 10-question quiz (Q 3)' in pg.inner_text('#qzRes'), 'resume offer text')
     pg.click('#qzRes button[data-r="go"]')

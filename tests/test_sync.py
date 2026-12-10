@@ -71,7 +71,9 @@ def main():
         def sprint(pg, n=3):
             toasts(pg); pg.click('#nav button[data-t="sprint"]'); pg.evaluate('document.getElementById("sprintGo").click()'); pg.wait_for_timeout(300)
             for _ in range(n):
-                pg.keyboard.press('1'); pg.wait_for_timeout(80); pg.keyboard.press('Enter'); pg.wait_for_timeout(80)
+                # options are shuffled; press the key of the right one (o[0]) so the run always earns XP
+                k = pg.evaluate('()=>{ try{ const it=quiz.list[quiz.i]; const i=(it.order||[]).indexOf(0); return i<0?0:i; }catch(_){ return 0; } }')
+                pg.keyboard.press(str(k + 1)); pg.wait_for_timeout(80); pg.keyboard.press('Enter'); pg.wait_for_timeout(80)
             pg.evaluate('()=>{ try{ finish(); }catch(_){} }')
 
         def note(pg, i):

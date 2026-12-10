@@ -635,10 +635,12 @@ If the text is not a real medication or medication class, return {"error":"short
  $m("mdHide").onclick=ev=>{ hide=!hide; ev.target.textContent=hide?"👀 Show answers":"🙈 Practice: hide answers"; ev.target.setAttribute("aria-pressed",hide);
   document.querySelectorAll("#meds .mdBox").forEach(b=>b.classList.toggle("hid",hide)); };
  const all=$m("mdAll"); ALL.forEach(e=>{ const c=el("button",null,e.n); c.type="button"; c.onclick=()=>{ $m("mdIn").value=e.n; lookup(e.n); window.scrollTo(0,0); }; all.append(c); });
- scanNotes(); drawLib(); fillList();
+ // Scan the notes when the tab opens, not at page load, so loading never writes synced data.
+ drawLib(); fillList();
  // Cards synced from another device, or notes that render later.
  window.addEventListener("storage",ev=>{ if(ev.key==="ppxMedLib"||ev.key==="ppxMedAI") drawLib(); });
- const nb=document.querySelector('#nav button[data-t="meds"]'); if(nb) nb.addEventListener("click",()=>{ if(scanNotes()) drawLib(); });
+ const nb=document.querySelector('#nav button[data-t="meds"]'); if(nb) nb.addEventListener("click",()=>{ if(scanNotes()){ drawLib(); fillList(); } });
+ if(!$m("meds").classList.contains("hidden")&&scanNotes()) drawLib();
  try{ if(window.claude&&claude.use) claude.use("sample").then(s=>{ sample=s||null; drawLib(); }).catch(()=>{}); }catch(e){}
  window.__meds={find,lookup,ask:q=>ask(q,true),scanNotes,lib,list:ALL};
 })();

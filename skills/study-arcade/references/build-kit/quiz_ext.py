@@ -198,7 +198,9 @@ JS = r'''
    if(it&&isNGN(it.q)) ngnRender(); else _rq(); after(); };
  function after(){ const z=quiz; if(!z||z.finished) return; z.cf=z.cf||[]; const it=z.list[z.i]; if(!it) return; const A=$(z.area); if(!A) return;
    if(undoEl){ undoEl.remove(); undoEl=null; }
-   z._fz=(it.q.mspiral&&z.seconds>0)?z.seconds:null;
+   // Untimed math: while _fz is set, "seconds" reads the frozen value and ignores the clock's ticks (no flicker between ticks).
+   if(!(Object.getOwnPropertyDescriptor(z,"seconds")||{}).get){ let sec=z.seconds; Object.defineProperty(z,"seconds",{configurable:true,enumerable:true,get(){ return z._fz!=null?z._fz:sec; },set(v){ if(z._fz==null) sec=v; }}); }
+   z._fz=null; z._fz=(it.q.mspiral&&z.seconds>0)?z.seconds:null;
    if(it.q.mspiral){ const d=A.querySelector(".card .row > div"); if(d) d.insertAdjacentHTML("beforeend",' <span class="chip qzmath">🧮 Untimed math</span>'); }
    if(on("keywords")) kwMark(A);
    if(!isNGN(it.q)){ applyTwo(); applyCf(); }
