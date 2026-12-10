@@ -67,9 +67,41 @@ def main():
                 if pg.is_visible('#wm .wscore'): break
                 pg.click('#wm .wgot')
             ok(pg.is_visible('#wm .wscore'), f'[{theme}] flashcard round did not end')
-            # unit picker + fill-in
-            pg.click('#wm [data-w="home"]'); pg.click('#wm [data-w="units"]'); pg.click('#wm [data-w="unit"] >> nth=1')
-            ok(pg.inner_text('#wm .wu') != 'All units', f'[{theme}] unit picker did not change unit')
+            # settings: one unit, 5 per round, large text, high contrast
+            pg.click('#wm [data-w="home"]'); pg.click('#wm [data-w="set"]')
+            pg.click('#wm [data-w="unit"] >> nth=0'); pg.click('#wm [data-w="seg"][data-v="5"]')
+            pg.click('#wm [data-w="tog"][data-k="big"]'); pg.click('#wm [data-w="tog"][data-k="hc"]')
+            ok(pg.evaluate("document.getElementById('wm').classList.contains('wbigtext')&&document.getElementById('wm').classList.contains('whc')"), f'[{theme}] large text / high contrast not applied')
+            pg.click('#wm [data-w="home"]')
+            ok(pg.inner_text('#wm .wu') != '⚙️ All units', f'[{theme}] unit setting did not change the label')
+            pg.click('#wm [data-m="quiz"]'); ok(pg.inner_text('#wm .wcount').strip().endswith('/ 5'), f'[{theme}] round size setting ignored')
+            pg.click('#wm [data-w="home"]')
+            # priority flash, acronym of the day, lab drill
+            if pg.is_visible('#wm [data-m="prio"]'):
+                pg.click('#wm [data-m="prio"]'); pg.click('#wm .wo >> nth=0'); ok(pg.is_visible('#wm .wfb'), f'[{theme}] priority gave no feedback'); pg.click('#wm .wnext')
+                ok(pg.is_visible('#wm [data-m="quiz"]'), f'[{theme}] priority did not return to the menu')
+            if pg.is_visible('#wm [data-m="acro"]'):
+                pg.click('#wm [data-m="acro"]'); pg.click('#wm .wcard'); ok(pg.is_visible('#wm .wcard.back'), f'[{theme}] acronym did not flip'); pg.click('#wm [data-w="home"]')
+            ok(pg.is_visible('#wm [data-m="lab"]'), f'[{theme}] lab drill missing')
+            pg.click('#wm [data-m="lab"]')
+            for _ in range(5):
+                pg.click('#wm [data-w="labans"] >> nth=1'); ok(pg.is_visible('#wm .wfb'), f'[{theme}] lab drill gave no feedback'); pg.click('#wm .wnext')
+            ok(pg.is_visible('#wm .wscore'), f'[{theme}] lab round did not end')
+            pg.click('#wm [data-w="home"]')
+            # sprint timer: start, then fast-forward to the break screen
+            pg.click('#wm [data-w="sprint"]'); pg.click('#wm [data-w="sprintgo"]'); ok(pg.is_visible('#wm .wtimer'), f'[{theme}] sprint timer missing')
+            pg.evaluate("window.__watch.state.sprintEnd=Date.now()+300"); pg.wait_for_timeout(1200)
+            ok(pg.is_visible('#wm .wscore') and '☕' in pg.inner_text('#wm .wscore'), f'[{theme}] sprint did not end in a break')
+            pg.click('#wm [data-w="home"]')
+            # misses list + countdown
+            pg.click('#wm [data-w="misses"]'); ok(pg.is_visible('#wm textarea') or 'No misses' in pg.inner_text('#wm'), f'[{theme}] misses screen empty')
+            pg.click('#wm [data-w="home"]')
+            pg.evaluate("window.__watch.settings.exam=new Date(Date.now()+3*864e5).toISOString().slice(0,10)"); pg.click('#wm [data-w="set"]'); pg.click('#wm [data-w="home"]')
+            ok('day' in pg.inner_text('#wm .wcd'), f'[{theme}] exam countdown missing')
+            pg.evaluate("localStorage.removeItem('arcadeWatchSet')")
+            # fill-in
+            pg.evaluate("window.__watch.settings.units=[]")
+            pg.click('#wm [data-w="set"]'); pg.click('#wm [data-w="home"]')
             if pg.is_visible('#wm [data-m="fill"]'):
                 pg.click('#wm [data-m="fill"]'); pg.click('#wm .wo >> nth=0')
                 ok(pg.is_visible('#wm .wfb'), f'[{theme}] fill-in gave no feedback')
@@ -84,6 +116,11 @@ def main():
         pg.click('#wmOpen'); ok(on(pg), 'Game Plan button did not open Watch mode')
         pg.keyboard.press('1'); ok(not pg.is_visible('#opts'), 'keys leaked through to the page behind')
         pg.keyboard.press('Escape'); ok(not on(pg), 'Esc did not close Watch mode')
+        keys = pg.evaluate("[qkey(Q[0]), F[0][0]+'|'+F[0][1], 'not a real key']")
+        pg.click('#wmImpBox > summary'); pg.fill('#wmImp', '\n'.join(keys)); pg.click('#wmImpGo')
+        msg = pg.inner_text('#wmImpMsg')
+        ok('Added 1' in msg and '1 cards' in msg and 'skipped 1' in msg, 'import box: ' + msg)
+        ok(pg.evaluate("!!WEAK[qkey(Q[0])]"), 'imported question not in Weak Spots')
         pg.goto(url + '#watch'); pg.wait_for_timeout(400); ok(on(pg), '#watch link did not open Watch mode')
         pg.close()
         # watch with the auto-open switch off

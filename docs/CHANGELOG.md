@@ -1,7 +1,7 @@
 # Changelog
 
 ## v1.3.0 (2026-12-10)
-- ⌚ **Watch mode** (new add-on `watch_ext`): study on an Apple Watch. A full-screen, tiny-screen layout with 10-item ⚡ Quiz, 🃏 Flashcards, 🎰 Fill the blank and 🎯 Weak spots rounds, a unit picker and big buttons. It opens by itself on a watch-sized screen, from a link ending in `#watch`, or from the new ⌚ card on the Game Plan (which also explains how to send the link to your watch). XP and Weak Spots carry over. Works with every theme, colorblind mode and the matching Learning Tools.
+- ⌚ **Watch mode** (new add-on `watch_ext`): study on an Apple Watch. A full-screen, tiny-screen layout with ⚡ Quiz, 🃏 Flashcards, 🚑 Priority flash, 🔤 Acronym of the day, 🧪 Lab drill (high / low / normal), 🎰 Fill the blank and 🎯 Weak spots, a ⏱ 10-minute sprint with a break buzz, an 📅 exam countdown with a daily goal, a 💤 idle nudge (while the page is open, not in quiet hours) and ⚙️ settings (units, cards per round, large text, high contrast, exam date). It opens by itself on a watch-sized screen, from a link ending in `#watch`, or from the new ⌚ card on the Game Plan. XP and Weak Spots carry over. 📤 My misses exports `arcadeKey` lines; the Game Plan card's 📥 import box adds them to Weak Spots and flashcard review (it also takes the native watch app's export).
 - 🧱 Add-on contract: add-ons may export `HEAD` (tags placed in `<head>`); `watch_ext` uses it for watchOS's `disabled-adaptations` meta tag.
 - 🧪 `tests/test_watch.py`.
 
