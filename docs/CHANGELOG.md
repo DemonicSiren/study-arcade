@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.5.0 (2026-12-15)
+- 🎬 **Study Studio tab** (new add-on `studio_ext`), ideas from NotebookLM's Video and Audio Overviews: pick units of the notes and/or 📥 your own material (pasted text or a .txt/.md file such as a book chapter or the 🎙️ Lecture Companion notes; it stays on the device), then make a 🎬 **video lesson** (narrated scenes with bullets that build, captions, scene buttons, speed, full screen) or a 🎧 **audio chat** (two hosts, two voices, live transcript). Claude writes both (`sample`), in its own words, with 🧠 check-yourself questions. ⚡ **Quick lesson** turns the notes into a video lesson with no AI. Narration uses Claude voices (`tts`), else the device's voice, else timed captions. The last 12 lessons are saved and synced (`ppxStudio`).
+- 🧩 **My tabs & links** (new add-on `customtabs_ext`, ⚙️ Settings): add your own tab-bar buttons: 🔗 a link button that opens any website, or 📄 your own tab with notes, a list of links and (if the site allows it) the website shown inside. Edit, reorder, delete; works with 🗂️ My tabs; synced (`ppxTabs`). Profile key `custom_tabs` gives an arcade starting buttons.
+- 🎙️ **Lecture Companion** (`lecture-companion/`): a separate one-file page for class. Load a deck, follow along, take notes, record the lecture; its notes file can go into 🎬 Study Studio.
+- 🐞 🗂️ My tabs: tabs added after load (custom tabs) now sit before 🔤 Terms instead of jumping to the front, and a custom tab can be the start tab.
+- 🧪 `tests/test_studio.py`.
+
 ## v1.4.0 (2026-12-10)
 - 💊 **Med Cards tab** (new add-on `medcard_ext`): type a drug or class and get a filled medication template (ATI layout: class, action, uses, complications, administration, contraindications, interactions, nursing interventions, client education, evaluation). 29 built-in classes in plain words; drug names, brands, suffixes (-pril, -olol…) and near spellings find them. A running library like 🔤 Terms: every search and every drug found in the notes becomes a card filed by category, with 🆕, a filter and remove. ✨ Ask Claude fills anything else (artifact capability `sample`), including a "Fill all" for drugs from the notes. 🙈 Practice mode, 📋 copy, 🖨️ print. Synced (`ppxMedLib`, `ppxMedAI`). Builds can add cards with `<work>/meds/meds.json`.
 - 🧱 Add-on contract: add-ons can add a tab with `NAV` + `SECTION`.

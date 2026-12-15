@@ -104,6 +104,9 @@ Every arcade also shows its profile code under ⚙️ Settings → **📋 Arcade
 - **SimpleNursing (optional):** sign in to SimpleNursing yourself in Claude's built-in browser (desktop app) before asking. Claude never types passwords.
 - **Remove the plugin:** Customize → Plugins → open study-arcade → Remove.
 
+## 🎙️ Lecture Companion
+[`lecture-companion/`](lecture-companion/) is a separate one-file page for following along in class: load your slides as a text deck, edit, cross out and highlight lines, record the lecture with "Teacher stressed this" timestamps, log slide errors, and save your notes plus audio. Open `lecture-companion/index.html` in Chrome. Its saved notes file can be added to an arcade's 🎬 Study Studio as a source.
+
 ## 🔒 Privacy
 This repo contains no personal data, and `.gitignore` keeps profiles, settings codes, progress, course files (slides, teacher questions, guides) and logins out of commits. Your study data lives in your own Claude account and arcade pages.
 

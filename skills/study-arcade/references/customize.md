@@ -83,6 +83,7 @@ Then show a 3–4 line summary and save the profile. Tell the student every sett
 | `glossary.extra_lists` | Extra glossary categories with their own toggles | list |
 | `look.settings_code` | A `STUDYARCADE-…` code that becomes the page's default look: theme, colorblind mode, text size, highlights, saved themes, drug toggle and Learning Tools (build reads it) | code |
 | `sources.*` | Optional inputs to look for | `optional` / `off` |
+| `custom_tabs` | Optional. Starting buttons for ⚙️ 🧩 My tabs & links (the student can change them). Each: `id`, `e` (emoji), `n` (name), `type` (`link` or `page`), `url` (https), and for pages `notes`, `links` ([{`l`,`u`}]), `embed` | list |
 | `publishing.public_and_private_copies` | Keep a shareable public link plus a private copy | true/false |
 
 Defaults set by the profile only apply until the student changes something. After that, their own saved (and synced) settings win.

@@ -362,7 +362,7 @@ JS = r'''
  // ===== 🗂️ My tabs =====
  const nav=$("nav"); const ORIG=[...nav.querySelectorAll("button[data-t]")].map(b=>b.dataset.t);
  const TB0=()=>{ const X=ST.xTabs||{}; return {order:Array.isArray(X.order)?X.order:[],hide:Array.isArray(X.hide)?X.hide:[],start:X.start||""}; };
- function tabsApply(){ const X=TB0(); const bs=[...nav.querySelectorAll("button[data-t]")]; const idx=t=>{ const i=X.order.indexOf(t); return i<0?1000+ORIG.indexOf(t):i; };
+ function tabsApply(){ const X=TB0(); const bs=[...nav.querySelectorAll("button[data-t]")]; const dom=bs.map(b=>b.dataset.t), tI=Math.max(0,ORIG.indexOf("terms")); const idx=t=>{ const i=X.order.indexOf(t); if(i>=0) return i; const o=ORIG.indexOf(t); return o>=0?1000+o:1000+tI-1+dom.indexOf(t)/1000; };
    bs.sort((a,b)=>idx(a.dataset.t)-idx(b.dataset.t)).forEach(b=>nav.appendChild(b));
    bs.forEach(b=>{ const h=X.hide.includes(b.dataset.t)&&b.dataset.t!=="settings"; b.style.display=h?"none":""; }); tabsDraw(); }
  function tabsDraw(){ const box=$("xTabs"); if(!box) return; const X=TB0(); const bs=[...nav.querySelectorAll("button[data-t]")];
@@ -377,7 +377,7 @@ JS = r'''
    else return; ST.xTabs=X; H.save(); tabsApply(); const f=tb.querySelector(`[data-${b.dataset.up?"up":b.dataset.dn?"dn":b.dataset.hd?"hd":"st"}="${b.dataset.up||b.dataset.dn||b.dataset.hd||b.dataset.st}"]`); if(f&&!f.disabled) f.focus(); });
  const tr=$("xTabsReset"); if(tr) tr.onclick=()=>{ ST.xTabs={order:[],hide:[],start:""}; H.save(); tabsApply(); };
  tabsApply();
- (()=>{ const X=TB0(); if(X.start&&!X.hide.includes(X.start)){ const b=nav.querySelector(`button[data-t="${X.start}"]`); if(b) setTimeout(()=>{ if(typeof activeTab!=="undefined"&&activeTab==="plan") b.click(); },0); } })();
+ (()=>{ const X=TB0(); if(X.start&&!X.hide.includes(X.start)){ setTimeout(()=>{ const b=nav.querySelector(`button[data-t="${X.start}"]`); if(b&&!b.dataset.ctLink&&typeof activeTab!=="undefined"&&activeTab==="plan") b.click(); },0); } })();
 
  // ===== 🍎 teacher pattern report =====
  const SNAME={priority:"🚨 Priority / first action",mechanism:"🔍 Why / mechanism",recall:"🧠 Recall a fact"};
