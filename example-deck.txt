@@ -1,0 +1,8 @@
+# Sleep basics demo
+## Stages of sleep
+- NREM has three stages
+- REM is when most vivid dreaming happens
+## Sleep hygiene
+- Keep a regular wake time
+! Example only: write slide errors and their fix on lines like this
+? Which stage has the most vivid dreaming? | REM | NREM stage 1 | NREM stage 3
