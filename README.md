@@ -105,7 +105,7 @@ Every arcade also shows its profile code under ⚙️ Settings → **📋 Arcade
 - **Remove the plugin:** Customize → Plugins → open study-arcade → Remove.
 
 ## 🎙️ Lecture Companion
-[`lecture-companion/`](lecture-companion/) is a separate one-file page for following along in class: load your slides as a text deck, edit, cross out and highlight lines, record the lecture with "Teacher stressed this" timestamps, log slide errors, and save your notes plus audio. Open `lecture-companion/index.html` in Chrome. Its saved notes file can be added to an arcade's 🎬 Study Studio as a source.
+[`lecture-companion/`](lecture-companion/) is a separate one-file page for following along in class: load your slides as a text deck, edit, cross out and highlight lines, record the lecture with "Teacher stressed this" timestamps, log slide errors, and save your notes plus audio. Open it at https://demonicsiren.github.io/study-arcade/ (served from the `gh-pages` branch; copy changes there when you update it), or open `lecture-companion/index.html` in Chrome. Its saved notes file can be added to an arcade's 🎬 Study Studio as a source.
 
 ## 🔒 Privacy
 This repo contains no personal data, and `.gitignore` keeps profiles, settings codes, progress, course files (slides, teacher questions, guides) and logins out of commits. Your study data lives in your own Claude account and arcade pages.
