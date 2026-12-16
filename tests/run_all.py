@@ -1,7 +1,7 @@
 """Run every test suite with all add-ons loaded. Prints PASS only if all pass.
 
 Usage: python tests/run_all.py [--quick]   (--quick skips the all-presets pass)
-Each suite builds into its own temp copy of examples/sample-work, except run_tests.py.
+Each suite builds into its own temp copy of skills/study-arcade/references/demo-work, except run_tests.py.
 """
 import os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))

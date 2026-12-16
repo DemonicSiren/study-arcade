@@ -5,7 +5,7 @@ Usage: python tests/test_srs.py   (honors ARCADE_ADDONS if set, else loads every
 import os, sys, json, shutil, subprocess, tempfile, csv, io, glob
 from pathlib import Path
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SAMPLE = os.path.join(ROOT, 'examples', 'sample-work')
+SAMPLE = os.path.join(ROOT, 'skills', 'study-arcade', 'references', 'demo-work')
 KIT = os.path.join(ROOT, 'skills', 'study-arcade', 'references', 'build-kit')
 FAILS = []
 

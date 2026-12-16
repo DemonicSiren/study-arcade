@@ -45,22 +45,29 @@ Made your own version? Please credit DemonicSiren and link back to this repo. Ha
 4. **Choose upload.** Click the button to add a plugin and pick the **upload** option (in the desktop app: **Add plugin → Upload plugin**).
 5. **Pick the file.** Select `study-arcade.plugin`. If the file picker only accepts `.zip` files, rename a copy to `study-arcade.zip` (it's already a zip inside) and pick that.
 6. **Confirm.** Claude reminds you to install only plugins you trust. This one contains instructions, a glossary and page-building scripts. It has no connectors and nothing that runs on its own.
-7. **Check it worked.** **study-arcade** now shows in your Plugins list.
+7. **Check it worked.** **study-arcade** now shows in your Plugins list. Start a new chat and type `/study-arcade:start`.
 
-**No Releases yet?** Click the green **Code** button → **Download ZIP** and unzip it. Open the unzipped folder (it's named like `study-arcade-main`), select **`.claude-plugin`, `skills` and `README.md`**, and compress those three into a zip. Upload that zip in step 5. (On a Mac, press Cmd+Shift+. in Finder to see the hidden `.claude-plugin` folder.)
+**Using Claude Code?** `/plugin marketplace add DemonicSiren/study-arcade`, then `/plugin install study-arcade@study-arcade`.
+
+**No Releases yet?** Click the green **Code** button → **Download ZIP** and unzip it. Open the unzipped folder (it's named like `study-arcade-main`), select **`.claude-plugin`, `commands`, `skills` and `README.md`**, and compress those four into a zip. Upload that zip in step 5. (On a Mac, press Cmd+Shift+. in Finder to see the hidden `.claude-plugin` folder.)
 
 ## ▶️ How to use it
 
-1. Start a new chat. Type **/** (or click **+**) and choose **study-arcade**, or just say: *"Make me a study arcade for my next exam."*
-2. **First time only:** Claude asks two short rounds of setup questions.
-   - **Round 1, your course:** subject, what's on the test, how drugs should show, and extras.
-   - **Round 2, how you learn:** pick all the kinds of help you want, then describe in your own words how you learn best.
+**New?** Follow the step-by-step [🚀 Getting Started guide](docs/getting-started.md).
 
-   Claude saves this as your profile, switches on matching Learning Tools, and shapes the notes and questions around how you learn.
-3. Upload your **slides** (highlight what your teacher stressed), your teacher's **practice questions**, and anything else you have: classmates' guides, lecture transcripts, a test bank.
-4. Tell Claude your **exam date**, which chapters or units are on it, and how many questions each, if you know.
-5. Claude builds the arcade and saves it as a page you can open on your phone. Open ⚙️ **Settings** for themes, colorblind mode, the 💊 drug toggle, 🧰 Learning Tools and your profile code.
-6. **Next exam:** ask for a new arcade. Your glossary carries forward, and the new chapter's words show up under 🆕 New terms.
+1. Start a new chat and type **`/study-arcade:start`**, or just say: *"Make me a study arcade for my next exam."*
+2. Claude **guides you through 5 short steps** and shows where you are (**Step 2 of 5**). It says what to bring, offers a 1-minute **demo** with made-up material, and reads your uploads so it only asks what it can't work out. The recommended answer always comes first.
+3. Upload your **slides** (highlight what your teacher stressed), your teacher's **practice questions**, and anything else you have: classmates' guides, lecture transcripts, 🎙️ Lecture Companion notes.
+4. Claude confirms your class, units and exam date, asks how you learn, then builds while posting progress (10–30 minutes).
+5. Open your arcade. A **👋 1-minute tour** starts the first time, and the 🎯 Game Plan has a **✅ Start here** checklist. Replay the tour any time in ⚙️ Settings › 👋 Getting started.
+6. **Next lecture or exam:** `/study-arcade:update`. Your settings, scores and glossary carry over, and new words show up under 🆕 New terms.
+
+| Command | What it does |
+|---|---|
+| `/study-arcade:start` | Guided setup (or a demo first) |
+| `/study-arcade:update` | Add a lecture, chapter or more questions |
+| `/study-arcade:profile` | Switch classes, add one, import or share settings |
+| `/study-arcade:help` | What it can do |
 
 ## 🧰 Learning Tools
 
@@ -127,9 +134,12 @@ This repo contains no personal data, and `.gitignore` keeps profiles, settings c
 │   ├── plugin.json                ← name, version, description
 │   └── marketplace.json           ← lets the repo be added as a marketplace
 ├── README.md                      ← this guide
+├── commands/                      ← /study-arcade:start, :update, :profile, :help
 ├── skills/study-arcade/
 │   ├── SKILL.md                   ← instructions Claude follows
 │   └── references/
+│       ├── onboarding.md          ← the guided start (5 steps, what to ask, progress updates)
+│       ├── demo-work/             ← made-up sample data ([Sample]) for the demo and the tests
 │       ├── customize.md           ← every profile option + the profile library
 │       ├── learning-tools.md      ← the 72 tools, setup questions, tailoring guide
 │       ├── presets/               ← 7 presets (nursing patho/pharm/med-surg/mental health, anatomy, sciences, general)
@@ -142,8 +152,7 @@ This repo contains no personal data, and `.gitignore` keeps profiles, settings c
 │       └── build-kit/             ← the page builder, feature modules and helper scripts
 ├── CLAUDE.md                      ← developer guide (for Claude Code)
 ├── .claude/commands/continue-arcade.md
-├── docs/                          ← HANDOFF.md, CHANGELOG.md
-├── examples/sample-work/          ← made-up sample data for testing
+├── docs/                          ← getting-started.md, HANDOFF.md, CHANGELOG.md, watch/
 └── tests/run_tests.py
 ```
 

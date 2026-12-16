@@ -1,11 +1,11 @@
 """quiz_ext tests: quiz learning tools, why-wrong rationale, look-alike Sprint, resume, Quiz defaults, Mock options, NGN item types.
 Usage: python tests/test_quiz.py   (honors ARCADE_ADDONS; set PYTHONUTF8=1 on Windows)
-Builds into its own temp copies of examples/sample-work (one with 3 sample NGN questions, one with the new helper fields stripped).
+Builds into its own temp copies of skills/study-arcade/references/demo-work (one with 3 sample NGN questions, one with the new helper fields stripped).
 """
 import os, sys, json, shutil, subprocess, tempfile, time
 from pathlib import Path
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SAMPLE = os.path.join(ROOT, 'examples', 'sample-work')
+SAMPLE = os.path.join(ROOT, 'skills', 'study-arcade', 'references', 'demo-work')
 KIT = os.path.join(ROOT, 'skills', 'study-arcade', 'references', 'build-kit')
 FAILS = []
 
