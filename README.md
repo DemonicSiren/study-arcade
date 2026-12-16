@@ -6,6 +6,7 @@ Give Claude your lecture slides, your teacher's practice questions and anything 
 
 - 🎯 A study timeline that counts down to your exam, plus 📊 your progress
 - 📖 Notes from your slides (⭐ = what you highlighted), with 📚 classmates' guides kept separate
+- 🎙️ A Lectures tab: add your recordings, play them back, pin key moments and keep the transcript beside them. Recordings stay on your device. Recording and transcribing inside the page need the arcade opened as a file in a computer's browser, because Claude's pages can't use the microphone.
 - ⚡ Sprints, 📝 practice exams (your exam's split, a preset size, or type any number), 🧘 a mock exam where you pick chapters and question counts or percentages, 🎯 weak-spot drills
 - 🩺 Clinical and 🏥 NCLEX-style questions (nursing preset), ⚠️ trap sheet, 🌙 cheat sheet
 - 🃏 Flashcards, 💡 memory hacks, 🕹️ 7 study games
@@ -48,6 +49,8 @@ Made your own version? Please credit DemonicSiren and link back to this repo. Ha
 7. **Check it worked.** **study-arcade** now shows in your Plugins list. Start a new chat and type `/study-arcade:start`.
 
 **Using Claude Code?** `/plugin marketplace add DemonicSiren/study-arcade`, then `/plugin install study-arcade@study-arcade`.
+
+**Using ChatGPT instead?** Download `study-arcade-chatgpt.zip` from **Releases**, then in ChatGPT on the web choose **Plugins → Add ZIP file**. The steps and what's different are in [`chatgpt/README.md`](chatgpt/README.md).
 
 **No Releases yet?** Click the green **Code** button → **Download ZIP** and unzip it. Open the unzipped folder (it's named like `study-arcade-main`), select **`.claude-plugin`, `commands`, `skills` and `README.md`**, and compress those four into a zip. Upload that zip in step 5. (On a Mac, press Cmd+Shift+. in Finder to see the hidden `.claude-plugin` folder.)
 
@@ -105,6 +108,8 @@ Every arcade also shows its profile code under ⚙️ Settings → **📋 Arcade
 **What you can change:** subject and name, your course's units and question split, ADHD-friendly layout, study-block length, what counts as test material (highlighted slides / every slide / a topic list), topics to skip, which source wins when they disagree, drug display, question styles, every tab on or off, the starting glossary, extra term lists, your Learning Tools, and the default look. The full list is in [`skills/study-arcade/references/customize.md`](skills/study-arcade/references/customize.md). Examples are in [`skills/study-arcade/references/profiles-example.json`](skills/study-arcade/references/profiles-example.json).
 
 ## 🛠️ Troubleshooting
+
+- **The microphone doesn't work in my arcade, even though it's allowed on my phone.** It isn't your settings. Claude shows pages in a frame that blocks the microphone on every device. Record with your phone's own recorder (Voice Memos on iPhone and iPad), save it to Files, then tap 🎙️ Lectures → 📁 Add recordings.
 - **No Customize or Plugins option:** update the Claude desktop app or refresh claude.ai. On work or school accounts, an admin may block uploading your own plugins; ask them, or use a personal account.
 - **Upload rejected:** try the `.zip` rename in step 5, and make sure `.claude-plugin` is at the top level of the zip, not inside another folder.
 - **The skill doesn't show in the / menu:** start a new chat after installing.

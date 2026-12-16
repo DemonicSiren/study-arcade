@@ -53,6 +53,7 @@
   "total": 100
  },
  "tabs": {
+  "lec": true,
   "plan": true,
   "notes": true,
   "guides": true,

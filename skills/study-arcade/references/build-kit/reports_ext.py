@@ -21,11 +21,11 @@ SETTINGS_CARD = '''
     </div>
     <div class="row" style="margin-top:8px"><button class="btn" id="rbGo">🧹 Reset what I picked</button></div>
     <div class="row" style="margin-top:8px"><button class="btn" id="rbSave">⬇️ Download progress backup (.json)</button><button class="btn" id="rbLoad">⬆️ Restore from a backup file</button><input type="file" id="rbFile" accept=".json,application/json" class="hidden"></div>
-    <p class="muted" style="margin:8px 0 0">The backup covers progress (scores, Weak Spots, flashcards, timeline, mock history, reports). Your look and tools are in the STUDYARCADE- settings code above.</p>
+    <p class="muted" style="margin:8px 0 0">The backup covers progress (scores, Weak Spots, flashcards, timeline, mock history, reports). It doesn't include lecture recordings or transcripts. Your look and tools are in the STUDYARCADE- settings code above.</p>
     <div id="rbMsg" class="muted" role="status" aria-live="polite"></div>
   </div>
   <div class="card" id="cdCard"><div class="big">🗑️ Clear my data</div>
-    <p class="muted" style="margin-top:4px">What is stored where: your settings, progress, scores and question reports for this arcade live in this browser's storage on this device, and (if you are signed in to Claude) in two private records on your account, one for settings and one for progress. Nobody else can see them.</p>
+    <p class="muted" style="margin-top:4px">What is stored where: your settings, progress, scores and question reports for this arcade live in this browser's storage on this device, and (if you are signed in to Claude) in two private records on your account, one for settings and one for progress. Nobody else can see them. Lecture recordings and transcripts you add stay on this device only.</p>
     <div class="row"><button class="btn" id="cdGo">🗑️ Clear my data</button></div>
     <div id="cdMsg" class="muted" role="status" aria-live="polite"></div>
   </div>
@@ -266,6 +266,7 @@ JS = r'''
  twoTap($("cdGo"),"🗑️ Clear my data","⚠️ Tap again to delete everything",async()=>{ msg("cdMsg","Deleting…"); window.__ppClearing=true;
    const local=keys(k=>/^pp/.test(k)); local.forEach(k=>{ try{ LS.removeItem(k); }catch(_){} });
    try{ for(let i=sessionStorage.length-1;i>=0;i--){ const k=sessionStorage.key(i); if(/^pp/.test(k)) sessionStorage.removeItem(k); } }catch(_){}
+   try{ if(window.__lecWipe) await window.__lecWipe(); }catch(_){}
    let acct="";
    try{ if(window.claude&&claude.use){ const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
        if(db&&user){ const id=await user.id(); const col=db.collection("data/users/"+id); await Promise.all([col.doc("arcadeProgress").set({__v:2,__wiped:Date.now()}),col.doc("arcadeSettings").set({})]); acct=" and from your Claude account"; } } }

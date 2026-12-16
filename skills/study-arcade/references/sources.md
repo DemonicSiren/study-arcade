@@ -3,9 +3,10 @@
 ## Recorded lectures (when a chapter is a video lecture instead of slides)
 - A recorded lecture has no highlights, so ALL its slides count as scope. Capture the slides from the video (seek, play → wait ~700 ms → pause, then draw to canvas / screenshot; scan for distinct frames every 0.5 s so short slides aren't missed). Mark ⭐ the topics the student spent the most time on.
 - Never download or get around a teacher's download restriction. For the spoken part, look for a transcript the student made: the student's uploads, the Project, Google Drive, transcription apps, and claude.ai doc links the student pastes (read those with the Claude Docs connector).
+- The student can make a transcript in the arcade's own 🎙️ Lectures tab, then tap ✨ Copy and paste it in the chat.
 - With a transcript: compare it to the slides and SHOW the student before adding anything. Make a Sheet with tabs Differences (topic / teacher said / slide says / proposed note / Your call), Additions, New Questions, Flashcards; every row has an Add / Change / Skip dropdown (she may add the student's own option such as "Both"). Apply exactly what the student picks.
 - In the notes: 🎙️ "Teacher said in the lecture" boxes for lecture-only facts; 📌 "Know both" lines where the student picked Both (slide wording + teacher wording side by side); slide wording wins where the student misspoke or corrected theirself. Add lecture-based questions (`src:"lecture"`) and flashcards.
-- Also save the full transcript in the 🎙️ Lecture Transcriptions tab (and, if the student asks, a "Lecture Transcripts" tab in the student's PowerPoints-received Sheet: Chapter / Section / Time / What the teacher said).
+- Also save the full transcript in the 🎙️ Lectures tab (`out/T<ch>.json`, format in `features.md`) (and, if the student asks, a "Lecture Transcripts" tab in the student's PowerPoints-received Sheet: Chapter / Section / Time / What the teacher said).
 
 ## ChatGPT share links (students may send chatgpt.com/share/... links)
 WebFetch only gets metadata, so open the link in the built-in browser.

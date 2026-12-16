@@ -26,7 +26,7 @@ REC = {"visual": {"easyfont": True, "spacing": True, "narrow": True, "ruler": Tr
        "structure": {"bigpicture": True, "patterns": True, "talkthru": True}}
 
 # optional tabs a student can switch off here (plan, notes, sprint, test, terms and settings always stay)
-TABS = [("guides", "📚 Classmates' study guides"), ("cpq", "🩺 Nurse Challenge (clinical / why questions)"), ("ncx", "🏥 NCLEX / ATI style"),
+TABS = [("guides", "📚 Classmates' study guides"), ("lec", "🎙️ Lectures (recordings and transcripts)"), ("cpq", "🩺 Nurse Challenge (clinical / why questions)"), ("ncx", "🏥 NCLEX / ATI style"),
         ("weak", "🎯 Weak Spots"), ("mock", "🧘 Mock Exam"), ("trap", "⚠️ Trap Sheet"), ("cheat", "🌙 Cheat Sheet"),
         ("flash", "🃏 Flashcards"), ("hacks", "💡 Memory Hacks"), ("games", "🕹️ Games")]
 

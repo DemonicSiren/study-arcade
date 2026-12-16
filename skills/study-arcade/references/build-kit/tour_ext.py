@@ -31,7 +31,7 @@ CSS = r'''
 .tuList li:last-child{border-bottom:0}
 .tuList .tuTick{min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--accent);background:transparent;color:inherit;font-size:1.1rem;cursor:pointer}
 .tuList li.done .tuTick{background:var(--accent);color:#1a1300}
-.tuList li.done .tuTxt{text-decoration:line-through;opacity:.7}
+.tuList li.done .tuTxt{text-decoration:line-through}
 .tuList .tuTxt{flex:1 1 160px}
 .tuList .tuTxt small{display:block;opacity:.75}
 #tuOv{position:fixed;inset:0;z-index:9000;pointer-events:none}

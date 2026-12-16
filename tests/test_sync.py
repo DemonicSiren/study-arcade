@@ -86,6 +86,9 @@ def main():
         print('1. laptop -> phone')
         A = device('laptop', 1200)
         sprint(A, 4); note(A, 0)
+        for _ in range(6):  # answers are shuffled, so always picking the first can miss all four
+            if A.evaluate(PROG)['xp']: break
+            sprint(A, 4)
         A.evaluate('''()=>{ gBest("tidy",42); WEAK["x-test"]={c:CH[0],topic:"t",n:0,miss:1}; localStorage.setItem("ppWeakFinal",JSON.stringify(WEAK));
           MOCKH.push({p:72,d:Date.now()}); localStorage.setItem("ppMockFinal",JSON.stringify(MOCKH));
           localStorage.setItem("ppxSaved",JSON.stringify({"n:1:0":{t:Date.now()}}));
@@ -100,7 +103,7 @@ def main():
         # ---------- 2. both open at once, different work ----------
         print('2. both open at once')
         base_xp = ph['xp']
-        own = lambda pg: pg.evaluate('(()=>{ const m=JSON.parse(localStorage.ppSyncMeta); return m.xp.d[m.dev]||0; })()')
+        own = lambda pg: pg.evaluate('(()=>{ const m=JSON.parse(localStorage.getItem("ppSyncMeta")); return m.xp.d[m.dev]||0; })()')
         oa, op = own(A), own(P)
         note(A, 1); sprint(A, 3); settle(A)
         note(P, 2); sprint(P, 3); settle(P)   # the phone has not reloaded since the laptop's work

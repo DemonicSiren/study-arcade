@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.8.0 (2026-12-15)
+- **🎙️ Lectures tab:** record (pause, and recovery if the page closes), add audio or video files, playback speed, 📌 pins, on-device transcription (English), paste or open transcripts (.txt, .vtt, .srt), search, and copy out to make notes. Recordings stay on the device.
+- **Microphone:** artifact pages can't use the microphone on any device, so the Lectures tab and 🎤 Speak your answer now say that and offer another way, instead of blaming the device's settings. `dictation:{}` is used where it's available.
+- **Arcades opened as files:** each one keeps its own progress, so two arcades in the same browser no longer mix.
+- **ChatGPT version:** `chatgpt/make_plugin.py` builds a ChatGPT plugin ZIP from the same source.
+- **Fix:** finished items in ✅ Start here were too faint to read in light themes.
+- **Tests:** new `tests/test_lecture.py`; `tests/test_read.py` no longer fails at random.
+
 ## v1.7.0 (2026-12-16)
 - 🚀 **Friendlier start.** A guided start for new students (`references/onboarding.md`): a welcome with a what-to-bring checklist; a choice to build, see a 1-minute **demo** (`build-kit/make_demo.py`, made-up material) or import a friend's code; 5 numbered steps with a **Step N of 5** line; Claude reads the uploads and asks only what it can't work out, with the recommended answer first; progress updates while building; and a finish that points to the tour.
 - 👋 **Welcome tour + ✅ Start here** (new add-on `tour_ext`): the first time an arcade opens, a skippable 1-minute tour of the tabs, study plan, notes, quizzes, Studio, Med Cards and Settings (keyboard and screen-reader friendly). The Game Plan gets a Start here checklist (exam date, one Sprint, theme, Learning Tools, Watch mode, Home Screen) that ticks itself. Replay both from ⚙️ Settings › 👋 Getting started. Synced (`ppxTour`).

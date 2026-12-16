@@ -71,7 +71,7 @@ Then show a 3–4 line summary and save the profile. Tell the student every sett
 | `questions.options_per_question` | Must stay **4**: the quiz engine only accepts 4-option questions | 4 |
 | `questions.longest_correct_max` | Max share of questions where the right answer is the longest option | 0–1 |
 | `questions.teacher_questions_verbatim` | Use the teacher's own questions word for word | true/false |
-| `tabs.<id>` | Turn tabs on/off (build reads it). Ids: plan, notes, guides, sprint, test, cpq (Nurse Challenge), ncx (NCLEX/ATI), weak, mock, trap, cheat, flash, hacks, games, terms. `settings` can't be turned off. Turning a tab off also removes every button that jumps to it | true/false |
+| `tabs.<id>` | Turn tabs on/off (build reads it). Ids: plan, notes, guides, lec (Lectures), sprint, test, cpq (Nurse Challenge), ncx (NCLEX/ATI), weak, mock, trap, cheat, flash, hacks, games, terms. `settings` can't be turned off. Leave `lec` on unless the student asks, even with no lecture files: they add recordings in the page. Turning a tab off also removes every button that jumps to it | true/false |
 | `challenge.tab`, `.why`, `.scenario` | Rename the 🩺 Nurse Challenge tab and its two modes (build reads it). `why_short` / `scenario_short` are the shorter Sprint button labels; `why_how` / `scenario_how` replace the tip shown under each mode. Plain text only | e.g. mental health: `"scenario": "💬 Therapeutic Response"` |
 | `style_notes` | Extra writing rules for Claude and every helper (layout per topic, language to use) | text |
 | `version` | Profile schema version. Current: `2`. On import of an older profile (no version), fill missing keys from the matching preset, drop unknown `learner.tools` ids, and set 2 | number |

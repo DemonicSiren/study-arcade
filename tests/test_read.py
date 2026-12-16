@@ -144,13 +144,16 @@ def full_suite(b, url, vp, light):
     check(pg.is_visible(note(pg) + ' .rd-simple') and not pg.is_visible(note(pg) + ' .rd-orig'), f'{label}: simpler swaps note')
     pg.click(note(pg) + ' .rdsimp'); check(body_html(pg) == before, f'{label}: simpler toggles back')
     # 🗣️ simpler on questions: learn-mode Sprint yes, Real Exam Mix and Mock no
+    # the sprint is random and extra-set questions have no plain-words version, so draw only from ones that do
+    pg.evaluate("window.__q=Q.slice(); const keep=Q.filter(q=>q.qs); Q.splice(0,Q.length,...keep)")
     tab(pg, 'sprint'); pg.click('#sprintGo')
+    pg.evaluate("Q.splice(0,Q.length,...window.__q)")
     q0 = pg.inner_text('#sprintArea .q')
     if count(pg, '#sprintArea .rdqsimp'):
         pg.click('#sprintArea .rdqsimp'); check(pg.inner_text('#sprintArea .q') != q0 and 'Plain words' in pg.inner_text('#sprintArea .q'), f'{label}: simpler swaps question')
     else: check(False, f'{label}: simpler button on learn question')
     pg.click('#sprintArea .rdqstar')
-    check(len(pg.evaluate('JSON.parse(localStorage.ppxSaved).q')) == 1, f'{label}: question saved')
+    check(len(pg.evaluate('JSON.parse(localStorage.getItem("ppxSaved")).q')) == 1, f'{label}: question saved')
     pg.click('#quitBtn')
     tab(pg, 'test'); pg.click('#testGo'); check(count(pg, '#testArea .rdqsimp') == 0, f'{label}: no simpler in Real Exam Mix'); pg.click('#quitBtn')
     tab(pg, 'mock'); pg.click('#mockGo'); pg.wait_for_timeout(100)
@@ -225,12 +228,12 @@ def full_suite(b, url, vp, light):
     tool(pg, 'onepage'); check(count(pg, '.rdop,.rd-oph') == 0, f'{label}: onepage off')
     # ☆ save + 📝 sticky note
     tab(pg, 'notes'); pg.click(note(pg) + ' summary .rdstar')
-    sv = pg.evaluate('JSON.parse(localStorage.ppxSaved)')
+    sv = pg.evaluate('JSON.parse(localStorage.getItem("ppxSaved"))')
     check(sv.get('notes') == ['12:1'] and sv.get('flash') == ['x'], f'{label}: note saved, other keys kept {sv}')
     open_note(pg); check(pg.get_attribute(note(pg) + ' .rdsave', 'aria-pressed') == 'true', f'{label}: real save button reflects state')
     check(count(pg, '#notes summary button') == 0, f'{label}: no buttons inside summary')
-    pg.click(note(pg) + ' .rdsave'); check(pg.evaluate('JSON.parse(localStorage.ppxSaved).notes') == [], f'{label}: save button unsaves')
-    pg.click(note(pg) + ' .rdsave'); check(pg.evaluate('JSON.parse(localStorage.ppxSaved).notes') == ['12:1'], f'{label}: save button saves')
+    pg.click(note(pg) + ' .rdsave'); check(pg.evaluate('JSON.parse(localStorage.getItem("ppxSaved")).notes') == [], f'{label}: save button unsaves')
+    pg.click(note(pg) + ' .rdsave'); check(pg.evaluate('JSON.parse(localStorage.getItem("ppxSaved")).notes') == ['12:1'], f'{label}: save button saves')
     open_note(pg); pg.click(note(pg) + ' .rdnb'); pg.fill(note(pg) + ' .rded textarea', '[Sample] my note'); pg.click(note(pg) + ' .rded button[data-a="save"]')
     check(pg.get_attribute(note(pg) + ' summary .rdsticky', 'data-t') == '[Sample] my note', f'{label}: sticky note under title')
     tab(pg, 'plan'); check('Angina' in pg.inner_text('#rdSavedBody'), f'{label}: My saved lists note')

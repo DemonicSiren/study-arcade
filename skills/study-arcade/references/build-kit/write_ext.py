@@ -79,12 +79,23 @@ JS = r'''
    return shuffle(W).slice(0,n); }
  // ----- speech recognition -----
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition; let srWarned=false, live=null;
+ // The artifact page frame refuses the microphone to the browser's own speech-to-text on every device. The host's dictation works there on some computers.
+ const hosted=()=>!!(window.claude&&window.claude.use); let dict=null, dIn=null, dDone=null;
+ const KEYB="🎤 This page can't use the microphone here, and it isn't a setting on your device. Tap the box and use the microphone on your keyboard instead.";
+ if(hosted()) (async()=>{ try{ dict=await claude.use("dictation"); }catch(_){} if(!dict||!dict.onFinal){ dict=null; return; } dict.onFinal(({text})=>{ if(dIn&&text) put(dIn,text); }); dict.onState(({state})=>{ if(state==="idle"&&dDone) dDone(); }); })();
+ const put=(input,t)=>{ input.value=(input.value?input.value.replace(/\s*$/," "):"")+t.trim(); input.dispatchEvent(new Event("input")); };
+ function listenHosted(btn,input){ if(!dict){ toast(KEYB,7000); input.focus(); return; } let p; try{ p=dict.start(); }catch(e){ p=Promise.reject(e); }
+   dIn=input; live={stop:()=>dict.stop()}; btn.classList.add("on"); btn.setAttribute("aria-pressed","true");
+   dDone=()=>{ live=null; dIn=dDone=null; btn.classList.remove("on"); btn.setAttribute("aria-pressed","false"); };
+   Promise.resolve(p).catch(()=>{ if(dDone) dDone(); toast(KEYB,7000); }); }
  function listen(btn,input){ if(live){ try{ live.stop(); }catch(_){} return; }
+   if(hosted()) return listenHosted(btn,input);
    let r; try{ r=new SR(); }catch(_){ toast("🎤 Speech-to-text isn't available right now.",3000); return; }
    r.lang=document.documentElement.lang||"en-US"; r.interimResults=false; r.maxAlternatives=1; live=r; btn.classList.add("on"); btn.setAttribute("aria-pressed","true");
-   r.onresult=e=>{ const t=[...e.results].map(x=>x[0].transcript).join(" ").trim(); if(t){ input.value=(input.value?input.value.replace(/\s*$/," "):"")+t; input.dispatchEvent(new Event("input")); } };
+   r.onresult=e=>{ const t=[...e.results].map(x=>x[0].transcript).join(" ").trim(); if(t) put(input,t); };
    const done=()=>{ live=null; btn.classList.remove("on"); btn.setAttribute("aria-pressed","false"); };
-   r.onend=done; r.onerror=e=>{ done(); if(e&&e.error==="not-allowed") toast("🎤 Microphone permission was blocked.",3000); };
+   r.onend=done; r.onerror=e=>{ done(); const x=e&&e.error; if(x==="audio-capture") toast("🎤 No microphone was found.",4000); if(x!=="not-allowed"&&x!=="service-not-allowed") return; let f=true; try{ f=self!==top; }catch(_){}
+     toast(f?KEYB:"🎤 The browser said no to the microphone. Allow it for this page, or tap the box and use the microphone on your keyboard.",7000); };
    try{ r.start(); }catch(_){ done(); } }
  // ----- the component -----
  function typedAnswer(target,opts){ opts=opts||{}; const box=document.createElement("div"); box.className="ta-box";

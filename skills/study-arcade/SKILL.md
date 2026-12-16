@@ -51,7 +51,7 @@ A student with no profile library, or who says they're new or unsure, or runs `/
    - 💊 For every drug in the in-scope slides that isn't a built-in class, write a med card to `<work>/meds/meds.json` (shape and rules in `features.md`, `"slides": true`, paraphrased).
    - Run `ARCADE_WORK=<work> python3 build_final.py`. It hides tabs that are off, sets the drug toggle default, and embeds the profile card.
 4. **Test** at 390 px mobile with `test_all_tabs.py`: every enabled tab, quiz start, keyboard, games, light and dark themes, and no page errors. Test sync with `test_sync_two_devices.py`. The build prints the page size and fails over 15.5 MB, and fails on a missing or duplicate question id.
-5. **Publish:** declare `{db:{}, user:{}, sample:{}, tts:{}, downloads:true}` first (`sample` lets 💊 Med Cards and 🎬 Study Studio ask Claude; `tts` narrates Studio lessons; `downloads` lets 💾 save buttons work) (add `room:{}` if the student wants 👥 Study buddy and ⚔️ Quiz battle with classmates), then publish. Also save the profile library with the arcade.
+5. **Publish:** declare `{db:{}, user:{}, sample:{}, tts:{}, downloads:true}` first (`sample` lets 💊 Med Cards and 🎬 Study Studio ask Claude; `tts` narrates Studio lessons; `downloads` lets 💾 save buttons work) (add `room:{}` if the student wants 👥 Study buddy and ⚔️ Quiz battle with classmates), then publish. Add `dictation:{}` if the student wants 🎤 speech-to-text or 💬 live captions (computers only). Also save the profile library with the arcade.
 6. **Finish:** give a short summary per tab with counts, and point out the ⚠️ conflicts most likely to show up on the exam.
 
 ## Tabs
@@ -59,6 +59,7 @@ Any tab can be switched off in `profile.tabs`. Full specs are in `references/fea
 - 🎯 **Game Plan:** the blueprint, 📊 My progress, and a date-driven study timeline.
 - 📖 **Study Notes:** ⭐ highlights, 🍎 teacher adds and ⚠️ flags, plus end-of-section ⚡ Sprint / 📝 Full quiz buttons.
 - 📚 **Student Guides:** classmates' guides kept separate from the notes.
+- 🎙️ **Lectures:** record or add lecture recordings, pin spots, transcribe, and keep transcripts; `out/T<unit>.json` builds one in. Recordings stay on the student's device. Keep this tab on even when no lecture files were given, because students add their own in the page; turn it off only if the student asks.
 - **Quizzes:** ⚡ Sprint, 📝 Practice Exam, 🩺 Nurse Challenge (cpq), 🏥 NCLEX/ATI (ncx), 🎯 Weak Spots and 🧘 Mock Exam.
 - **Review:** ⚠️ Trap Sheet, 🌙 Cheat Sheet, 🃏 Flashcards, 💡 Memory Hacks and 🕹️ Games.
 - 💊 **Med Cards:** type a drug or class for a filled medication template (ATI layout); every search and every drug in the notes becomes a card filed by category.
@@ -98,4 +99,6 @@ Students tap 🛠️ Report on a question. When they paste a `STUDYFIX-` code (b
 - `STUDYDEBRIEF-` (after the exam, from 🎯 Game Plan): topics that showed up, question styles, what felt unprepared, optional score. Save it in the profile (`debriefs`) and weight the next arcade's notes, questions and Real Exam Mix toward those topics and styles.
 
 ## Getting material in
+The artifact page frame blocks the microphone on every device, so never tell a student to look for a mic setting. Point them to their phone's recorder and 🎙️ Lectures → 📁 Add recordings. Record and 📝 Transcribe do work when the arcade's `.html` file is opened in a computer's browser, so offer the file if they want those.
+
 For recorded lectures, ChatGPT share links, SimpleNursing and YouTube, see `references/sources.md`. Students sign in to their own accounts; never type passwords.

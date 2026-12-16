@@ -85,7 +85,7 @@ import tools_ext as TX, cp_ext as CPX, prep_ext as PX, games_ext as GX, terms_ex
 #   SETTINGS_CARD, PLAN_CARD                HTML put in ⚙️ Settings (after 🧰 Learning Tools) / 🎯 Game Plan
 #   HEAD                                    tags put in <head> before the viewport meta (e.g. watch_ext's disabled-adaptations)
 #   NAV, SECTION                            a new tab: its nav button(s) (data-t="id") go before 🔤 Terms, its <section id="id"> before the Terms section
-ADDON_NAMES = ['srs_ext', 'quiz_ext', 'reports_ext', 'read_ext', 'write_ext', 'math_ext', 'extras_ext', 'a11y_ext', 'watch_ext', 'medcard_ext', 'customtabs_ext', 'studio_ext', 'tour_ext']
+ADDON_NAMES = ['srs_ext', 'quiz_ext', 'reports_ext', 'read_ext', 'write_ext', 'math_ext', 'extras_ext', 'lecture_ext', 'a11y_ext', 'watch_ext', 'medcard_ext', 'customtabs_ext', 'studio_ext', 'tour_ext']
 if os.environ.get('ARCADE_ADDONS') is not None:  # comma list to build with only some add-ons (testing)
     ADDON_NAMES = [x for x in ADDON_NAMES if x in os.environ['ARCADE_ADDONS'].split(',')]
 ADDONS = []
@@ -424,8 +424,17 @@ if _sx: body = body.replace(TM.SECTION, _sx + TM.SECTION, 1)
 body = body.replace('<!--PROFILE_CARD-->', '<!--PROFILE_CARD-->' + PM.CARD, 1)  # 🧩 profile maker sits under the 📋 profile card
 
 def js(v): return json.dumps(v, ensure_ascii=False).replace('</', '<\\/')
+# Pages opened from a folder (file://) can all share one browser storage, so two arcades would overwrite each other's progress.
+# There, each arcade gets its own key prefix. Published pages already have their own storage and are left alone.
+ARCADE_ID = __import__('hashlib').sha1(json.dumps([ANAME, PROFILE.get('subject', ''), [str(c) for c in SYS]], ensure_ascii=False).encode('utf-8')).hexdigest()[:10]
+STORE_JS = 'const ARCADE_ID="' + ARCADE_ID + '";\n' + r'''(()=>{ if(location.protocol!=="file:") return; try{ const P="arcade-"+ARCADE_ID+":", S=Storage.prototype, g=S.getItem, s=S.setItem, r=S.removeItem, k=S.key, len=Object.getOwnPropertyDescriptor(S,"length").get;
+  const mine=o=>{ const a=[]; for(let i=0,n=len.call(o);i<n;i++){ const x=k.call(o,i); if(x&&x.startsWith(P)) a.push(x.slice(P.length)); } return a; };
+  S.getItem=function(n){ return g.call(this,P+n); }; S.setItem=function(n,v){ return s.call(this,P+n,v); }; S.removeItem=function(n){ return r.call(this,P+n); };
+  S.key=function(i){ const a=mine(this); return i<a.length?a[i]:null; }; S.clear=function(){ mine(this).forEach(n=>r.call(this,P+n)); }; Object.defineProperty(S,"length",{configurable:true,get(){ return mine(this).length; }});
+  addEventListener("storage",e=>{ if(e.key&&e.key.startsWith(P)) Object.defineProperty(e,"key",{value:e.key.slice(P.length)}); },true); }catch(_){} })();
+'''
 SYSINFO = {str(c): {"n": len(S[c]['notes']), "dis": DIS[c], "g": bool(S[c].get('guide'))} for c in SYS}
-script = ('<script>\nconst Q = ' + js(Q) + ';\nconst F = ' + js(F) + ';\nconst NCX = ' + js(NC) + ';\nconst GQ = ' + js(GQ) + ';\nconst SYSINFO = ' + js(SYSINFO) + ';\nconst SNQZ=[],SNQ=[];\n'
+script = ('<script>\n' + STORE_JS + 'const Q = ' + js(Q) + ';\nconst F = ' + js(F) + ';\nconst NCX = ' + js(NC) + ';\nconst GQ = ' + js(GQ) + ';\nconst SYSINFO = ' + js(SYSINFO) + ';\nconst SNQZ=[],SNQ=[];\n'
           + gdata + CPX.DATA + PX.DATA + eng + extra + CPX.JS + PX.JS.replace('__STRATEGY__', PX.STRATEGY.replace('`', '\\`')) + tjs + gjs + TM.DATA + TM.JS + SX.JS + SY.JS + LT.DATA + LT.JS + PM_DATA + PM.JS + CORE_X + ADDON_DATA + ADDON_JS + '\n</script>\n</body>\n</html>\n')
 script = script.replace('ppWeak1721', 'ppWeakFinal')
 css = TX.CSS + GX.CSS + PX.CSS + TM.CSS + SX.CSS + SY.CSS + LT.CSS + PM.CSS + ADDON_CSS + ':root{' + ''.join(f'--c{c}:{COL[c].split(";")[0]};' for c in ORDER) + '}'

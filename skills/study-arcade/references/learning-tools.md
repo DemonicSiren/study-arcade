@@ -143,7 +143,7 @@ _For: Spelling is hard, typing or handwriting is slow_
 | Tool id | Tool | What it does | Values | Needs content |
 |---|---|---|---|---|
 | `spellok` | Forgive spelling | Typed answers count when they're close: "pyelonefritis" is right, and you see the correct spelling | on/off |  |
-| `voice` | 🎤 Speak your answer | A microphone button on every typing box, using your browser's speech-to-text | on/off |  |
+| `voice` | 🎤 Speak your answer | A microphone button on every typing box, using your browser's speech-to-text. Where the page can't use the microphone, it points to the keyboard's own microphone | on/off |  |
 | `predict` | Word suggestions | While you type, matching glossary terms show up as chips you can tap | on/off |  |
 | `wordbank` | Word-bank answers | Typing boxes get a row of words to tap instead of typing everything | on/off |  |
 
