@@ -45,7 +45,7 @@ def build(work):
 
 def main():
     work = Path(tempfile.mkdtemp(prefix='arcsync'))
-    shutil.copytree(ROOT / 'examples' / 'sample-work', work, dirs_exist_ok=True)
+    shutil.copytree(ROOT / 'skills' / 'study-arcade' / 'references' / 'demo-work', work, dirs_exist_ok=True)
     for d in ('site', 'build'): shutil.rmtree(work / d, ignore_errors=True)
     build(work); url = (work / 'site' / 'index.html').as_uri()
     STORE = {}

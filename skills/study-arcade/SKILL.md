@@ -7,19 +7,18 @@ description: "Builds a customizable, ADHD-friendly 'Study Arcade' exam-review we
 
 Build ONE single-file HTML "Study Arcade" per exam and publish it as an artifact. Everything is driven by the active **profile**. Options are listed in `references/customize.md`, and the presets are in `references/presets/` (table in `customize.md` → Presets): `nursing-patho`, `nursing-pharm`, `nursing-med-surg`, `nursing-mental-health`, `anatomy`, `sciences` and `general`.
 
+## Start here: guide new students
+A student with no profile library, or who says they're new or unsure, or runs `/study-arcade:start`, gets the **guided start** in `references/onboarding.md`: a short welcome with a what-to-bring checklist, a choice to build, see a 1-minute demo (`build-kit/make_demo.py`) or import a friend's code, then 5 numbered steps with a **Step N of 5** line on every message. Read their uploads first and ask only what you can't work out; the recommended choice always comes first. Post progress updates while building, and end by pointing to the arcade's 👋 tour and ✅ Start here card. Use plain words: "your settings for this class", not "profile".
+
 ## 0. Profiles (always first)
 - **Profile library:** all of the student's profiles live in ONE file, `study-arcade-profiles.json`. Where to find it, how to save it, and how to add / import / export / switch profiles: see `references/customize.md` → Profile library.
-- **Pick the profile:** use the profile named in the request (e.g. "my Pharm profile"), otherwise `active`. If the library is empty, run first-time setup with two AskUserQuestion calls:
+- **Pick the profile:** use the profile named in the request (e.g. "my Pharm profile"), otherwise `active`. If the library is empty, follow the guided start (`onboarding.md`); with nothing uploaded yet, its setup falls back to two AskUserQuestion calls:
   - **Call 1, the course** (≤4 questions, see `customize.md`): subject/preset, what's on the test, drugs, extras.
   - **Call 2, how they learn** (see `learning-tools.md`): two select-all-that-apply questions covering the 8 Learning Tools groups, plus a free-text "how do you learn best?" question. Ask that one in plain chat if the question tool has no text field.
   - Fill a preset: picked groups go to `learner.categories` plus each group's recommended tools in `learner.tools`; the text goes to `learner.how_i_learn`.
   - Show a 3–4 line summary, save it, and say every tool can be changed in ⚙️ Settings → 🧰 Learning Tools.
 - **Add a profile:** "add a profile for <class>". Start from a preset or copy an existing profile, ask only what differs, then save it under a new name.
-- **Import a profile:** accept any of these. Validate the keys against `customize.md`, fill gaps from the matching preset, show a summary, and save it under its name (ask before overwriting an existing one).
-  - a pasted `STUDYPROFILE-…` code (base64 JSON);
-  - pasted JSON;
-  - an attached `.json` file;
-  - another student's arcade with an embedded profile.
+- **Import a profile** (a `STUDYPROFILE-…` code, pasted JSON, a `.json` file, or another arcade's embedded profile): validate the keys against `customize.md`, fill gaps from the matching preset, show a summary, and save it under its name (ask before overwriting).
 - **Export a profile:** give a `STUDYPROFILE-…` code, and also a `.json` file if they want one. Every arcade also shows its profile in ⚙️ Settings → 📋 Arcade profile with a copy button.
 - **Switch, rename or delete:** these change only the library. Delete only after the student confirms.
 
@@ -62,10 +61,11 @@ Any tab can be switched off in `profile.tabs`. Full specs are in `references/fea
 - 📚 **Student Guides:** classmates' guides kept separate from the notes.
 - **Quizzes:** ⚡ Sprint, 📝 Practice Exam, 🩺 Nurse Challenge (cpq), 🏥 NCLEX/ATI (ncx), 🎯 Weak Spots and 🧘 Mock Exam.
 - **Review:** ⚠️ Trap Sheet, 🌙 Cheat Sheet, 🃏 Flashcards, 💡 Memory Hacks and 🕹️ Games.
-- 💊 **Med Cards:** type a drug or class for a filled medication template (ATI layout). Every search and every drug in the notes becomes a card filed by category, like Terms. Built-in classes plus ✨ Ask Claude (declare `sample`). Spec in `features.md`.
+- 💊 **Med Cards:** type a drug or class for a filled medication template (ATI layout); every search and every drug in the notes becomes a card filed by category.
 - 🎬 **Study Studio:** narrated video lessons and two-host audio chats from the notes or the student's own material; ⚡ Quick lesson needs no AI. 🧩 **My tabs & links** (Settings): the student's own link buttons and tabs.
 - 🔤 **Terms** and ⚙️ **Settings**.
-- ⌚ **Watch mode:** a full-screen overlay for an Apple Watch (or any screen under ~260 px): 10-item Quiz, Flashcards and Fill-the-blank rounds with big buttons. It opens by itself on a watch, from the `#watch` link, or from the Game Plan card. Spec in `features.md`.
+- ⌚ **Watch mode:** a full-screen tiny-screen overlay (Apple Watch); opens by itself on a watch, from `#watch`, or the Game Plan card.
+- 👋 **Welcome tour** on first open and a ✅ **Start here** checklist on the Game Plan; replay in ⚙️ Settings.
 - Every reading tab also gets a toolbar (search, focus timer, progress) and the 🔎 Look up button.
 
 ## Running glossary (🔤 Terms)

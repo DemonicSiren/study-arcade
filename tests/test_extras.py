@@ -5,7 +5,7 @@ at 1200 px and 390 px. Honors ARCADE_ADDONS if set. Prints PASS or FAIL.
 import os, sys, json, shutil, subprocess, tempfile, base64, datetime
 from pathlib import Path
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SAMPLE = os.path.join(ROOT, 'examples', 'sample-work')
+SAMPLE = os.path.join(ROOT, 'skills', 'study-arcade', 'references', 'demo-work')
 KIT = os.path.join(ROOT, 'skills', 'study-arcade', 'references', 'build-kit')
 fails = []
 def check(ok, msg):

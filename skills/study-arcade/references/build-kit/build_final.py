@@ -85,7 +85,7 @@ import tools_ext as TX, cp_ext as CPX, prep_ext as PX, games_ext as GX, terms_ex
 #   SETTINGS_CARD, PLAN_CARD                HTML put in ⚙️ Settings (after 🧰 Learning Tools) / 🎯 Game Plan
 #   HEAD                                    tags put in <head> before the viewport meta (e.g. watch_ext's disabled-adaptations)
 #   NAV, SECTION                            a new tab: its nav button(s) (data-t="id") go before 🔤 Terms, its <section id="id"> before the Terms section
-ADDON_NAMES = ['srs_ext', 'quiz_ext', 'reports_ext', 'read_ext', 'write_ext', 'math_ext', 'extras_ext', 'a11y_ext', 'watch_ext', 'medcard_ext', 'customtabs_ext', 'studio_ext']
+ADDON_NAMES = ['srs_ext', 'quiz_ext', 'reports_ext', 'read_ext', 'write_ext', 'math_ext', 'extras_ext', 'a11y_ext', 'watch_ext', 'medcard_ext', 'customtabs_ext', 'studio_ext', 'tour_ext']
 if os.environ.get('ARCADE_ADDONS') is not None:  # comma list to build with only some add-ons (testing)
     ADDON_NAMES = [x for x in ADDON_NAMES if x in os.environ['ARCADE_ADDONS'].split(',')]
 ADDONS = []

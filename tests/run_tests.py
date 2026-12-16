@@ -7,7 +7,7 @@ Usage: python3 tests/run_tests.py                  sample profile only
 import os, subprocess, sys, json, shutil, tempfile, copy
 from pathlib import Path
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WORK = os.path.join(ROOT, 'examples', 'sample-work')
+WORK = os.path.join(ROOT, 'skills', 'study-arcade', 'references', 'demo-work')
 KIT = os.path.join(ROOT, 'skills', 'study-arcade', 'references', 'build-kit')
 PRESETS = os.path.join(ROOT, 'skills', 'study-arcade', 'references', 'presets')
 

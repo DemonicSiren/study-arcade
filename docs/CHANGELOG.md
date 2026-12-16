@@ -6,6 +6,12 @@
 - 🎙️ **Lecture Companion** (`lecture-companion/`): a separate one-file page for class. Load a deck, follow along, take notes, record the lecture; its notes file can go into 🎬 Study Studio.
 - 🐞 🗂️ My tabs: tabs added after load (custom tabs) now sit before 🔤 Terms instead of jumping to the front, and a custom tab can be the start tab.
 - 🧪 `tests/test_studio.py`.
+- 🚀 **Friendlier start.** A guided start for new students (`references/onboarding.md`): a welcome with a what-to-bring checklist; a choice to build, see a 1-minute **demo** (`build-kit/make_demo.py`, made-up material) or import a friend's code; 5 numbered steps with a **Step N of 5** line; Claude reads the uploads and asks only what it can't work out, with the recommended answer first; progress updates while building; and a finish that points to the tour.
+- 👋 **Welcome tour + ✅ Start here** (new add-on `tour_ext`): the first time an arcade opens, a skippable 1-minute tour of the tabs, study plan, notes, quizzes, Studio, Med Cards and Settings (keyboard and screen-reader friendly). The Game Plan gets a Start here checklist (exam date, one Sprint, theme, Learning Tools, Watch mode, Home Screen) that ticks itself. Replay both from ⚙️ Settings › 👋 Getting started. Synced (`ppxTour`).
+- ⌨️ **Slash commands:** `/study-arcade:start`, `/study-arcade:update`, `/study-arcade:profile`, `/study-arcade:help` (`commands/`, now in the plugin package).
+- 📘 `docs/getting-started.md`: install to first arcade, step by step. The README's How to use section is rewritten around it.
+- 📦 The sample work folder moved from `examples/sample-work` to `skills/study-arcade/references/demo-work` so it ships with the plugin for the demo.
+- 🧪 `tests/test_tour.py`.
 
 ## v1.4.0 (2026-12-10)
 - 💊 **Med Cards tab** (new add-on `medcard_ext`): type a drug or class and get a filled medication template (ATI layout: class, action, uses, complications, administration, contraindications, interactions, nursing interventions, client education, evaluation). 29 built-in classes in plain words; drug names, brands, suffixes (-pril, -olol…) and near spellings find them. A running library like 🔤 Terms: every search and every drug found in the notes becomes a card filed by category, with 🆕, a filter and remove. ✨ Ask Claude fills anything else (artifact capability `sample`), including a "Fill all" for drugs from the notes. 🙈 Practice mode, 📋 copy, 🖨️ print. Synced (`ppxMedLib`, `ppxMedAI`). Builds can add cards with `<work>/meds/meds.json`.
