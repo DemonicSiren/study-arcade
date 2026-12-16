@@ -6,7 +6,7 @@ the axe part is skipped with a message; the other checks still run.
 import os, sys, json, shutil, subprocess, tempfile, time, urllib.request
 from pathlib import Path
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SAMPLE = os.path.join(ROOT, 'examples', 'sample-work')
+SAMPLE = os.path.join(ROOT, 'skills', 'study-arcade', 'references', 'demo-work')
 KIT = os.path.join(ROOT, 'skills', 'study-arcade', 'references', 'build-kit')
 AXE_URL = 'https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js'
 AXE_PATH = os.path.join(tempfile.gettempdir(), 'arcade-axe-core-4.10.2.min.js')

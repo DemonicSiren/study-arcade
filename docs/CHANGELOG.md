@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.7.0 (2026-12-16)
+- 🚀 **Friendlier start.** A guided start for new students (`references/onboarding.md`): a welcome with a what-to-bring checklist; a choice to build, see a 1-minute **demo** (`build-kit/make_demo.py`, made-up material) or import a friend's code; 5 numbered steps with a **Step N of 5** line; Claude reads the uploads and asks only what it can't work out, with the recommended answer first; progress updates while building; and a finish that points to the tour.
+- 👋 **Welcome tour + ✅ Start here** (new add-on `tour_ext`): the first time an arcade opens, a skippable 1-minute tour of the tabs, study plan, notes, quizzes, Studio, Med Cards and Settings (keyboard and screen-reader friendly). The Game Plan gets a Start here checklist (exam date, one Sprint, theme, Learning Tools, Watch mode, Home Screen) that ticks itself. Replay both from ⚙️ Settings › 👋 Getting started. Synced (`ppxTour`).
+- ⌨️ **Slash commands:** `/study-arcade:start`, `/study-arcade:update`, `/study-arcade:profile`, `/study-arcade:help` (`commands/`, now in the plugin package).
+- 📘 `docs/getting-started.md`: install to first arcade, step by step. The README's How to use section is rewritten around it.
+- 📦 The sample work folder (including the v1.6.0 sample question set) moved from `examples/sample-work` to `skills/study-arcade/references/demo-work` so it ships with the plugin for the demo.
+- 🧪 `tests/test_tour.py`.
+
 ## v1.6.0 (2026-12-15)
 - 🎯 **Extra question sets:** drop `<work>/src/sets/<id>.json` files (e.g. a teacher's Kahoot reviews) and the build adds them to the question pool with their own row in 📝 Practice Exam (all, or one group/game at a time) and a ⚡ Sprint button. Format and the Kahoot workflow are in `references/sources.md`.
 - 🐞 **Fix: save buttons did nothing inside a Claude artifact.** 💾 Backup, ⬇️ flashcard CSV export and the question-report file used plain download links, which the artifact viewer blocks. They now go through one helper, `window.__arcadeSave`, that uses the artifact `downloads` capability (you confirm the save) and falls back to a normal download in a standalone file. Saying no shows a short message instead of a false "saved".
